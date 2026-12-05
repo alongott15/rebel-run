@@ -14,7 +14,9 @@ and home-screen web apps on secure origins. Pick one of the options below.
    and create a server: **Ubuntu 24.04**, the smallest size (1 vCPU, 1–2 GB RAM), any region near you.
    Add your SSH key if the provider asks.
 2. In the creation form, open **User data** / **Cloud config** and paste the whole of
-   [`deploy/cloud-init.yaml`](../deploy/cloud-init.yaml). **Change the invite code** in it to a
+   [`deploy/cloud-init.yaml`](../deploy/cloud-init.yaml) (or the self-contained
+   [`deploy/cloud-init-standalone.yaml`](../deploy/cloud-init-standalone.yaml), which carries the setup
+   script inside it). **Change the invite code** in it to a
    phrase only you know (12+ characters). Optionally put your own domain in `REBELRUN_DOMAIN`.
 3. Create the server and note its IPv4 address, e.g. `203.0.113.7`.
 4. After 5–8 minutes open **https://203-0-113-7.sslip.io** (your IP with dashes), or your domain.

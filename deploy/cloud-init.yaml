@@ -1,0 +1,27 @@
+#cloud-config
+# Rebel Run — paste this whole file into "User data" / "Cloud config" when you create a
+# server (Ubuntu 24.04, 1 vCPU / 1–2 GB RAM is plenty) at Hetzner, DigitalOcean, Linode, Vultr…
+#
+# 1. Change the invite code below to a phrase only you know (12+ characters, letters, digits, - . _ ~).
+#    You'll type it once in the app when you enlist.
+# 2. Optional: put your own domain on REBELRUN_DOMAIN (its DNS must already point at the server).
+#    Leave it empty to get an automatic address like https://203-0-113-7.sslip.io
+#
+# About 5–8 minutes after the server boots, open https://<server-ip-with-dashes>.sslip.io
+# (or your domain). Progress log on the server: /var/log/rebelrun-install.log
+
+write_files:
+  - path: /root/rebelrun-settings.env
+    permissions: "0600"
+    content: |
+      REBELRUN_INVITE_CODE=change-me-to-your-own-phrase
+      REBELRUN_DOMAIN=
+
+runcmd:
+  - - bash
+    - -c
+    - |
+      set -a; . /root/rebelrun-settings.env; set +a
+      apt-get update -y -q && apt-get install -y -q git
+      git clone -q --depth 1 --branch claude/star-wars-marathon-app-ubh2mf https://github.com/alongott15/react-flask-int.git /opt/rebelrun
+      bash /opt/rebelrun/deploy/install.sh > /var/log/rebelrun-install.log 2>&1

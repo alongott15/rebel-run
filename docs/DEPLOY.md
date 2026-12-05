@@ -8,7 +8,39 @@ and home-screen web apps on secure origins. Pick one of the options below.
 
 ---
 
-## Option A — Small VPS with Docker + automatic HTTPS (recommended)
+## Fastest — one paste when you create the server (works from your phone)
+
+1. Create an account at a VPS provider (Hetzner Cloud ≈ €4/month, DigitalOcean ≈ $6/month, …)
+   and create a server: **Ubuntu 24.04**, the smallest size (1 vCPU, 1–2 GB RAM), any region near you.
+   Add your SSH key if the provider asks.
+2. In the creation form, open **User data** / **Cloud config** and paste the whole of
+   [`deploy/cloud-init.yaml`](../deploy/cloud-init.yaml). **Change the invite code** in it to a
+   phrase only you know (12+ characters). Optionally put your own domain in `REBELRUN_DOMAIN`.
+3. Create the server and note its IPv4 address, e.g. `203.0.113.7`.
+4. After 5–8 minutes open **https://203-0-113-7.sslip.io** (your IP with dashes), or your domain.
+   That's your Rebel Run address for Safari and for the iPhone app.
+5. **Enlist** with the invite code. Then close sign-ups (in the provider's web console or over SSH):
+   ```bash
+   sed -i 's/^REGISTRATION_MODE=.*/REGISTRATION_MODE=closed/' /opt/rebelrun/.env
+   cd /opt/rebelrun && docker compose up -d
+   ```
+
+What the setup does ([`deploy/install.sh`](../deploy/install.sh)): installs Docker, a firewall
+(SSH/80/443 only), a swap file and automatic security updates; writes `/opt/rebelrun/.env` with a
+random `SECRET_KEY` (root-only); builds and starts the app behind Caddy with a Let's Encrypt
+certificate; and schedules nightly database backups to `/var/backups/rebelrun` (14 days).
+Progress: `/var/log/rebelrun-install.log`. Your invite code is also saved in `/root/rebelrun-invite.txt`.
+
+Sign-ups need the invite code because a new server's address shows up in public certificate logs
+within minutes. Without it, whoever found the address first could claim the server.
+
+**Update later:** `sudo bash /opt/rebelrun/deploy/install.sh` (keeps your settings and data).
+Already have a server? Run the same command after `git clone`, with
+`REBELRUN_INVITE_CODE=…` (and `REBELRUN_DOMAIN=…`) in front of it.
+
+---
+
+## Option A — Small VPS with Docker + automatic HTTPS (manual steps)
 
 Any 1 vCPU / 1 GB Linux server works (Hetzner, DigitalOcean, Linode, Oracle free tier…).
 The container runs as UID 10001, so a platform that mounts volumes owned by root needs

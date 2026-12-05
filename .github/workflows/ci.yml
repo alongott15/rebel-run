@@ -73,3 +73,20 @@ jobs:
           tags: rebelrun:ci
           cache-from: type=gha
           cache-to: type=gha,mode=max
+
+  deploy:
+    name: Deploy scripts (shellcheck, compose, dry run)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: ShellCheck
+        run: pip install -q shellcheck-py && shellcheck -S warning deploy/install.sh
+      - name: Dry run writes a valid production .env
+        run: |
+          REBELRUN_DRY_RUN=1 REBELRUN_DIR="$PWD" REBELRUN_DOMAIN=run.example.com \
+            REBELRUN_INVITE_CODE=ci-invite-code-123 bash deploy/install.sh
+          test "$(stat -c %a .env)" = "600"
+          grep -q '^APP_ORIGIN=https://run.example.com$' .env
+      - name: Compose file is valid
+        run: docker compose config -q
+

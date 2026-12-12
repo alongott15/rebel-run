@@ -36,6 +36,46 @@ jobs:
       - name: Tests
         run: pytest
 
+  backend-postgres:
+    name: Backend on PostgreSQL (migrations + tests)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: rebel
+          POSTGRES_PASSWORD: ci-only-password
+          POSTGRES_DB: rebelrun
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U rebel" --health-interval 5s --health-timeout 5s --health-retries 10
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      PG: postgresql://rebel:ci-only-password@localhost:5432
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: backend/requirements*.txt
+      - run: pip install -r requirements-dev.txt
+      - name: Migrations upgrade, downgrade, upgrade and match the models
+        env:
+          REBELRUN_ENV: development
+        run: |
+          export DATABASE_URL="$PG/rebelrun"
+          flask --app wsgi db upgrade
+          flask --app wsgi db downgrade base
+          flask --app wsgi db upgrade
+          flask --app wsgi db check
+      - name: Tests
+        run: |
+          psql "$PG/rebelrun" -c "CREATE DATABASE rebelrun_test"
+          TEST_DATABASE_URL="$PG/rebelrun_test" pytest
+
   frontend:
     name: Frontend (audit, typecheck, tests, build)
     runs-on: ubuntu-latest

@@ -1,0 +1,26 @@
+# Render Blueprint for Rebel Run — free web service + an external free PostgreSQL (e.g. Neon).
+# Deploy: https://render.com/deploy?repo=https://github.com/alongott15/rebel-run
+# Render asks for the two values marked "sync: false" (database URL and invite code).
+services:
+  - type: web
+    name: rebel-run
+    runtime: docker
+    plan: free
+    region: frankfurt
+    branch: main
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true          # random, stored by Render
+      - key: DATABASE_URL
+        sync: false                  # paste your Neon connection string
+      - key: INVITE_CODE
+        sync: false                  # a phrase only you know (12+ characters)
+      - key: REGISTRATION_MODE
+        value: invite
+      - key: TRUSTED_PROXY_COUNT
+        value: "1"
+      # APP_ORIGIN defaults to Render's https://<service>.onrender.com address.
+      # Set it only if you attach your own domain.

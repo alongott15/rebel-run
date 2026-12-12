@@ -55,6 +55,7 @@ struct RunView: View {
             c.prepare()
         }
         UIApplication.shared.isIdleTimerDisabled = true
+        app.warmUp()
     }
 
     // MARK: launch bay

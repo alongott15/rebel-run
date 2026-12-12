@@ -67,6 +67,7 @@ struct DebriefView: View {
         .background(SpaceBackground())
         .keyboardDoneButton()
         .onAppear {
+            app.warmUp()   // the server may have gone to sleep during the run
             if distance.isEmpty { distance = t.distanceKm > 0 ? Fmt.dist(t.distanceKm, run.units, digits: 2) : "" }
         }
         .confirmationDialog("Discard this run? It won't be saved anywhere.", isPresented: $confirmDiscard, titleVisibility: .visible) {

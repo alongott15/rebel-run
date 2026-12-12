@@ -34,7 +34,8 @@ USER rebelrun
 EXPOSE 8000
 VOLUME ["/data"]
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s \
-  CMD python -c "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=4).status == 200 else 1)"
+  CMD python -c "import os,urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:%s/api/health' % os.environ.get('PORT', '8000'), timeout=4).status == 200 else 1)"
 
 # Apply migrations, then serve. One worker + threads keeps in-memory rate limits accurate.
-CMD ["sh", "-c", "flask --app wsgi db upgrade && exec gunicorn --workers 1 --threads 8 --bind 0.0.0.0:8000 --no-control-socket --access-logfile - --timeout 60 wsgi:app"]
+# PORT is set by hosts such as Render; Docker Compose uses the default 8000.
+CMD ["sh", "-c", "flask --app wsgi db upgrade && exec gunicorn --workers 1 --threads 8 --bind 0.0.0.0:${PORT:-8000} --no-control-socket --access-logfile - --timeout 60 wsgi:app"]

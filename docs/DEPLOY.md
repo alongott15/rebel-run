@@ -1,10 +1,45 @@
 # Deploying Rebel Run and installing it on your iPhone
 
 Rebel Run needs **HTTPS on a real domain**: iOS only allows passkeys (Face ID), GPS
-and home-screen web apps on secure origins. Pick one of the options below.
+and home-screen web apps on secure origins. Pick one of the options below: **free** on
+Render + Neon, or a small VPS (about €4/month) that never sleeps.
 
 > Passkeys are bound to the domain in `APP_ORIGIN`. If you change domains later,
 > sign in with your password and add a new passkey.
+
+---
+
+## Free — Render (app) + Neon (database)
+
+No credit card needed. The catch: Render's free plan puts the app to sleep after 15 minutes
+without visitors, and the first request then takes 30–60 seconds while it wakes. The iPhone app
+nudges it awake as soon as you open it, and waits patiently when saving a run.
+
+**1. Database (Neon)**
+1. Sign up at <https://neon.tech> (GitHub or Google login).
+2. Create a project: name `rebel-run`, region **AWS Europe Central (Frankfurt)** (or the one closest to you).
+3. On the project dashboard tap **Connect** and copy the connection string. It starts with
+   `postgresql://` and ends with `?sslmode=require`. Keep it private: it contains the database password.
+
+**2. App (Render)**
+1. Sign up at <https://render.com> with your GitHub account.
+2. Open <https://render.com/deploy?repo=https://github.com/alongott15/rebel-run>. Render reads
+   [`render.yaml`](../render.yaml) and asks for two values:
+   - `DATABASE_URL`: paste the Neon connection string.
+   - `INVITE_CODE`: a phrase only you know (12+ characters). You'll type it once when you enlist.
+3. Tap **Apply** / **Deploy Blueprint**. The first build takes about 5–10 minutes. Your address is
+   shown at the top of the service page, e.g. `https://rebel-run.onrender.com`.
+4. Open that address (or enter it in the iPhone app) and **Enlist** with your invite code.
+5. Close sign-ups: Render → **rebel-run** → **Environment** → set `REGISTRATION_MODE` to `closed` → **Save**.
+
+Every push to `main` redeploys automatically; database migrations run on start-up.
+
+Good to know:
+- Free Render web services get 750 hours a month, enough for one app running all month.
+- Neon's free plan has 0.5 GB of storage, which is years of runs. Download a copy now and then from
+  **Settings → Export all data**.
+- Spotify: add `https://<your address>/api/spotify/callback` as the redirect URI and set
+  `SPOTIFY_CLIENT_ID` in Render's Environment tab.
 
 ---
 

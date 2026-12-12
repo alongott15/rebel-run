@@ -50,7 +50,8 @@ final class APIClient {
         config.httpCookieStorage = nil
         config.urlCache = nil
         config.requestCachePolicy = .reloadIgnoringLocalCacheData
-        config.timeoutIntervalForRequest = 20
+        // Free hosting (e.g. Render) sleeps when idle and needs up to a minute to wake up.
+        config.timeoutIntervalForRequest = 75
         config.waitsForConnectivity = false
         session = URLSession(configuration: config)
     }

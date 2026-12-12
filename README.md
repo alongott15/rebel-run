@@ -129,7 +129,8 @@ rewards consistency rather than heroics.
 
 ## Put it on your iPhone
 
-Rebel Run runs on a small server you control (passkeys, GPS and secure cookies need **HTTPS**).
+Rebel Run runs on a server you control (passkeys, GPS and secure cookies need **HTTPS**):
+free on **Render + Neon**, or a small VPS with a one-paste setup.
 👉 Step-by-step server guide: **[docs/DEPLOY.md](docs/DEPLOY.md)**. Then choose:
 
 ### Native iPhone app (recommended)
@@ -231,7 +232,7 @@ deploy/             Caddyfile for automatic HTTPS
 | `SECRET_KEY` | — (required in prod) | 32+ random characters |
 | `APP_ORIGIN` | `http://localhost:5173` | Public `https://` origin; passkeys are bound to it |
 | `REGISTRATION_MODE` | `first_user` | `first_user`, `invite` (+`INVITE_CODE`), `open`, `closed` |
-| `DATABASE_URL` | SQLite in `backend/instance/` | e.g. `postgresql+psycopg://…` |
+| `DATABASE_URL` | SQLite in `backend/instance/` | Or PostgreSQL: `postgresql://…` / `postgres://…` (e.g. Neon) |
 | `TRUSTED_PROXY_COUNT` | `0` | Number of reverse proxies to trust for client IPs (`1` behind Caddy) |
 | `SESSION_IDLE_DAYS` / `SESSION_MAX_DAYS` | `14` / `60` | Session lifetimes |
 | `LOCKOUT_THRESHOLD` | `5` | Failed logins before exponential lockout |

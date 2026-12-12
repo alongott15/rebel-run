@@ -114,6 +114,12 @@ final class AppModel {
         phase = .needsServer
     }
 
+    /// Nudges a sleeping free-tier server awake so it's ready by the time the pilot needs it.
+    func warmUp() {
+        guard api.baseURL != nil else { return }
+        Task.detached { let _: OK? = try? await APIClient.shared.get("/health") }
+    }
+
     // MARK: data
 
     func refreshUser() async {

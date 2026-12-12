@@ -26,23 +26,51 @@ def _int(name: str, default: int) -> int:
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 
+def database_url(raw: str | None, default: str) -> str:
+    """Normalise a database URL. Hosted Postgres providers (Neon, Render, Heroku…) hand out
+    postgres:// or postgresql:// URLs; SQLAlchemy needs the psycopg (v3) driver named explicitly."""
+    url = (raw or "").strip()
+    if not url:
+        return default
+    for prefix in ("postgres://", "postgresql://"):
+        if url.startswith(prefix):
+            return "postgresql+psycopg://" + url[len(prefix):]
+    return url
+
+
+def engine_options(url: str) -> dict:
+    opts: dict = {"pool_pre_ping": True}
+    if url.startswith("postgresql"):
+        # Serverless Postgres (e.g. Neon) suspends when idle and may sit behind a pooler:
+        # recycle connections before the server drops them and skip server-side prepared statements.
+        opts.update(pool_recycle=240, pool_size=5, max_overflow=5,
+                    connect_args={"prepare_threshold": None, "connect_timeout": 20})
+    return opts
+
+
+def _origin() -> str:
+    # Render sets RENDER_EXTERNAL_URL (https://<service>.onrender.com) for every web service.
+    raw = os.environ.get("APP_ORIGIN") or os.environ.get("RENDER_EXTERNAL_URL") or "http://localhost:5173"
+    return raw.strip().rstrip("/")
+
+
 class Config:
     ENV_NAME = "base"
 
     SECRET_KEY = os.environ.get("SECRET_KEY", "")
 
-    SQLALCHEMY_DATABASE_URI = os.environ.get(
-        "DATABASE_URL", f"sqlite:///{BASE_DIR / 'instance' / 'rebelrun.db'}"
+    SQLALCHEMY_DATABASE_URI = database_url(
+        os.environ.get("DATABASE_URL"), f"sqlite:///{BASE_DIR / 'instance' / 'rebelrun.db'}"
     )
     SQLALCHEMY_TRACK_MODIFICATIONS = False
-    SQLALCHEMY_ENGINE_OPTIONS = {"pool_pre_ping": True}
+    SQLALCHEMY_ENGINE_OPTIONS = engine_options(SQLALCHEMY_DATABASE_URI)
 
     # Upload / body size cap (GPX files are the largest payloads).
     MAX_CONTENT_LENGTH = 6 * 1024 * 1024
 
     # Public origin the app is served from, e.g. https://rebelrun.example.com.
     # Used for WebAuthn (passkeys), Origin checks and calendar feed links.
-    APP_ORIGIN = os.environ.get("APP_ORIGIN", "http://localhost:5173")
+    APP_ORIGIN = _origin()
     # Extra allowed origins (comma separated), e.g. the Vite dev server.
     EXTRA_ORIGINS = [o.strip() for o in os.environ.get("EXTRA_ORIGINS", "").split(",") if o.strip()]
     WEBAUTHN_RP_NAME = os.environ.get("WEBAUTHN_RP_NAME", "Rebel Run")
@@ -108,7 +136,9 @@ class TestingConfig(Config):
     SPOTIFY_ACCOUNTS_BASE = "https://accounts.spotify.test"
     SPOTIFY_API_BASE = "https://api.spotify.test/v1"
     SECRET_KEY = "test-secret-key-that-is-long-enough-1234567890"  # noqa: S105  # nosec B105
-    SQLALCHEMY_DATABASE_URI = "sqlite://"
+    # Set TEST_DATABASE_URL to run the suite against PostgreSQL (CI does).
+    SQLALCHEMY_DATABASE_URI = database_url(os.environ.get("TEST_DATABASE_URL"), "sqlite://")
+    SQLALCHEMY_ENGINE_OPTIONS = engine_options(SQLALCHEMY_DATABASE_URI)
     APP_ORIGIN = "http://localhost"
     EXTRA_ORIGINS: list[str] = []
     COOKIE_SECURE = False

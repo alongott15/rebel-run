@@ -24,7 +24,9 @@ struct RebelRunApp: App {
         .onChange(of: scenePhase) { _, phase in
             switch phase {
             case .background: lock.didEnterBackground()
-            case .active: lock.didBecomeActive(running: app.activeRun != nil)
+            case .active:
+                lock.didBecomeActive(running: app.activeRun != nil)
+                app.warmUp()
             default: break
             }
         }

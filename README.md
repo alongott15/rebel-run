@@ -136,8 +136,9 @@ Rebel Run runs on a small server you control (passkeys, GPS and secure cookies n
 
 Tracks with the screen locked, shows your run on the Lock Screen and Dynamic Island,
 saves runs to Apple Health and imports Apple Watch runs.
-👉 **[ios/README.md](ios/README.md)** — install with Xcode and a free Apple ID, sideload the
-unsigned IPA that CI builds, or ship it through TestFlight.
+👉 **[ios/README.md](ios/README.md)**. It's free with your Apple ID: add the AltStore/SideStore source
+`https://github.com/alongott15/rebel-run/releases/latest/download/altstore-source.json` for one-tap
+installs and automatic updates, or build it from Xcode on a Mac. TestFlight works too ($99/year).
 
 ### Web app (no install)
 

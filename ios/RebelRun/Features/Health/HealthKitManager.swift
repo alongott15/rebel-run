@@ -24,13 +24,23 @@ final class HealthKitManager {
 
     func requestAuthorization() async throws {
         guard Self.available else { throw HealthError.unavailable }
-        try await store.requestAuthorization(toShare: shareTypes, read: readTypes)
+        do {
+            try await store.requestAuthorization(toShare: shareTypes, read: readTypes)
+        } catch {
+            // Sideloaded builds signed with a free Apple ID may not be granted the HealthKit entitlement.
+            if (error as NSError).localizedDescription.localizedCaseInsensitiveContains("entitlement") {
+                throw HealthError.notEntitled
+            }
+            throw error
+        }
     }
 
     enum HealthError: LocalizedError {
-        case unavailable, notAllowed
+        case unavailable, notAllowed, notEntitled
         var errorDescription: String? {
             switch self {
+            case .notEntitled:
+                return "This copy of Rebel Run wasn't given Apple Health access when it was installed. Install it from Xcode to use Health, or import runs as GPX files."
             case .unavailable: return "Apple Health isn't available on this device."
             case .notAllowed: return "Rebel Run isn't allowed to write to Apple Health. Check Settings › Health › Data Access."
             }

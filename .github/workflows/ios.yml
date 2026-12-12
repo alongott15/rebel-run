@@ -139,23 +139,53 @@ jobs:
           path: ios/build/test.log
           retention-days: 7
 
-      - name: Build unsigned IPA (sideload with AltStore/SideStore, or re-sign)
+      - name: Build IPA for sideloading (AltStore / SideStore / Sideloadly)
         working-directory: ios
         run: |
           set -o pipefail
           xcodebuild build \
             -project RebelRun.xcodeproj -scheme RebelRun -configuration Release \
             -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build/device \
+            CURRENT_PROJECT_VERSION=${{ github.run_number }} \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
             2>&1 | tee build/device.log | grep -E "error:|\*\* BUILD" || true
           grep -q "\*\* BUILD SUCCEEDED \*\*" build/device.log
+          APP=build/device/Build/Products/Release-iphoneos/RebelRun.app
+          # Placeholder (ad-hoc) signature that carries the entitlements, so AltStore/SideStore
+          # know to request Apple Health when they re-sign the app with your Apple ID.
+          codesign --force --sign - "$APP/PlugIns/RebelRunWidgets.appex"
+          codesign --force --sign - --entitlements RebelRun/RebelRun.entitlements "$APP"
+          codesign -d --entitlements - --xml "$APP" 2>/dev/null | plutil -p - || true
           mkdir -p build/ipa/Payload
-          cp -R build/device/Build/Products/Release-iphoneos/RebelRun.app build/ipa/Payload/
-          (cd build/ipa && zip -qry ../RebelRun-unsigned.ipa Payload)
-          ls -lh build/RebelRun-unsigned.ipa
+          cp -R "$APP" build/ipa/Payload/
+          (cd build/ipa && zip -qry ../RebelRun.ipa Payload)
+          ls -lh build/RebelRun.ipa
 
       - uses: actions/upload-artifact@v4
         with:
-          name: RebelRun-unsigned-ipa
-          path: ios/build/RebelRun-unsigned.ipa
+          name: RebelRun-ipa
+          path: ios/build/RebelRun.ipa
           retention-days: 14
+
+      - name: Publish the build as a GitHub Release + AltStore source (main only)
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        working-directory: ios
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          BUILD: ${{ github.run_number }}
+        run: |
+          VERSION=$(grep -E '^[[:space:]]+MARKETING_VERSION:' project.yml | head -1 | sed -E 's/.*"([^"]+)".*/\1/')
+          TAG="ios-v${VERSION}-${BUILD}"
+          URL="https://github.com/${REPO}/releases/download/${TAG}/RebelRun.ipa"
+          python3 tools/make_altstore_source.py \
+            --app build/device/Build/Products/Release-iphoneos/RebelRun.app --ipa build/RebelRun.ipa \
+            --version "$VERSION" --build "$BUILD" --download-url "$URL" --repo "$REPO" \
+            --out build/altstore-source.json
+          gh release create "$TAG" build/RebelRun.ipa build/altstore-source.json \
+            --repo "$REPO" --target "$GITHUB_SHA" --latest \
+            --title "Rebel Run for iPhone ${VERSION} (build ${BUILD})" \
+            --notes "Install with AltStore or SideStore by adding the source https://github.com/${REPO}/releases/latest/download/altstore-source.json — or sideload RebelRun.ipa with Sideloadly. See ios/README.md."
+          # Keep only the five newest iPhone builds.
+          gh release list --repo "$REPO" --limit 100 --json tagName --jq '.[].tagName | select(startswith("ios-v"))' \
+            | tail -n +6 | xargs -r -n1 gh release delete --repo "$REPO" --yes --cleanup-tag

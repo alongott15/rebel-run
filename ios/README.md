@@ -47,38 +47,64 @@ The app needs your server reachable over **HTTPS** (plain `http://` is only acce
 `localhost` / `*.local` while developing). Follow [docs/DEPLOY.md](../docs/DEPLOY.md).
 On first launch the app asks for the server address, e.g. `rebelrun.example.com`.
 
-## 2. Install the app on your iPhone
+## 2. Install the app on your iPhone (free)
 
-Pick one:
+Both free routes use your normal Apple ID. Apple lets free accounts run self-installed apps for
+**7 days** at a time, and up to 3 such apps at once. Option A renews automatically; with option B
+you press ▶︎ again. Your plan, runs and progress live on your server, so a refresh loses nothing.
 
-### A. Mac + Xcode with your free Apple ID (simplest)
+### Option A — AltStore or SideStore (one tap installs and automatic updates)
 
-1. Install Xcode 16+ from the Mac App Store, then XcodeGen: `brew install xcodegen`.
-2. Make the bundle ID yours (free accounts need a unique one). In `ios/project.yml` change
-   `com.rebelrun.app` (and `com.rebelrun.app.widgets`, `…tests`, `…uitests`) to e.g. `com.yourname.rebelrun`.
-3. Generate and open the project:
+Every build that passes CI on `main` is published as a GitHub Release, together with an
+**AltStore source**: a feed that lets AltStore/SideStore install Rebel Run and offer updates.
+
+1. Install a sideloading store once (this first setup needs a Mac or Windows PC):
+   - **AltStore**: <https://altstore.io> → install AltServer on your computer → install AltStore on
+     your iPhone. AltStore re-signs apps in the background when your iPhone and computer share Wi‑Fi.
+   - or **SideStore**: <https://sidestore.io>. Same idea, but after setup it refreshes apps
+     without the computer.
+2. On your iPhone, open AltStore/SideStore → **Sources** → **+** and add:
+   ```
+   https://github.com/alongott15/rebel-run/releases/latest/download/altstore-source.json
+   ```
+3. Open **Rebel Run** in that source → **Free** / **Install**, and sign in with your Apple ID when asked.
+4. iPhone **Settings → General → VPN & Device Management** → trust your Apple ID (first time only),
+   and turn on **Settings → Privacy & Security → Developer Mode** if iOS asks.
+
+New versions show up as updates in AltStore/SideStore. You can also download `RebelRun.ipa` from
+the [Releases page](https://github.com/alongott15/rebel-run/releases) and install it with
+[Sideloadly](https://sideloadly.io) from a Mac or PC.
+
+Notes:
+- The Lock Screen / Dynamic Island widget is an app extension, so the app uses 2 of the free
+  account's App IDs (10 per week).
+- Apple Health needs the HealthKit capability. If your sideloading store can't enable it for a free
+  account, the app tells you, and everything else keeps working (GPX import still brings in watch runs).
+
+### Option B — Mac + Xcode (free Apple ID, builds from source)
+
+1. Install **Xcode 16+** from the Mac App Store and XcodeGen: `brew install xcodegen`.
+2. In Xcode › **Settings › Accounts**, add your Apple ID; it gets a free **Personal Team**.
+3. Edit [`ios/Signing.xcconfig`](Signing.xcconfig): set `REBELRUN_BUNDLE_ID` to something unique
+   such as `com.yourname.rebelrun`. Optionally paste your team ID into `DEVELOPMENT_TEAM`.
+4. Generate and open the project:
    ```bash
    cd ios
    xcodegen generate
    open RebelRun.xcodeproj
    ```
-4. Select the **RebelRun** target → *Signing & Capabilities* → Team: your Apple ID (“Personal Team”).
-   Do the same for **RebelRunWidgets**.
-5. Plug in your iPhone, enable *Settings → Privacy & Security → Developer Mode*, pick it as the run
-   destination and press ▶︎. The first time, trust the developer in *Settings → General → VPN & Device Management*.
+5. If you left `DEVELOPMENT_TEAM` empty: select the **RebelRun** and **RebelRunWidgets** targets →
+   *Signing & Capabilities* → Team: your Personal Team.
+6. Connect your iPhone with a cable, turn on **Developer Mode** (Settings › Privacy & Security), pick
+   the iPhone as the destination and press ▶︎. The first time, trust your developer certificate in
+   *Settings › General › VPN & Device Management*.
 
-Apps signed with a free account expire after **7 days** — just press ▶︎ again to refresh.
+After 7 days the app stops opening: plug in and press ▶︎ again. Apple Health works with this route.
 
-### B. Unsigned IPA from CI + AltStore / SideStore (no Mac needed after setup)
+### Later: TestFlight (paid, no 7-day limit)
 
-Every push builds `RebelRun-unsigned.ipa` (GitHub → Actions → **iOS** → artifacts).
-Install it with [AltStore](https://altstore.io) or [SideStore](https://sidestore.io), which sign it
-with your Apple ID on-device. The same 7-day refresh applies (AltStore does it automatically).
-
-### C. TestFlight / App Store (paid Apple Developer Program, $99/year)
-
-Set your team in Xcode, then *Product → Archive → Distribute App → TestFlight*.
-No 7-day expiry, and you can turn on passkeys (below).
+With the Apple Developer Program ($99/year) the same project can go to TestFlight:
+*Product → Archive → Distribute App → TestFlight*. That also unlocks native passkeys (below).
 
 ---
 

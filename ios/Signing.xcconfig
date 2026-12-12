@@ -1,0 +1,10 @@
+// Signing for installing Rebel Run on your own iPhone with Xcode and a free Apple ID.
+// Edit the two values below, then run `xcodegen generate` and open RebelRun.xcodeproj.
+
+// Your team ID. Free accounts: add your Apple ID in Xcode › Settings › Accounts, then copy the
+// 10-character ID of your "Personal Team" (or leave this empty and pick the team in Xcode).
+DEVELOPMENT_TEAM =
+
+// A bundle ID only you use, e.g. com.yourname.rebelrun (letters, digits, dots and hyphens).
+// The Lock Screen widget automatically uses <this>.widgets.
+REBELRUN_BUNDLE_ID = com.rebelrun.app

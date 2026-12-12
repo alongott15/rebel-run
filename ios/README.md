@@ -59,10 +59,10 @@ Every build that passes CI on `main` is published as a GitHub Release, together 
 **AltStore source**: a feed that lets AltStore/SideStore install Rebel Run and offer updates.
 
 1. Install a sideloading store once (this first setup needs a Mac or Windows PC):
-   - **AltStore**: <https://altstore.io> → install AltServer on your computer → install AltStore on
-     your iPhone. AltStore re-signs apps in the background when your iPhone and computer share Wi‑Fi.
-   - or **SideStore**: <https://sidestore.io>. Same idea, but after setup it refreshes apps
-     without the computer.
+   - **SideStore**: <https://sidestore.io>. Works in every country, and after setup it refreshes
+     apps without the computer.
+   - or **AltStore**: <https://altstore.io>. Its newer "AltStore PAL" is EU-only; elsewhere use
+     SideStore, or Sideloadly below.
 2. On your iPhone, open AltStore/SideStore → **Sources** → **+** and add:
    ```
    https://github.com/alongott15/rebel-run/releases/latest/download/altstore-source.json
@@ -71,9 +71,13 @@ Every build that passes CI on `main` is published as a GitHub Release, together 
 4. iPhone **Settings → General → VPN & Device Management** → trust your Apple ID (first time only),
    and turn on **Settings → Privacy & Security → Developer Mode** if iOS asks.
 
-New versions show up as updates in AltStore/SideStore. You can also download `RebelRun.ipa` from
-the [Releases page](https://github.com/alongott15/rebel-run/releases) and install it with
-[Sideloadly](https://sideloadly.io) from a Mac or PC.
+New versions show up as updates in AltStore/SideStore.
+
+**Simplest anywhere: Sideloadly.** Download `RebelRun.ipa` from the
+[latest release](https://github.com/alongott15/rebel-run/releases/latest), open
+[Sideloadly](https://sideloadly.io) on your Mac or PC, connect the iPhone with a cable, drag the IPA
+in, enter your Apple ID and press **Start**. Repeat within 7 days to renew, using the same
+or a newer IPA.
 
 Notes:
 - The Lock Screen / Dynamic Island widget is an app extension, so the app uses 2 of the free

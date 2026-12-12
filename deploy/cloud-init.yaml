@@ -23,5 +23,5 @@ runcmd:
     - |
       set -a; . /root/rebelrun-settings.env; set +a
       apt-get update -y -q && apt-get install -y -q git
-      git clone -q --depth 1 --branch claude/star-wars-marathon-app-ubh2mf https://github.com/alongott15/react-flask-int.git /opt/rebelrun
+      git clone -q --depth 1 --branch main https://github.com/alongott15/rebel-run.git /opt/rebelrun
       bash /opt/rebelrun/deploy/install.sh > /var/log/rebelrun-install.log 2>&1

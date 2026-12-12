@@ -14,8 +14,8 @@
 #   REBELRUN_DRY_RUN=1    only resolve settings and write .env into REBELRUN_DIR (for testing)
 set -euo pipefail
 
-REPO="${REBELRUN_REPO:-https://github.com/alongott15/react-flask-int.git}"
-BRANCH="${REBELRUN_BRANCH:-claude/star-wars-marathon-app-ubh2mf}"
+REPO="${REBELRUN_REPO:-https://github.com/alongott15/rebel-run.git}"
+BRANCH="${REBELRUN_BRANCH:-main}"
 DIR="${REBELRUN_DIR:-/opt/rebelrun}"
 DOMAIN="${REBELRUN_DOMAIN:-}"
 INVITE="${REBELRUN_INVITE_CODE:-}"

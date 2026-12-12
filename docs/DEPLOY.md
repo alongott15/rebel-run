@@ -53,7 +53,7 @@ the volume made writable for that user.
 2. **Install Docker** on the server: <https://docs.docker.com/engine/install/>.
 3. **Get the code and configure it:**
    ```bash
-   git clone <this repo> rebelrun && cd rebelrun
+   git clone https://github.com/alongott15/rebel-run.git rebelrun && cd rebelrun
    cp .env.example .env
    python3 -c "import secrets; print(secrets.token_urlsafe(48))"   # paste as SECRET_KEY
    nano .env    # set REBELRUN_DOMAIN, APP_ORIGIN=https://<same domain>, SECRET_KEY

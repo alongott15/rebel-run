@@ -26,6 +26,7 @@ from sqlalchemy import (
     UniqueConstraint,
     event,
 )
+from sqlalchemy import false as sa_false
 from sqlalchemy.engine import Engine
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -82,6 +83,8 @@ class User(db.Model):
     spotify: Mapped[SpotifyLink | None] = relationship(cascade="all, delete-orphan", back_populates="user", uselist=False)
     oauth_states: Mapped[list[OAuthState]] = relationship(cascade="all, delete-orphan", back_populates="user")
     checkins: Mapped[list[CheckIn]] = relationship(cascade="all, delete-orphan", back_populates="user")
+    body_entries: Mapped[list[BodyEntry]] = relationship(cascade="all, delete-orphan", back_populates="user")
+    training_sessions: Mapped[list[TrainingSession]] = relationship(cascade="all, delete-orphan", back_populates="user")
 
 
 def _default_ship() -> dict[str, str]:
@@ -110,6 +113,15 @@ class Profile(db.Model):
     title: Mapped[str | None] = mapped_column(String(32), default="title_recruit")
     ship: Mapped[dict[str, str] | None] = mapped_column(JSON, default=_default_ship)
     story_seen: Mapped[list[str] | None] = mapped_column(JSON, default=list)
+    # Weight-loss journey (off until the pilot turns it on). Health data: only ever shown to its owner.
+    body_enabled: Mapped[bool] = mapped_column(Boolean, default=False, server_default=sa_false())
+    body_display: Mapped[str] = mapped_column(String(8), default="numbers", server_default="numbers")  # numbers | trend
+    height_cm: Mapped[float | None] = mapped_column(Float)
+    birth_year: Mapped[int | None] = mapped_column(Integer)
+    sex: Mapped[str | None] = mapped_column(String(8))  # female | male | None (not given)
+    goal_weight_kg: Mapped[float | None] = mapped_column(Float)
+    goal_rate_kg_week: Mapped[float | None] = mapped_column(Float)
+    goal_set_on: Mapped[date | None] = mapped_column(Date)
 
     user: Mapped[User] = relationship(back_populates="profile")
 
@@ -223,6 +235,8 @@ class Run(db.Model):
     elevation_gain_m: Mapped[float | None] = mapped_column(Float)
     avg_hr: Mapped[int | None] = mapped_column(Integer)
     splits: Mapped[list[int] | None] = mapped_column(JSON)
+    # Did the pilot eat enough before/during this run? (asked after long runs)
+    fueled: Mapped[bool | None] = mapped_column(Boolean)
     workout_id: Mapped[str | None] = mapped_column(
         ForeignKey("planned_workouts.id", ondelete="SET NULL"), unique=True
     )
@@ -318,3 +332,44 @@ class OAuthState(db.Model):
     expires_at: Mapped[datetime] = mapped_column(DateTime)
 
     user: Mapped[User] = relationship(back_populates="oauth_states")
+
+
+class BodyEntry(db.Model):
+    """One weigh-in per day (the latest one that day wins)."""
+
+    __tablename__ = "body_entries"
+    __table_args__ = (UniqueConstraint("user_id", "date", name="uq_body_entries_user_date"),)
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    date: Mapped[date] = mapped_column(Date, index=True)
+    weight_kg: Mapped[float] = mapped_column(Float)
+    waist_cm: Mapped[float | None] = mapped_column(Float)
+    source: Mapped[str] = mapped_column(String(8), default="manual")  # manual | health
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+    updated_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow, onupdate=utcnow)
+
+    user: Mapped[User] = relationship(back_populates="body_entries")
+
+
+class TrainingSession(db.Model):
+    """A guided bodyweight strength or mobility session."""
+
+    __tablename__ = "training_sessions"
+    __table_args__ = (UniqueConstraint("user_id", "client_id", name="uq_training_sessions_user_client"),)
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    client_id: Mapped[str] = mapped_column(String(64), default=new_id)
+    kind: Mapped[str] = mapped_column(String(12))  # strength | mobility
+    routine: Mapped[str] = mapped_column(String(32))
+    level: Mapped[int] = mapped_column(Integer, default=1)
+    started_at: Mapped[datetime] = mapped_column(DateTime, index=True)
+    local_date: Mapped[date] = mapped_column(Date, index=True)
+    duration_sec: Mapped[int] = mapped_column(Integer)
+    rpe: Mapped[int | None] = mapped_column(Integer)
+    workout_id: Mapped[str | None] = mapped_column(ForeignKey("planned_workouts.id", ondelete="SET NULL"), index=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+
+    user: Mapped[User] = relationship(back_populates="training_sessions")
+

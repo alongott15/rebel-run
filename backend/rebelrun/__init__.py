@@ -65,9 +65,9 @@ def create_app(config_name: str | None = None) -> Flask:
 
 
 def _register_blueprints(app: Flask) -> None:
-    from .api import account, auth, calendar, game, hangar, passkeys, plan, recovery, runs, spotify
+    from .api import account, auth, body, calendar, game, hangar, passkeys, plan, recovery, runs, sessions, spotify
 
-    for mod in (auth, passkeys, account, plan, runs, game, calendar, hangar, recovery, spotify):
+    for mod in (auth, passkeys, account, plan, runs, game, calendar, hangar, recovery, spotify, body, sessions):
         app.register_blueprint(mod.bp)
 
     @app.get("/api/health")

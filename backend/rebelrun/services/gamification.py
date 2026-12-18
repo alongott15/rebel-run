@@ -203,6 +203,51 @@ def compute_state(user: User, today: date | None = None) -> dict[str, Any]:
         if i >= 30:
             acc.unlock("medbay_30", at)
 
+    # ---- weight-loss journey habits: weigh-ins, guided sessions, fuelled boss fights
+    per_week: dict[date, int] = defaultdict(int)
+    first_of_week: dict[date, date] = {}
+    entries = sorted(user.body_entries, key=lambda e: e.date)
+    for e in entries:
+        monday = monday_of(e.date)
+        first_of_week.setdefault(monday, e.date)
+        if per_week[monday] < lore.WEIGH_IN_XP_PER_WEEK:
+            per_week[monday] += 1
+            acc.xp(lore.WEIGH_IN_XP, "weigh_in", "Weigh-in logged", datetime.combine(e.date, time(8, 0)), e.id)
+    streak_weeks = 0
+    prev_monday: date | None = None
+    for monday in sorted(first_of_week):
+        streak_weeks = streak_weeks + 1 if prev_monday and (monday - prev_monday).days == 7 else 1
+        prev_monday = monday
+        if streak_weeks >= 4:
+            acc.unlock("ledger_4", datetime.combine(first_of_week[monday], time(8, 0)))
+            break
+    _steady_descent(acc, entries)
+
+    strength_sessions = mobility_sessions = 0
+    xp_days: set[tuple[str, date]] = set()
+    for s in sorted(user.training_sessions, key=lambda s: s.started_at):
+        if s.kind == "strength":
+            strength_sessions += 1
+            if strength_sessions >= 12:
+                acc.unlock("reinforced_hull", s.started_at, s.id)
+        else:
+            mobility_sessions += 1
+            if mobility_sessions >= 10:
+                acc.unlock("nimbara_calm", s.started_at, s.id)
+        # Sessions done for a planned strength mission earn that mission's XP instead.
+        if s.workout_id is None and (s.kind, s.local_date) not in xp_days:
+            xp_days.add((s.kind, s.local_date))
+            label = "Droid maintenance session" if s.kind == "strength" else "Mobility session"
+            acc.xp(lore.SESSION_XP.get(s.kind, 10), "session", label, s.started_at, s.id)
+
+    fuelled = 0
+    for r in runs:
+        w = r.workout
+        if r.fueled and w and w.kind in ("long", "race") and completion_ratio(w, r) >= COMPLETE_AT:
+            fuelled += 1
+            if fuelled >= 3:
+                acc.unlock("fuelled_boss_3", r.started_at, r.id)
+
     # ---- weeks, streaks
     by_week: dict[date, list[PlannedWorkout]] = defaultdict(list)
     for w in workouts:
@@ -333,6 +378,28 @@ def compute_state(user: User, today: date | None = None) -> dict[str, Any]:
         "recent_xp": [{**e, "at": iso(e["at"])} for e in events_sorted[:12]],
         "ranks": [{"threshold": t, "name": n} for t, n in lore.RANKS],
     }
+
+
+def _steady_descent(acc: _Acc, entries: list[Any]) -> None:
+    """Four consecutive weeks where the week-end trend fell, but by no more than 1% of body weight."""
+    from .body import trend_points
+
+    points = trend_points(entries)
+    if len(points) < 5:
+        return
+    week_end: dict[date, Any] = {}
+    for p in points:
+        week_end[monday_of(p.date)] = p  # last point of each week wins
+    mondays = sorted(week_end)
+    run = 0
+    for prev, cur in zip(mondays, mondays[1:], strict=False):
+        a, b = week_end[prev], week_end[cur]
+        loss = a.trend - b.trend
+        safe = (cur - prev).days == 7 and 0.05 <= loss <= 0.01 * a.trend
+        run = run + 1 if safe else 0
+        if run >= 4:
+            acc.unlock("steady_descent", datetime.combine(b.date, time(8, 0)))
+            return
 
 
 def diff_states(before: dict[str, Any], after: dict[str, Any]) -> dict[str, Any]:

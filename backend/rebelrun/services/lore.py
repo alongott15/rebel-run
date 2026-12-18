@@ -128,6 +128,10 @@ QUALITY_KINDS = {"tempo", "intervals", "fartlek", "hills"}
 
 XP_PER_KM = 10
 CHECKIN_XP = 10
+# Weight-loss journey: rewards follow habits (weighing in, strength and mobility), never kilos lost.
+WEIGH_IN_XP = 5
+WEIGH_IN_XP_PER_WEEK = 3
+SESSION_XP = {"strength": 30, "mobility": 15}
 WEEK_CLEARED_XP = 150
 WEEK_FLAWLESS_XP = 250
 
@@ -160,6 +164,11 @@ ACHIEVEMENTS: list[dict] = [
     {"code": "consistency_100", "name": "Centurion", "desc": "Log 100 runs.", "xp": 1000, "tier": "gold", "glyph": "orbit"},
     {"code": "medbay_7", "name": "Med-Bay Regular", "desc": "Complete 7 recovery check-ins.", "xp": 150, "tier": "bronze", "glyph": "heart"},
     {"code": "medbay_30", "name": "Iron Hull", "desc": "Complete 30 recovery check-ins.", "xp": 400, "tier": "silver", "glyph": "heart"},
+    {"code": "ledger_4", "name": "Quartermaster's Ledger", "desc": "Weigh in at least once a week for 4 weeks in a row.", "xp": 150, "tier": "bronze", "glyph": "ledger"},
+    {"code": "steady_descent", "name": "Steady Descent", "desc": "Lose weight at a safe pace (never more than 1% a week) for 4 weeks in a row.", "xp": 300, "tier": "silver", "glyph": "feather"},
+    {"code": "fuelled_boss_3", "name": "Fuelled the Boss", "desc": "Fuel up properly for 3 completed boss fights.", "xp": 200, "tier": "silver", "glyph": "fuel"},
+    {"code": "reinforced_hull", "name": "Reinforced Hull", "desc": "Complete 12 guided strength sessions.", "xp": 250, "tier": "silver", "glyph": "wrench"},
+    {"code": "nimbara_calm", "name": "Nimbara Calm", "desc": "Complete 10 mobility sessions.", "xp": 200, "tier": "bronze", "glyph": "lotus"},
 ]
 ACHIEVEMENT_BY_CODE = {a["code"]: a for a in ACHIEVEMENTS}
 for _planet in PLANETS[:-1]:

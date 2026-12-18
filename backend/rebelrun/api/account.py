@@ -15,7 +15,9 @@ from ..security.sessions import current_user, end_current_session, login_require
 from ..security.tokens import hash_token, random_token
 from ..services.gamification import compute_state, user_today
 from ..services.hangar import BASE_BLADES, owns
+from .body import entry_dict, settings_dict
 from .common import ApiError, parse, plan_dict, profile_dict, run_detail, user_dict
+from .sessions import session_dict
 
 bp = Blueprint("account", __name__, url_prefix="/api")
 
@@ -70,6 +72,11 @@ def export():
         "user": user_dict(user),
         "plans": [plan_dict(p, today) for p in user.plans],
         "runs": [run_detail(r) for r in sorted(user.runs, key=lambda r: r.started_at)],
+        "body": {
+            "settings": settings_dict(user),
+            "entries": [entry_dict(e) for e in sorted(user.body_entries, key=lambda e: e.date)],
+        },
+        "training_sessions": [session_dict(s) for s in sorted(user.training_sessions, key=lambda s: s.started_at)],
         # Spotify: which account is linked and your soundtracks — never the tokens.
         "spotify": (
             {"display_name": user.spotify.display_name, "soundtracks": user.spotify.settings}

@@ -98,6 +98,7 @@ def add_run():
         "elapsed_sec": body.elapsed_sec,
         "source": body.source,
         "rpe": body.rpe,
+        "fueled": body.fueled,
         "notes": body.notes,
     }
     if body.segments:
@@ -188,6 +189,8 @@ def patch_run(rid: str):
         run.rpe = body.rpe
     if "notes" in data:
         run.notes = (body.notes or "").strip() or None
+    if "fueled" in data:
+        run.fueled = body.fueled
     if body.unlink_workout:
         run.workout = None
     elif body.workout_id and body.workout_id != run.workout_id:

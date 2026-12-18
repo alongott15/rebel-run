@@ -136,6 +136,7 @@ class RunIn(Strict):
     notes: str | None = Field(default=None, max_length=2000)
     workout_id: str | None = Field(default=None, max_length=64)
     segments: list[list[Point]] | None = None
+    fueled: bool | None = None
 
     @field_validator("client_id", "workout_id")
     @classmethod
@@ -184,6 +185,7 @@ class RunPatchIn(Strict):
     notes: str | None = Field(default=None, max_length=2000)
     workout_id: str | None = Field(default=None, max_length=64)
     unlink_workout: bool = False
+    fueled: bool | None = None
 
 
 class WorkoutPatchIn(Strict):
@@ -279,3 +281,75 @@ class SpotifyPlayIn(Strict):
 
 class SpotifyControlIn(Strict):
     action: Literal["pause", "resume", "next", "previous"]
+
+
+# --------------------------------------------------------------------------- weight-loss journey
+
+
+def _utc_past(v: datetime) -> datetime:
+    if v.tzinfo is None:
+        v = v.replace(tzinfo=UTC)
+    v = v.astimezone(UTC).replace(tzinfo=None)
+    now = datetime.now(UTC).replace(tzinfo=None)
+    if v > now + timedelta(hours=1):
+        raise ValueError("Start time is in the future.")
+    if v.year < 2000:
+        raise ValueError("Start time is too far in the past.")
+    return v
+
+
+class BodySettingsIn(Strict):
+    """Partial update: only the fields sent are changed; send null to clear a value."""
+
+    enabled: bool | None = None
+    display: Literal["numbers", "trend"] | None = None
+    height_cm: float | None = Field(default=None, ge=120, le=230)
+    birth_year: int | None = Field(default=None, ge=1920)
+    sex: Literal["female", "male"] | None = None
+    goal_weight_kg: float | None = Field(default=None, ge=35, le=250)
+    goal_rate_kg_week: float | None = Field(default=None, ge=0.1, le=0.75)
+
+    @field_validator("birth_year")
+    @classmethod
+    def _adult(cls, v: int | None) -> int | None:
+        if v is not None and v > datetime.now(UTC).year - 16:
+            raise ValueError("Rebel Run's fuel plan is for adults (16+).")
+        return v
+
+
+class BodyEntryIn(Strict):
+    date: Date | None = None
+    weight_kg: float = Field(ge=30, le=300)
+    waist_cm: float | None = Field(default=None, ge=40, le=200)
+
+
+class BodyImportItem(Strict):
+    date: Date
+    weight_kg: float = Field(ge=30, le=300)
+
+
+class BodyImportIn(Strict):
+    entries: list[BodyImportItem] = Field(min_length=1, max_length=400)
+
+
+class SessionIn(Strict):
+    client_id: str | None = Field(default=None, max_length=64)
+    routine: str = Field(max_length=32)
+    level: int = Field(default=1, ge=1, le=3)
+    started_at: datetime
+    duration_sec: int = Field(ge=60, le=3 * 3600)
+    rpe: int | None = Field(default=None, ge=1, le=10)
+    workout_id: str | None = Field(default=None, max_length=64)
+
+    @field_validator("client_id", "workout_id")
+    @classmethod
+    def _ids(cls, v: str | None) -> str | None:
+        if v is not None and not UUID_RE.match(v):
+            raise ValueError("Invalid identifier.")
+        return v
+
+    @field_validator("started_at")
+    @classmethod
+    def _utc(cls, v: datetime) -> datetime:
+        return _utc_past(v)
+

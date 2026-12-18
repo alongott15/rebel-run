@@ -7,11 +7,12 @@ from datetime import timedelta
 from flask import Blueprint, jsonify
 
 from ..extensions import db
-from ..models import Run
+from ..models import Run, TrainingSession
 from ..security.sessions import current_user, login_required
-from ..services import lore
+from ..services import lore, routines
 from ..services.gamification import compute_state, monday_of, user_today, workout_status
 from ..services.hangar import credits, loadout
+from .body import body_state
 from .common import workout_dict
 from .plan import active_plan
 from .recovery import recovery_block
@@ -106,8 +107,46 @@ def dashboard():
             },
             "loadout": loadout(user.profile, user, state["rank"]["index"], set(state["unlocked_codes"])),
             "recovery": recovery_block(user, state["heat"]["level"]),
+            "body": _body_card(user, today),
+            "session_suggestion": _session_suggestion(user, today, today_missions),
         }
     )
+
+
+def _body_card(user, today):
+    if not user.profile.body_enabled:
+        return None
+    s = body_state(user, today)
+    return {k: s[k] for k in ("settings", "latest", "trend_kg", "weekly_rate_kg", "goal", "warnings", "stale", "fuel")} | {
+        "points": s["points"][-30:],
+    }
+
+
+def _session_suggestion(user, today, today_missions):
+    """A guided session that fits today: the planned strength mission, a cool-down after a run, or a rest-day reset."""
+    done_today = db.session.scalars(
+        db.select(TrainingSession).filter_by(user_id=user.id, local_date=today)
+    ).all()
+    strength = next((m for m in today_missions if m["kind"] == "strength" and m["status"] not in ("done", "skipped")), None)
+    strength_count = db.session.scalar(
+        db.select(db.func.count(TrainingSession.id))
+        .filter(TrainingSession.user_id == user.id, TrainingSession.kind == "strength")
+    ) or 0
+    level = routines.recommended_level(strength_count)
+    if strength is not None:
+        code = "strength_a" if strength_count % 2 == 0 else "strength_b"
+        return {"routine": routines.describe(code, level), "workout_id": strength["id"],
+                "reason": "Droid maintenance is on today's plan."}
+    if any(s.kind == "mobility" for s in done_today):
+        return None
+    ran_today = db.session.scalar(db.select(Run.id).filter_by(user_id=user.id, local_date=today)) is not None
+    if ran_today:
+        return {"routine": routines.describe("cooldown", level), "workout_id": None,
+                "reason": "Eight minutes of stretching after today's run."}
+    if not any(m["kind"] in lore.RUN_KINDS for m in today_missions):
+        return {"routine": routines.describe("rest_day_reset", level), "workout_id": None,
+                "reason": "A gentle reset for a med-bay day."}
+    return None
 
 
 @bp.get("/stats")

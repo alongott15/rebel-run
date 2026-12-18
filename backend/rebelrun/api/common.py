@@ -66,6 +66,8 @@ def profile_dict(p: Profile) -> dict[str, Any]:
         "title": p.title or "title_recruit",
         "ship": p.ship or {"hull": "scout", "engine": "standard", "paint": "rebel"},
         "story_seen": p.story_seen or [],
+        "body_enabled": bool(p.body_enabled),
+        "body_display": p.body_display or "numbers",
     }
 
 
@@ -116,6 +118,7 @@ def run_detail(r: Run) -> dict[str, Any]:
         "avg_hr": r.avg_hr,
         "splits": r.splits or [],
         "route": r.route_polyline,
+        "fueled": r.fueled,
         "created_at": iso(r.created_at),
     }
 

@@ -42,7 +42,7 @@ if real; then
 
   # Building the web app needs ~1 GB of RAM; give small servers some swap.
   mem_kb=$(awk '/MemTotal/ {print $2}' /proc/meminfo)
-  if [ "$mem_kb" -lt 2000000 ] && ! swapon --show | grep -q .; then
+  if [ "$mem_kb" -lt 2000000 ] && [ -z "$(swapon --show --noheadings 2>/dev/null)" ]; then
     log "Adding a 2 GB swap file"
     fallocate -l 2G /swapfile && chmod 600 /swapfile && mkswap /swapfile >/dev/null && swapon /swapfile
     grep -q '^/swapfile' /etc/fstab || echo '/swapfile none swap sw 0 0' >> /etc/fstab

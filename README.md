@@ -66,20 +66,20 @@ rewards consistency rather than heroics.
 - **Foundation → Base → Build → Peak → Taper → Race.** Run/walk first, long runs grow by at most ~15% (≤ 3 km) a week, every 4th week is a cutback, and the last three weeks taper.
 - Long runs are **time-capped (~3h15)** using your 5K time, so a slower runner isn't out for 4+ hours.
 - Optional **pace zones** and a marathon projection from a recent 5K.
-- **Strength sessions** ("Droid Maintenance") on rest days for injury prevention.
+- **Strength sessions** ("Droid Maintenance") on rest days for injury prevention, with a **guided bodyweight player** (no equipment) that calls each move.
 - Move, skip or recalibrate missions when life happens — logged runs and XP are kept.
 
 ### The game
 - **Ranks** from Cadet to Grandmaster — plus *Legend of the Long Run* when you finish.
 - **XP** for kilometres and completed missions, **weekly sector bonuses**, and **hyperlane streaks** (weeks in a row hitting ≥ 80% of missions — rest days never break a streak).
-- **32 achievements** (First Steps, Dawn Patrol, Comeback Pilot, Half the Galaxy, Through the Wall, Med-Bay Regular, planet liberations…).
+- **37 achievements** (First Steps, Dawn Patrol, Comeback Pilot, Half the Galaxy, Through the Wall, Med-Bay Regular, Reinforced Hull, planet liberations…).
 - **BX-42**, your coaching droid, with context-aware messages.
 - **Reactor heat**: an acute:chronic workload gauge that warns when this week is far above your 4-week average.
 - **Anti-overtraining by design:** XP per km is capped at 125% of the planned distance, so running further than planned earns nothing extra.
 - Pick your **blade colour** (cyan, emerald, violet, amber, crimson), and it themes the whole UI. An opening crawl starts your campaign.
 
 ### Characters along the way
-- **13 original characters**, each with a holo-portrait, bio and their own voice: Commander Vela Tor, BX-42, a **rebel ally** who coaches you through each planet's training phase (Sabo Renn, Kiri Vos, Ranger Tamsin Oak, Dax Ember, Baroness Seraphine Aerin) and a **Dominion boss** guarding its long runs (Sandlord Grusk, Frost Marshal Ysolde, Warden-9, Admiral Vorrhal, the Tempest Engine) — all the way to **Regent Vane** and his Wall at kilometre 32.
+- **14 original characters**, each with a holo-portrait, bio and their own voice: Commander Vela Tor, BX-42, Quartermaster Juno Pell (who runs the galley and your fuel plan), a **rebel ally** who coaches you through each planet's training phase (Sabo Renn, Kiri Vos, Ranger Tamsin Oak, Dax Ember, Baroness Seraphine Aerin) and a **Dominion boss** guarding its long runs (Sandlord Grusk, Frost Marshal Ysolde, Warden-9, Admiral Vorrhal, the Tempest Engine) — all the way to **Regent Vane** and his Wall at kilometre 32.
 - **Story transmissions** when you arrive on a planet, liberate it, and finish the marathon, with intercepted Dominion replies.
 - **Boss encounters** on long-run missions, and a "boss defeated" moment when you complete one.
 - **Crew roster** that fills in as you reach new planets; allies deliver your daily tip.
@@ -103,6 +103,17 @@ rewards consistency rather than heroics.
 ### Recovery check-in (med-bay)
 - A 30-second daily scan: sleep, soreness, energy and pain → a **readiness score** with a 7-day trend.
 - Conservative advice: low readiness on a hard day suggests downgrading, **pain always means rest**, and pain on 3 of 5 scans recommends seeing a physio or doctor. One tap skips or moves today's mission.
+
+### Weight-loss journey (optional)
+Losing weight and training for a marathon pull against each other, so this is built to protect the training:
+- **Weigh-ins and a smoothed trend** (an exponential moving average) that ignores day-to-day water swings; the weekly rate comes from a regression over the last three weeks.
+- **Safe goals only:** at most 0.75 kg (or 1% of body weight) a week, never below a healthy weight for your height (BMI 18.5), and a warning that pauses the deficit if you lose faster than 1% a week.
+- **A daily fuel plan tied to the training plan** from Quartermaster Juno Pell: calories (Mifflin-St Jeor plus that day's training), protein and carbs. A small deficit applies only on easy, strength and rest days. Long runs, the day before them, hard sessions, peak and taper weeks, race week and med-bay red days are fully fuelled.
+- **Habit rewards, never kilos:** XP for weigh-ins (capped at 3 a week), strength and mobility sessions, and fuelled boss fights, plus badges like *Ship's Ledger* (4 weeks of weigh-ins) and *Steady Descent* (4 weeks at a safe pace; too fast doesn't count).
+- **Training bay:** two full bodyweight strength routines in 3 levels, a short core & hips routine, and three mobility flows (post-run cool-down, rest-day reset, Nimbara flow), each with a guided timer and spoken cues. Strength missions complete when you finish one.
+- **Your choice of display:** numbers, or "trend only" to hide kilograms everywhere.
+- **Apple Health** (iPhone app): reads body weight from smart scales and writes the weigh-ins you log.
+- Private like everything else: never in the calendar feed, included in data export and account deletion. Not medical advice.
 
 ### Running
 - **Live GPS tracker:** accuracy, jitter and spike filtering; pause-aware segments; rolling and average pace.
@@ -247,7 +258,8 @@ Production refuses to start with a weak secret, a non-HTTPS origin or insecure c
 ## Known limits (honest notes)
 
 - **Web app on iPhone:** iOS pauses web apps when the screen locks, so the PWA keeps the screen awake during runs. The **native app** has no such limit (background location, Live Activity).
-- **Apple Health** is native-app only; the web app uses GPX import as the bridge.
+- **Apple Health** is native-app only (runs and body weight); the web app uses GPX import as the bridge for runs.
+- **The fuel plan is an estimate.** Energy needs vary by person; adjust by how training feels, and check with a doctor before combining a calorie deficit with marathon training.
 - **Passkeys in the native app** need a paid Apple Developer account (Associated Domains); password sign-in works with a free account.
 - **Sideloaded builds** signed with a free Apple ID expire every 7 days (re-run from Xcode or let AltStore refresh).
 - **Push notifications** aren't implemented; the native app schedules local mission reminders and both apps offer a private calendar feed.

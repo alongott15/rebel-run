@@ -168,7 +168,7 @@ jobs:
           retention-days: 14
 
       - name: Publish the build as a GitHub Release + AltStore source (main only)
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
         working-directory: ios
         env:
           GH_TOKEN: ${{ github.token }}

@@ -64,6 +64,7 @@ you press ▶︎ again. Your plan, runs and progress live on your server, so a r
 
 Every build that passes CI on `main` is published as a GitHub Release, together with an
 **AltStore source**: a feed that lets AltStore/SideStore install Rebel Run and offer updates.
+To publish a fresh build by hand, open **Actions → iOS → Run workflow** on `main`.
 
 1. Install a sideloading store once (this first setup needs a Mac or Windows PC):
    - **SideStore**: <https://sidestore.io>. Works in every country, and after setup it refreshes

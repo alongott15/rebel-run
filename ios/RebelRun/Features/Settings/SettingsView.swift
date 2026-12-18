@@ -21,6 +21,7 @@ struct SettingsView: View {
                 pilotSection(user)
                 trainingSection
                 healthSection
+                WeightJourneySection()
                 radioSection
                 securitySection(user)
                 calendarSection(user)

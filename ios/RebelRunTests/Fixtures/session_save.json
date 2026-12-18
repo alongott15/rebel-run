@@ -1,0 +1,35 @@
+{
+ "duplicate": false,
+ "reward": {
+  "credits_gained": 4,
+  "rank": {
+   "base_name": "Scout",
+   "index": 1,
+   "name": "Scout",
+   "next_name": "Pilot",
+   "next_threshold": 1200,
+   "progress": 0.9875,
+   "threshold": 400
+  },
+  "rank_up": false,
+  "streak": {
+   "best": 0,
+   "current": 0
+  },
+  "unlocked": [],
+  "xp_gained": 15,
+  "xp_total": 1190
+ },
+ "session": {
+  "duration_sec": 900,
+  "id": "63b50485-068f-4cdd-8e1c-8126ad426292",
+  "kind": "mobility",
+  "level": 1,
+  "local_date": "2026-12-18",
+  "routine": "nimbara_flow",
+  "routine_name": "Nimbara flow",
+  "rpe": 3,
+  "started_at": "2026-12-18T14:41:12Z",
+  "workout_id": null
+ }
+}

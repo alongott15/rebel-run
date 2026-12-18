@@ -134,7 +134,9 @@ final class TrackerTests: XCTestCase {
 
 final class CrewTests: XCTestCase {
     func testCastLoadsFromBundle() {
-        XCTAssertEqual(Crew.all.count, 13)
+        XCTAssertEqual(Crew.all.count, 14)
+        XCTAssertEqual(Crew.get("juno")?.name, "Quartermaster Juno Pell")
+        XCTAssertTrue(Crew.met(reached: [], seen: []).contains("juno"))
         XCTAssertEqual(Crew.ally(of: "dunerra")?.code, "sabo")
         XCTAssertEqual(Crew.boss(of: "aurelia")?.code, "vane")
         XCTAssertEqual(Crew.planetOrder.first, "dunerra")

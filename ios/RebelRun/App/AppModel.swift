@@ -14,6 +14,14 @@ struct RunLaunch: Identifiable, Equatable {
     static func == (a: RunLaunch, b: RunLaunch) -> Bool { a.id == b.id }
 }
 
+/// Pending guided strength / mobility session (shown full-screen above the tabs).
+struct SessionLaunch: Identifiable, Equatable {
+    let id = UUID()
+    var code: String
+    var level: Int? = nil
+    var workoutId: String? = nil
+}
+
 /// App-wide state: server, session, the signed-in pilot and their dashboard.
 @MainActor
 @Observable
@@ -27,6 +35,7 @@ final class AppModel {
     var authConfig: AuthConfig?
     var toast: Toast?
     var activeRun: RunLaunch?
+    var activeSession: SessionLaunch?
     var reward: RunSaveResponse?
     var showCrawl = false
     var pendingStory: StoryEvent?
@@ -77,7 +86,10 @@ final class AppModel {
     func signedIn(_ me: User) async {
         user = me
         phase = me.profile.onboarded ? .ready : .onboarding
-        if phase == .ready { await refreshDashboard() }
+        if phase == .ready {
+            await refreshDashboard()
+            await syncHealthWeight()
+        }
         Notifications.shared.refreshIfEnabled(app: self)
     }
 
@@ -103,6 +115,7 @@ final class AppModel {
         user = nil
         dashboard = nil
         activeRun = nil
+        activeSession = nil
         selectedTab = .base
         phase = .signedOut
         Notifications.shared.clearAll()
@@ -143,6 +156,20 @@ final class AppModel {
     func didChangeData() async {
         await refreshDashboard()
         await refreshUser()
+    }
+
+    /// Pulls new body-weight readings from Apple Health (smart scales etc.) when the pilot turned sync on.
+    /// Throttled; Rebel Run's own weigh-ins always win over imported ones on the server.
+    func syncHealthWeight(force: Bool = false) async {
+        guard user?.profile.bodyEnabled == true, HealthBody.shared.syncEnabled, force || HealthBody.shared.importDue else { return }
+        do {
+            if let r = try await HealthBody.shared.importRecent(api: api), r.imported > 0 {
+                await refreshDashboard()
+                if let reward = r.reward, reward.xpGained > 0 { show("Apple Health weigh-ins synced · +\(reward.xpGained) XP") }
+            }
+        } catch {
+            if force { handle(error) }
+        }
     }
 
     func updateProfile(_ patch: [String: Any]) async throws {

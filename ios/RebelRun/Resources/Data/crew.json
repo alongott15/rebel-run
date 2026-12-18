@@ -250,6 +250,39 @@
    "defeat": []
   },
   {
+   "code": "juno",
+   "name": "Quartermaster Juno Pell",
+   "role": "Galley quartermaster",
+   "faction": "rebel",
+   "planet": null,
+   "bio": "Runs the galley of the courier fleet and has fed three generations of runners. Believes a courier who skips breakfast before a boss fight is a courier who walks home.",
+   "quote": "Fuel the hard days. Trim the easy ones.",
+   "accent": "#ffb547",
+   "voice": {
+    "pitch": 1.08,
+    "rate": 1,
+    "prefer": [
+     "Tessa",
+     "Moira",
+     "Karen",
+     "en-ZA",
+     "en-IE"
+    ]
+   },
+   "arrive": null,
+   "liberate": null,
+   "start": [],
+   "km": [
+    "Remember to drink, courier. The galley can't refill you mid-dune."
+   ],
+   "target": [
+    "Done. Now come and eat something proper."
+   ],
+   "intro": null,
+   "taunts": [],
+   "defeat": []
+  },
+  {
    "code": "grusk",
    "name": "Sandlord Grusk",
    "role": "Dominion tax baron",

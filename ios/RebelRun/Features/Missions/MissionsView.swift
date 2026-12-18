@@ -238,10 +238,17 @@ struct MissionDetailView: View {
                     .buttonStyle(.bladeGhost)
             } else if !m.isRun {
                 let done = m.status == "done"
-                AsyncButton { await act(m, ["status": done ? "planned" : "done"], done ? "Marked as not done." : "Droid maintenance complete!") } label: {
-                    Label(done ? "Mark as not done" : "Mark complete", systemImage: done ? "arrow.uturn.backward" : "checkmark")
+                if !done {
+                    Button { app.activeSession = guidedSession(for: m) } label: {
+                        Label("Start guided session (bodyweight)", systemImage: "play.fill")
+                    }
+                    .buttonStyle(.blade)
+                    .accessibilityIdentifier("startGuidedStrength")
                 }
-                .buttonStyle(BladeButtonStyle(kind: done ? .ghost : .primary))
+                AsyncButton { await act(m, ["status": done ? "planned" : "done"], done ? "Marked as not done." : "Droid maintenance complete!") } label: {
+                    Label(done ? "Mark as not done" : "Already done it? Mark complete", systemImage: done ? "arrow.uturn.backward" : "checkmark")
+                }
+                .buttonStyle(.bladeGhost)
             } else if m.canLaunch {
                 Button { app.activeRun = RunLaunch(mission: m) } label: { Label("Launch mission", systemImage: "play.fill") }
                     .buttonStyle(BladeButtonStyle(kind: m.isBoss ? .gold : .primary))
@@ -285,6 +292,14 @@ struct MissionDetailView: View {
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Cancel") { moving = false } } }
         }
         .presentationDetents([.large])
+    }
+
+    /// Today's suggested strength routine when it's this mission, otherwise routine A at the recommended level.
+    private func guidedSession(for m: Mission) -> SessionLaunch {
+        if let s = app.dashboard?.sessionSuggestion, s.workoutId == m.id {
+            return SessionLaunch(code: s.routine.code, level: s.routine.level, workoutId: m.id)
+        }
+        return SessionLaunch(code: "strength_a", workoutId: m.id)
     }
 
     private func act(_ m: Mission, _ body: [String: Any], _ message: String) async {

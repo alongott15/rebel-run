@@ -46,6 +46,8 @@ struct Profile: Codable, Hashable {
     var title: String
     var ship: ShipLoadout
     var storySeen: [String]
+    var bodyEnabled: Bool?
+    var bodyDisplay: String?
 }
 
 struct User: Codable, Hashable {
@@ -250,6 +252,8 @@ struct Dashboard: Codable, Hashable {
     var game: DashGame
     var loadout: Loadout
     var recovery: Recovery
+    var body: BodyCard?
+    var sessionSuggestion: SessionSuggestion?
 }
 
 struct HangarItem: Codable, Hashable, Identifiable {
@@ -297,6 +301,7 @@ struct RunDetail: Codable, Hashable, Identifiable {
     var avgHr: Double?
     var splits: [Double]
     var route: String?
+    var fueled: Bool?
     var createdAt: String
 }
 
@@ -474,3 +479,125 @@ struct NowPlaying: Codable, Hashable {
     var progressMs: Int?
     var durationMs: Int?
 }
+
+// MARK: Weight-loss journey
+
+struct BodySettings: Codable, Hashable {
+    var enabled: Bool
+    var display: String          // numbers | trend
+    var heightCm: Double?
+    var birthYear: Int?
+    var sex: String?             // female | male
+    var goalWeightKg: Double?
+    var goalRateKgWeek: Double?
+    var showNumbers: Bool { display != "trend" }
+}
+
+struct BodyPoint: Codable, Hashable { var date: String; var weightKg: Double; var trendKg: Double }
+struct BodyEntry: Codable, Hashable, Identifiable { var id: String; var date: String; var weightKg: Double; var waistCm: Double?; var source: String }
+struct LatestWeighIn: Codable, Hashable { var date: String; var weightKg: Double }
+
+struct BodyGoal: Codable, Hashable {
+    var weightKg: Double
+    var rateKgWeek: Double
+    var toGoKg: Double
+    var reached: Bool
+    var projectedDate: String?
+    var setOn: String?
+}
+
+struct Fuel: Codable, Hashable {
+    var date: String
+    var dayType: String          // boss | load | quality | easy | strength | rest
+    var headline: String
+    var missionTitle: String?
+    var phase: String?
+    var maintenanceKcal: Int
+    var exerciseKcal: Int
+    var deficitKcal: Int
+    var targetKcal: Int
+    var proteinG: Int
+    var carbsG: [Int]
+    var deficitPaused: String?
+    var precise: Bool
+    var tips: [String]
+    var isFuelDay: Bool { deficitKcal == 0 }
+}
+
+struct BodyState: Codable, Hashable {
+    var settings: BodySettings
+    var latest: LatestWeighIn?
+    var trendKg: Double?
+    var weeklyRateKg: Double?
+    var bmi: Double?
+    var healthyMinKg: Double?
+    var maxRateKgWeek: Double
+    var goal: BodyGoal?
+    var warnings: [String]
+    var stale: Bool
+    var points: [BodyPoint]
+    var entries: [BodyEntry]
+    var fuel: Fuel?
+}
+
+struct BodyCard: Codable, Hashable {
+    var settings: BodySettings
+    var latest: LatestWeighIn?
+    var trendKg: Double?
+    var weeklyRateKg: Double?
+    var goal: BodyGoal?
+    var warnings: [String]
+    var stale: Bool
+    var fuel: Fuel?
+    var points: [BodyPoint]
+}
+
+struct WeighInResponse: Codable { var body: BodyState; var reward: Reward? }
+struct BodyImportResponse: Codable { var imported: Int; var body: BodyState; var reward: Reward? }
+
+struct RoutineExercise: Codable, Hashable, Identifiable { var code: String; var name: String; var cue: String; var id: String { code } }
+
+struct RoutineInfo: Codable, Hashable, Identifiable {
+    var code: String
+    var kind: String             // strength | mobility
+    var name: String
+    var summary: String
+    var leader: String
+    var level: Int?
+    var minutes: Int
+    var exercises: [RoutineExercise]
+    var id: String { code }
+}
+
+struct RoutineStep: Codable, Hashable {
+    var type: String             // work | rest | hold | transition
+    var exercise: String
+    var name: String
+    var cue: String
+    var seconds: Int
+    var side: String?
+    var round: Int
+    var rounds: Int
+}
+
+struct RoutineList: Codable { var level: Int; var routines: [RoutineInfo] }
+struct RoutineDetail: Codable { var routine: RoutineInfo; var steps: [RoutineStep] }
+struct SessionSuggestion: Codable, Hashable { var routine: RoutineInfo; var workoutId: String?; var reason: String }
+
+struct TrainingSessionInfo: Codable, Hashable, Identifiable {
+    var id: String
+    var kind: String
+    var routine: String
+    var routineName: String
+    var level: Int
+    var startedAt: String
+    var localDate: String
+    var durationSec: Int
+    var rpe: Int?
+    var workoutId: String?
+}
+
+struct SessionCounts: Codable, Hashable { var strength: Int; var mobility: Int }
+struct TrainingSessionList: Codable { var sessions: [TrainingSessionInfo]; var counts: SessionCounts; var level: Int }
+struct SessionSaveResponse: Codable { var session: TrainingSessionInfo; var reward: Reward?; var duplicate: Bool }
+

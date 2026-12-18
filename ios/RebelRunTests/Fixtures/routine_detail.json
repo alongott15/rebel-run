@@ -1,0 +1,360 @@
+{
+ "routine": {
+  "code": "strength_a",
+  "exercises": [
+   {
+    "code": "squat",
+    "cue": "Sit back as if onto a chair, chest up, knees tracking over toes.",
+    "name": "Bodyweight squat"
+   },
+   {
+    "code": "reverse_lunge",
+    "cue": "Step back, lower the back knee gently, drive up through the front heel. Alternate legs.",
+    "name": "Reverse lunge"
+   },
+   {
+    "code": "glute_bridge",
+    "cue": "Feet flat, squeeze your glutes to lift the hips, pause at the top.",
+    "name": "Glute bridge"
+   },
+   {
+    "code": "incline_pushup",
+    "cue": "Hands on a wall, table or the floor. Body straight from head to heels.",
+    "name": "Push-up (incline OK)"
+   },
+   {
+    "code": "side_plank",
+    "cue": "Elbow under shoulder, hips high. Knees down to make it easier.",
+    "name": "Side plank"
+   },
+   {
+    "code": "calf_raise",
+    "cue": "Rise onto your toes slowly, lower slower. Hold a wall for balance.",
+    "name": "Calf raise"
+   },
+   {
+    "code": "dead_bug",
+    "cue": "Lower back pressed down, extend opposite arm and leg, breathe out.",
+    "name": "Dead bug"
+   }
+  ],
+  "kind": "strength",
+  "leader": "bx42",
+  "level": 1,
+  "minutes": 15,
+  "name": "Droid maintenance A",
+  "summary": "Legs, hips and core for runners: squats, lunges, bridges, push-ups, planks."
+ },
+ "steps": [
+  {
+   "cue": "Sit back as if onto a chair, chest up, knees tracking over toes.",
+   "exercise": "squat",
+   "name": "Bodyweight squat",
+   "round": 1,
+   "rounds": 2,
+   "seconds": 30,
+   "side": null,
+   "type": "work"
+  },
+  {
+   "cue": "Shake it out and breathe.",
+   "exercise": "squat",
+   "name": "Rest",
+   "round": 1,
+   "rounds": 2,
+   "seconds": 30,
+   "side": null,
+   "type": "rest"
+  },
+  {
+   "cue": "Step back, lower the back knee gently, drive up through the front heel. Alternate legs.",
+   "exercise": "reverse_lunge",
+   "name": "Reverse lunge",
+   "round": 1,
+   "rounds": 2,
+   "seconds": 30,
+   "side": null,
+   "type": "work"
+  },
+  {
+   "cue": "Shake it out and breathe.",
+   "exercise": "reverse_lunge",
+   "name": "Rest",
+   "round": 1,
+   "rounds": 2,
+   "seconds": 30,
+   "side": null,
+   "type": "rest"
+  },
+  {
+   "cue": "Feet flat, squeeze your glutes to lift the hips, pause at the top.",
+   "exercise": "glute_bridge",
+   "name": "Glute bridge",
+   "round": 1,
+   "rounds": 2,
+   "seconds": 30,
+   "side": null,
+   "type": "work"
+  },
+  {
+   "cue": "Shake it out and breathe.",
+   "exercise": "glute_bridge",
+   "name": "Rest",
+   "round": 1,
+   "rounds": 2,
+   "seconds": 30,
+   "side": null,
+   "type": "rest"
+  },
+  {
+   "cue": "Hands on a wall, table or the floor. Body straight from head to heels.",
+   "exercise": "incline_pushup",
+   "name": "Push-up (incline OK)",
+   "round": 1,
+   "rounds": 2,
+   "seconds": 30,
+   "side": null,
+   "type": "work"
+  },
+  {
+   "cue": "Shake it out and breathe.",
+   "exercise": "incline_pushup",
+   "name": "Rest",
+   "round": 1,
+   "rounds": 2,
+   "seconds": 30,
+   "side": null,
+   "type": "rest"
+  },
+  {
+   "cue": "Elbow under shoulder, hips high. Knees down to make it easier.",
+   "exercise": "side_plank",
+   "name": "Side plank",
+   "round": 1,
+   "rounds": 2,
+   "seconds": 22,
+   "side": "left",
+   "type": "work"
+  },
+  {
+   "cue": "Shake it out and breathe.",
+   "exercise": "side_plank",
+   "name": "Rest",
+   "round": 1,
+   "rounds": 2,
+   "seconds": 30,
+   "side": null,
+   "type": "rest"
+  },
+  {
+   "cue": "Elbow under shoulder, hips high. Knees down to make it easier.",
+   "exercise": "side_plank",
+   "name": "Side plank",
+   "round": 1,
+   "rounds": 2,
+   "seconds": 22,
+   "side": "right",
+   "type": "work"
+  },
+  {
+   "cue": "Shake it out and breathe.",
+   "exercise": "side_plank",
+   "name": "Rest",
+   "round": 1,
+   "rounds": 2,
+   "seconds": 30,
+   "side": null,
+   "type": "rest"
+  },
+  {
+   "cue": "Rise onto your toes slowly, lower slower. Hold a wall for balance.",
+   "exercise": "calf_raise",
+   "name": "Calf raise",
+   "round": 1,
+   "rounds": 2,
+   "seconds": 30,
+   "side": null,
+   "type": "work"
+  },
+  {
+   "cue": "Shake it out and breathe.",
+   "exercise": "calf_raise",
+   "name": "Rest",
+   "round": 1,
+   "rounds": 2,
+   "seconds": 30,
+   "side": null,
+   "type": "rest"
+  },
+  {
+   "cue": "Lower back pressed down, extend opposite arm and leg, breathe out.",
+   "exercise": "dead_bug",
+   "name": "Dead bug",
+   "round": 1,
+   "rounds": 2,
+   "seconds": 30,
+   "side": null,
+   "type": "work"
+  },
+  {
+   "cue": "Shake it out and breathe.",
+   "exercise": "dead_bug",
+   "name": "Rest",
+   "round": 1,
+   "rounds": 2,
+   "seconds": 30,
+   "side": null,
+   "type": "rest"
+  },
+  {
+   "cue": "Sit back as if onto a chair, chest up, knees tracking over toes.",
+   "exercise": "squat",
+   "name": "Bodyweight squat",
+   "round": 2,
+   "rounds": 2,
+   "seconds": 30,
+   "side": null,
+   "type": "work"
+  },
+  {
+   "cue": "Shake it out and breathe.",
+   "exercise": "squat",
+   "name": "Rest",
+   "round": 2,
+   "rounds": 2,
+   "seconds": 30,
+   "side": null,
+   "type": "rest"
+  },
+  {
+   "cue": "Step back, lower the back knee gently, drive up through the front heel. Alternate legs.",
+   "exercise": "reverse_lunge",
+   "name": "Reverse lunge",
+   "round": 2,
+   "rounds": 2,
+   "seconds": 30,
+   "side": null,
+   "type": "work"
+  },
+  {
+   "cue": "Shake it out and breathe.",
+   "exercise": "reverse_lunge",
+   "name": "Rest",
+   "round": 2,
+   "rounds": 2,
+   "seconds": 30,
+   "side": null,
+   "type": "rest"
+  },
+  {
+   "cue": "Feet flat, squeeze your glutes to lift the hips, pause at the top.",
+   "exercise": "glute_bridge",
+   "name": "Glute bridge",
+   "round": 2,
+   "rounds": 2,
+   "seconds": 30,
+   "side": null,
+   "type": "work"
+  },
+  {
+   "cue": "Shake it out and breathe.",
+   "exercise": "glute_bridge",
+   "name": "Rest",
+   "round": 2,
+   "rounds": 2,
+   "seconds": 30,
+   "side": null,
+   "type": "rest"
+  },
+  {
+   "cue": "Hands on a wall, table or the floor. Body straight from head to heels.",
+   "exercise": "incline_pushup",
+   "name": "Push-up (incline OK)",
+   "round": 2,
+   "rounds": 2,
+   "seconds": 30,
+   "side": null,
+   "type": "work"
+  },
+  {
+   "cue": "Shake it out and breathe.",
+   "exercise": "incline_pushup",
+   "name": "Rest",
+   "round": 2,
+   "rounds": 2,
+   "seconds": 30,
+   "side": null,
+   "type": "rest"
+  },
+  {
+   "cue": "Elbow under shoulder, hips high. Knees down to make it easier.",
+   "exercise": "side_plank",
+   "name": "Side plank",
+   "round": 2,
+   "rounds": 2,
+   "seconds": 22,
+   "side": "left",
+   "type": "work"
+  },
+  {
+   "cue": "Shake it out and breathe.",
+   "exercise": "side_plank",
+   "name": "Rest",
+   "round": 2,
+   "rounds": 2,
+   "seconds": 30,
+   "side": null,
+   "type": "rest"
+  },
+  {
+   "cue": "Elbow under shoulder, hips high. Knees down to make it easier.",
+   "exercise": "side_plank",
+   "name": "Side plank",
+   "round": 2,
+   "rounds": 2,
+   "seconds": 22,
+   "side": "right",
+   "type": "work"
+  },
+  {
+   "cue": "Shake it out and breathe.",
+   "exercise": "side_plank",
+   "name": "Rest",
+   "round": 2,
+   "rounds": 2,
+   "seconds": 30,
+   "side": null,
+   "type": "rest"
+  },
+  {
+   "cue": "Rise onto your toes slowly, lower slower. Hold a wall for balance.",
+   "exercise": "calf_raise",
+   "name": "Calf raise",
+   "round": 2,
+   "rounds": 2,
+   "seconds": 30,
+   "side": null,
+   "type": "work"
+  },
+  {
+   "cue": "Shake it out and breathe.",
+   "exercise": "calf_raise",
+   "name": "Rest",
+   "round": 2,
+   "rounds": 2,
+   "seconds": 30,
+   "side": null,
+   "type": "rest"
+  },
+  {
+   "cue": "Lower back pressed down, extend opposite arm and leg, breathe out.",
+   "exercise": "dead_bug",
+   "name": "Dead bug",
+   "round": 2,
+   "rounds": 2,
+   "seconds": 30,
+   "side": null,
+   "type": "work"
+  }
+ ]
+}

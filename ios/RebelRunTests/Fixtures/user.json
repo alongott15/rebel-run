@@ -1,14 +1,16 @@
 {
  "calendar_enabled": false,
- "created_at": "2026-11-28T12:35:10Z",
+ "created_at": "2026-12-18T15:01:11Z",
  "display_name": "Fixture Pilot",
  "email": "pilot@example.com",
  "has_password": true,
- "id": "497c81e2-5b96-47f8-8534-63a2c06ce264",
+ "id": "d6554829-7884-4a49-a8de-4e12567d2f50",
  "passkey_count": 0,
  "profile": {
   "ability": "returning",
   "blade_color": "cyan",
+  "body_display": "numbers",
+  "body_enabled": false,
   "days_per_week": 4,
   "droid_skin": "classic",
   "goal_time_sec": null,

@@ -10,6 +10,7 @@ struct DebriefView: View {
     @State private var distance = ""
     @State private var rpe: Int?
     @State private var notes = ""
+    @State private var fueled: Bool?
     @State private var saveToHealth = HealthKitManager.shared.saveEnabled
     @State private var error: String?
     @State private var confirmDiscard = false
@@ -46,6 +47,20 @@ struct DebriefView: View {
                     FieldLabel(text: "Notes")
                     TextField("", text: $notes, prompt: Text("How did it go?").foregroundStyle(Theme.textFaint), axis: .vertical)
                         .lineLimit(2...5).holoField()
+                }
+                if run.mission?.isBoss == true {
+                    VStack(alignment: .leading, spacing: 8) {
+                        FieldLabel(text: "Did you fuel this boss fight?")
+                        Text("Eaten before, carbs during if it was over 75 minutes.").font(AppFont.body(12)).foregroundStyle(Theme.textFaint)
+                        HStack(spacing: 10) {
+                            Button { fueled = true } label: { Label("Yes, fuelled", systemImage: "flame.fill") }
+                                .buttonStyle(BladeButtonStyle(kind: fueled == true ? .primary : .ghost))
+                                .accessibilityAddTraits(fueled == true ? .isSelected : [])
+                            Button { fueled = false } label: { Text("Not really") }
+                                .buttonStyle(BladeButtonStyle(kind: fueled == false ? .primary : .ghost))
+                                .accessibilityAddTraits(fueled == false ? .isSelected : [])
+                        }
+                    }
                 }
                 if HealthKitManager.available {
                     Toggle(isOn: $saveToHealth) {
@@ -96,6 +111,7 @@ struct DebriefView: View {
             "source": segments.isEmpty ? "manual" : "gps",
         ]
         if let rpe { body["rpe"] = rpe }
+        if let fueled { body["fueled"] = fueled }
         let trimmed = notes.trimmingCharacters(in: .whitespacesAndNewlines)
         if !trimmed.isEmpty { body["notes"] = trimmed }
         if let m = run.mission { body["workout_id"] = m.id }

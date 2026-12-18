@@ -53,7 +53,7 @@ struct MainTabs: View {
                 NavigationStack { SettingsView() }
                     .tabItem { Label("Settings", systemImage: "gearshape") }.tag(AppModel.Tab.settings)
             }
-            if let story = app.pendingStory, !app.showCrawl, app.activeRun == nil, app.reward == nil {
+            if let story = app.pendingStory, !app.showCrawl, app.activeRun == nil, app.activeSession == nil, app.reward == nil {
                 TransmissionView(event: story) { Task { await app.markStorySeen(story.code) } }
                     .transition(.opacity)
                     .zIndex(5)
@@ -62,6 +62,9 @@ struct MainTabs: View {
         .animation(.easeInOut(duration: 0.3), value: app.pendingStory)
         .fullScreenCover(item: $app.activeRun) { launch in
             RunView(launch: launch).environment(app).environment(\.bladeName, app.blade)
+        }
+        .fullScreenCover(item: $app.activeSession) { launch in
+            SessionPlayerView(launch: launch).environment(app).environment(\.bladeName, app.blade)
         }
         .fullScreenCover(isPresented: $app.showCrawl) {
             CrawlView().environment(app).environment(\.bladeName, app.blade)

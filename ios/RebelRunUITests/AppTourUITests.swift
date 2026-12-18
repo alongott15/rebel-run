@@ -197,5 +197,59 @@ final class AppTourUITests: XCTestCase {
         tapWhenReady(app.tabBars.buttons["Settings"])
         pause(1.5)
         snap("settings")
+
+        // Weight journey: opt in from Settings
+        let what = app.buttons["What is it?"]
+        for _ in 0..<6 where !what.isHittable { app.swipeUp(); pause(0.5) }
+        tapWhenReady(what)
+        let setupWeight = app.textFields["setupWeight"]
+        XCTAssertTrue(setupWeight.waitForExistence(timeout: 15))
+        pause(1)
+        snap("weight-setup")
+        app.swipeUp()
+        type("82.4", into: setupWeight)
+        tapWhenReady(app.toolbars.buttons["Done"].exists ? app.toolbars.buttons["Done"] : app.buttons["Done"].firstMatch)
+        let startJourney = app.buttons["startWeightJourney"]
+        for _ in 0..<3 where !startJourney.isHittable { app.swipeUp(); pause(0.5) }
+        tapWhenReady(startJourney)
+        XCTAssertTrue(app.textFields["weighInField"].waitForExistence(timeout: 20))
+        pause(1.5)
+        snap("weight-journey")
+        app.swipeUp()
+        pause(1)
+        snap("weight-journey-fuel")
+
+        // Training bay and a guided session
+        let bay = app.buttons["trainingBay"]
+        for _ in 0..<4 where !bay.isHittable { app.swipeUp(); pause(0.5) }
+        tapWhenReady(bay)
+        let startStrength = app.buttons["start_strength_a"]
+        XCTAssertTrue(startStrength.waitForExistence(timeout: 15))
+        pause(1.5)
+        snap("training-bay")
+        for _ in 0..<3 where !startStrength.isHittable { app.swipeUp(); pause(0.5) }
+        tapWhenReady(startStrength)
+        let begin = app.buttons["beginSession"]
+        XCTAssertTrue(begin.waitForExistence(timeout: 15))
+        pause(1)
+        snap("session-ready")
+        for _ in 0..<3 where !begin.isHittable { app.swipeUp(); pause(0.5) }
+        tapWhenReady(begin)
+        XCTAssertTrue(app.buttons["Skip"].waitForExistence(timeout: 10))
+        pause(7)
+        snap("session-player")
+        tapWhenReady(app.buttons["End"])
+        tapWhenReady(app.buttons["End session"])
+        XCTAssertTrue(app.buttons["Discard"].waitForExistence(timeout: 10))
+        pause(1)
+        snap("session-complete")
+        app.buttons["Discard"].tap()
+
+        // The command deck now carries the weight card
+        tapWhenReady(app.tabBars.buttons["Base"])
+        pause(2)
+        app.swipeUp()
+        pause(1)
+        snap("dashboard-weight")
     }
 }

@@ -1,0 +1,271 @@
+{
+ "level": 1,
+ "routines": [
+  {
+   "code": "strength_a",
+   "exercises": [
+    {
+     "code": "squat",
+     "cue": "Sit back as if onto a chair, chest up, knees tracking over toes.",
+     "name": "Bodyweight squat"
+    },
+    {
+     "code": "reverse_lunge",
+     "cue": "Step back, lower the back knee gently, drive up through the front heel. Alternate legs.",
+     "name": "Reverse lunge"
+    },
+    {
+     "code": "glute_bridge",
+     "cue": "Feet flat, squeeze your glutes to lift the hips, pause at the top.",
+     "name": "Glute bridge"
+    },
+    {
+     "code": "incline_pushup",
+     "cue": "Hands on a wall, table or the floor. Body straight from head to heels.",
+     "name": "Push-up (incline OK)"
+    },
+    {
+     "code": "side_plank",
+     "cue": "Elbow under shoulder, hips high. Knees down to make it easier.",
+     "name": "Side plank"
+    },
+    {
+     "code": "calf_raise",
+     "cue": "Rise onto your toes slowly, lower slower. Hold a wall for balance.",
+     "name": "Calf raise"
+    },
+    {
+     "code": "dead_bug",
+     "cue": "Lower back pressed down, extend opposite arm and leg, breathe out.",
+     "name": "Dead bug"
+    }
+   ],
+   "kind": "strength",
+   "leader": "bx42",
+   "level": 1,
+   "minutes": 15,
+   "name": "Droid maintenance A",
+   "summary": "Legs, hips and core for runners: squats, lunges, bridges, push-ups, planks."
+  },
+  {
+   "code": "strength_b",
+   "exercises": [
+    {
+     "code": "step_up",
+     "cue": "Use a stair or sturdy step. Drive through the top foot, control the way down. Alternate legs.",
+     "name": "Step-up"
+    },
+    {
+     "code": "single_leg_bridge",
+     "cue": "One foot down, other leg straight. Lift the hips without twisting.",
+     "name": "Single-leg bridge"
+    },
+    {
+     "code": "wall_sit",
+     "cue": "Back against the wall, thighs as close to parallel as is comfortable.",
+     "name": "Wall sit"
+    },
+    {
+     "code": "bird_dog",
+     "cue": "On hands and knees, reach opposite arm and leg long, keep the hips level. Alternate.",
+     "name": "Bird dog"
+    },
+    {
+     "code": "plank",
+     "cue": "Elbows under shoulders, body in one line. Knees down if your form breaks.",
+     "name": "Plank"
+    },
+    {
+     "code": "single_leg_calf_raise",
+     "cue": "One foot at a time, full range, slow on the way down.",
+     "name": "Single-leg calf raise"
+    },
+    {
+     "code": "side_leg_raise",
+     "cue": "Lie on your side, lift the top leg slightly behind you, toes forward.",
+     "name": "Side-lying leg raise"
+    }
+   ],
+   "kind": "strength",
+   "leader": "bx42",
+   "level": 1,
+   "minutes": 18,
+   "name": "Droid maintenance B",
+   "summary": "Single-leg strength and stability: step-ups, bridges, wall sit, bird dogs."
+  },
+  {
+   "code": "core_hips",
+   "exercises": [
+    {
+     "code": "dead_bug",
+     "cue": "Lower back pressed down, extend opposite arm and leg, breathe out.",
+     "name": "Dead bug"
+    },
+    {
+     "code": "clamshell",
+     "cue": "Knees bent, feet together, open the top knee without rolling back.",
+     "name": "Clamshell"
+    },
+    {
+     "code": "bird_dog",
+     "cue": "On hands and knees, reach opposite arm and leg long, keep the hips level. Alternate.",
+     "name": "Bird dog"
+    },
+    {
+     "code": "glute_bridge",
+     "cue": "Feet flat, squeeze your glutes to lift the hips, pause at the top.",
+     "name": "Glute bridge"
+    },
+    {
+     "code": "plank",
+     "cue": "Elbows under shoulders, body in one line. Knees down if your form breaks.",
+     "name": "Plank"
+    },
+    {
+     "code": "split_squat",
+     "cue": "Staggered stance, lower straight down, front knee over the ankle.",
+     "name": "Split squat"
+    }
+   ],
+   "kind": "strength",
+   "leader": "bx42",
+   "level": 1,
+   "minutes": 7,
+   "name": "Core & hips (short)",
+   "summary": "Twelve-minute hull check for the muscles that keep your stride steady."
+  },
+  {
+   "code": "nimbara_flow",
+   "exercises": [
+    {
+     "code": "breathing",
+     "cue": "In for four, hold for four, out for four, hold for four.",
+     "name": "Box breathing"
+    },
+    {
+     "code": "cat_cow",
+     "cue": "On hands and knees, round the back slowly, then let it dip. Move with your breath.",
+     "name": "Cat\u2013cow"
+    },
+    {
+     "code": "down_dog",
+     "cue": "Hips high, pedal the heels gently, long spine.",
+     "name": "Downward dog"
+    },
+    {
+     "code": "low_lunge",
+     "cue": "Back knee down, hips forward until the front of the hip stretches.",
+     "name": "Low lunge"
+    },
+    {
+     "code": "figure_four",
+     "cue": "On your back, ankle over the opposite knee, pull the leg in.",
+     "name": "Figure-four stretch"
+    },
+    {
+     "code": "hamstring_stretch",
+     "cue": "Leg up on a strap, towel or wall, knee soft, back flat.",
+     "name": "Hamstring stretch"
+    },
+    {
+     "code": "calf_stretch",
+     "cue": "Hands on a wall, back leg straight, heel down.",
+     "name": "Calf stretch"
+    },
+    {
+     "code": "childs_pose",
+     "cue": "Knees wide, arms long, let your breathing slow down.",
+     "name": "Child's pose"
+    }
+   ],
+   "kind": "mobility",
+   "leader": "seraphine",
+   "level": null,
+   "minutes": 12,
+   "name": "Nimbara flow",
+   "summary": "Fifteen gentle minutes of yoga-style mobility for hips, hamstrings and calves."
+  },
+  {
+   "code": "cooldown",
+   "exercises": [
+    {
+     "code": "quad_stretch",
+     "cue": "Hold a wall, heel to glute, knees together.",
+     "name": "Standing quad stretch"
+    },
+    {
+     "code": "calf_stretch",
+     "cue": "Hands on a wall, back leg straight, heel down.",
+     "name": "Calf stretch"
+    },
+    {
+     "code": "hamstring_stretch",
+     "cue": "Leg up on a strap, towel or wall, knee soft, back flat.",
+     "name": "Hamstring stretch"
+    },
+    {
+     "code": "low_lunge",
+     "cue": "Back knee down, hips forward until the front of the hip stretches.",
+     "name": "Low lunge"
+    },
+    {
+     "code": "figure_four",
+     "cue": "On your back, ankle over the opposite knee, pull the leg in.",
+     "name": "Figure-four stretch"
+    },
+    {
+     "code": "childs_pose",
+     "cue": "Knees wide, arms long, let your breathing slow down.",
+     "name": "Child's pose"
+    }
+   ],
+   "kind": "mobility",
+   "leader": "kiri",
+   "level": null,
+   "minutes": 8,
+   "name": "Post-run cool-down",
+   "summary": "Eight minutes of stretches right after a run."
+  },
+  {
+   "code": "rest_day_reset",
+   "exercises": [
+    {
+     "code": "breathing",
+     "cue": "In for four, hold for four, out for four, hold for four.",
+     "name": "Box breathing"
+    },
+    {
+     "code": "cat_cow",
+     "cue": "On hands and knees, round the back slowly, then let it dip. Move with your breath.",
+     "name": "Cat\u2013cow"
+    },
+    {
+     "code": "open_book",
+     "cue": "Lying on your side, knees bent, open the top arm across and follow it with your eyes.",
+     "name": "Open book"
+    },
+    {
+     "code": "ninety_ninety",
+     "cue": "Sit with both knees bent at 90\u00b0, rotate the knees side to side slowly.",
+     "name": "90/90 hip switch"
+    },
+    {
+     "code": "ankle_circles",
+     "cue": "Slow circles in both directions.",
+     "name": "Ankle circles"
+    },
+    {
+     "code": "childs_pose",
+     "cue": "Knees wide, arms long, let your breathing slow down.",
+     "name": "Child's pose"
+    }
+   ],
+   "kind": "mobility",
+   "leader": "seraphine",
+   "level": null,
+   "minutes": 9,
+   "name": "Rest-day reset",
+   "summary": "Twelve minutes to loosen the back, hips and ankles on a med-bay day."
+  }
+ ]
+}

@@ -57,6 +57,10 @@ struct DashboardView: View {
 
             MedBayCard(recovery: d.recovery) { showScan = true }
 
+            if let bodyCard = d.body { BodyDashCard(card: bodyCard) }
+
+            if let suggestion = d.sessionSuggestion { SessionSuggestionCard(suggestion: suggestion) }
+
             rankCard(d.game)
 
             weekCard(d, units: units)

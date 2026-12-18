@@ -55,6 +55,24 @@ def main(out_dir: str) -> None:
         save("run_detail", c.get(f"/api/runs/{runs['runs'][0]['id']}"))
         save("checkin", c.c.put("/api/checkins/today", json={"sleep": 4, "soreness": 2, "energy": 4, "pain": False},
                                 headers={"X-CSRF-Token": c.csrf() or ""}))
+        # Weight journey: opt in, five weeks of weigh-ins, a goal, a guided session.
+        c.c.put("/api/body/settings", json={"enabled": True, "height_cm": 178, "birth_year": 1992, "sex": "male"},
+                headers={"X-CSRF-Token": c.csrf() or ""})
+        today = date.today()
+        weights = [{"date": (today - timedelta(days=d)).isoformat(),
+                    "weight_kg": round(84.5 - (35 - d) * 0.06 + (0.4 if d % 3 == 0 else -0.2), 1)} for d in range(35, 0, -1)]
+        c.post("/api/body/entries/import", json={"entries": weights})
+        c.c.put("/api/body/settings", json={"goal_weight_kg": 78, "goal_rate_kg_week": 0.4},
+                headers={"X-CSRF-Token": c.csrf() or ""})
+        save("weigh_in", c.post("/api/body/entries", json={"weight_kg": 82.3}))
+        save("body", c.get("/api/body"))
+        save("routines", c.get("/api/sessions/routines"))
+        save("routine_detail", c.get("/api/sessions/routines/strength_a?level=1"))
+        save("session_save", c.post("/api/sessions", json={
+            "routine": "nimbara_flow", "started_at": (datetime.now(UTC) - timedelta(minutes=20)).isoformat(),
+            "duration_sec": 900, "rpe": 3,
+        }))
+        save("training_sessions", c.get("/api/sessions"))
         save("dashboard", c.get("/api/dashboard"))
         save("game", c.get("/api/game"))
         save("stats", c.get("/api/stats"))

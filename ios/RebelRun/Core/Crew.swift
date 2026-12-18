@@ -100,7 +100,7 @@ enum Crew {
 
     /// Characters the pilot has met, given which planets they've reached.
     static func met(reached: Set<String>, seen: [String]) -> Set<String> {
-        var out: Set<String> = ["bx42", "vela", "vane"]
+        var out: Set<String> = ["bx42", "vela", "vane", "juno"]
         for planet in planetOrder where reached.contains(planet) || seen.contains("arrive_\(planet)") {
             if let a = ally(of: planet) { out.insert(a.code) }
             if let b = boss(of: planet) { out.insert(b.code) }

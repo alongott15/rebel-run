@@ -6,7 +6,7 @@
    "glyph": "boot",
    "name": "First Steps",
    "tier": "bronze",
-   "unlocked_at": "2026-11-26T10:35:10Z",
+   "unlocked_at": "2026-12-16T13:01:12Z",
    "xp": 100
   },
   {
@@ -15,7 +15,7 @@
    "glyph": "map",
    "name": "Holo-Cartographer",
    "tier": "bronze",
-   "unlocked_at": "2026-11-28T10:35:10Z",
+   "unlocked_at": "2026-12-18T13:01:12Z",
    "xp": 100
   },
   {
@@ -42,7 +42,7 @@
    "glyph": "warp",
    "name": "Hyperspace Jump",
    "tier": "silver",
-   "unlocked_at": "2026-11-26T10:35:10Z",
+   "unlocked_at": "2026-12-16T13:01:12Z",
    "xp": 200
   },
   {
@@ -60,7 +60,7 @@
    "glyph": "5k",
    "name": "5K Holo-Badge",
    "tier": "bronze",
-   "unlocked_at": "2026-11-26T10:35:10Z",
+   "unlocked_at": "2026-12-16T13:01:12Z",
    "xp": 150
   },
   {
@@ -244,6 +244,51 @@
    "xp": 400
   },
   {
+   "code": "ledger_4",
+   "desc": "Weigh in at least once a week for 4 weeks in a row.",
+   "glyph": "ledger",
+   "name": "Quartermaster's Ledger",
+   "tier": "bronze",
+   "unlocked_at": "2026-11-30T08:00:00Z",
+   "xp": 150
+  },
+  {
+   "code": "steady_descent",
+   "desc": "Lose weight at a safe pace (never more than 1% a week) for 4 weeks in a row.",
+   "glyph": "feather",
+   "name": "Steady Descent",
+   "tier": "silver",
+   "unlocked_at": "2026-12-13T08:00:00Z",
+   "xp": 300
+  },
+  {
+   "code": "fuelled_boss_3",
+   "desc": "Fuel up properly for 3 completed boss fights.",
+   "glyph": "fuel",
+   "name": "Fuelled the Boss",
+   "tier": "silver",
+   "unlocked_at": null,
+   "xp": 200
+  },
+  {
+   "code": "reinforced_hull",
+   "desc": "Complete 12 guided strength sessions.",
+   "glyph": "wrench",
+   "name": "Reinforced Hull",
+   "tier": "silver",
+   "unlocked_at": null,
+   "xp": 250
+  },
+  {
+   "code": "nimbara_calm",
+   "desc": "Complete 10 mobility sessions.",
+   "glyph": "lotus",
+   "name": "Nimbara Calm",
+   "tier": "bronze",
+   "unlocked_at": null,
+   "xp": 200
+  },
+  {
    "code": "liberated_dunerra",
    "desc": "Complete 75% of the missions on Dunerra.",
    "glyph": "planet",
@@ -307,13 +352,13 @@
    "boss": "Sandlord Grusk",
    "code": "dunerra",
    "color": "#f2b25c",
-   "end": "2027-01-09",
+   "end": "2027-01-30",
    "lore": "A sun-scorched outpost squeezed by Sandlord Grusk's tax patrols. Old courier Sabo Renn teaches recruits to cross the dunes in bursts \u2014 run, walk, repeat \u2014 until your legs remember what they were built for.",
    "missions": 25,
    "name": "Dunerra",
    "phase": "foundation",
    "progress": 0.0,
-   "start": "2026-11-29",
+   "start": "2026-12-19",
    "status": "active"
   },
   {
@@ -321,13 +366,13 @@
    "boss": "Frost Marshal Ysolde",
    "code": "glacivar",
    "color": "#8fdcff",
-   "end": "2027-03-06",
+   "end": "2027-03-27",
    "lore": "The Dominion's frozen garrison. Scout Kiri Vos knows the secret of the ice: slow, steady kilometres forge an engine the cold can't stop.",
    "missions": 32,
    "name": "Glacivar",
    "phase": "base",
    "progress": 0.0,
-   "start": "2027-01-11",
+   "start": "2027-02-01",
    "status": "locked"
   },
   {
@@ -335,13 +380,13 @@
    "boss": "Warden-9",
    "code": "verdalis",
    "color": "#6be08a",
-   "end": "2027-05-01",
+   "end": "2027-05-22",
    "lore": "A forest moon hunted by the Dominion droid Warden-9. Ranger Tamsin Oak leads you up the ridgelines \u2014 longer missions, the first tempo runs, and the galaxy starts to notice you.",
    "missions": 32,
    "name": "Verdalis",
    "phase": "build",
    "progress": 0.0,
-   "start": "2027-03-08",
+   "start": "2027-03-29",
    "status": "locked"
   },
   {
@@ -349,13 +394,13 @@
    "boss": "Admiral Vorrhal",
    "code": "pyrrhos",
    "color": "#ff7a45",
-   "end": "2027-06-05",
+   "end": "2027-06-26",
    "lore": "Admiral Vorrhal's magma foundries. Defector pilot Dax Ember knows every lava tunnel \u2014 this is where the 30-kilometre boss fights are won. Fuel well, sleep well, respect the fire.",
    "missions": 20,
    "name": "Pyrrhos",
    "phase": "peak",
    "progress": 0.0,
-   "start": "2027-05-03",
+   "start": "2027-05-24",
    "status": "locked"
   },
   {
@@ -363,13 +408,13 @@
    "boss": "The Tempest Engine",
    "code": "nimbara",
    "color": "#e7b8ff",
-   "end": "2027-06-19",
+   "end": "2027-07-10",
    "lore": "A cloud city hidden from the Dominion. Baroness Seraphine Aerin insists you rest: less volume, sharp legs, reactor charging to full while the Tempest Engine prowls the storms below.",
    "missions": 8,
    "name": "Nimbara",
    "phase": "taper",
    "progress": 0.0,
-   "start": "2027-06-07",
+   "start": "2027-06-28",
    "status": "locked"
   },
   {
@@ -377,13 +422,13 @@
    "boss": "Regent Vane",
    "code": "aurelia",
    "color": "#ffd95a",
-   "end": "2027-06-26",
+   "end": "2027-07-16",
    "lore": "The capital of the Dominion of Stillness. Regent Vane's Wall rises at kilometre 32 \u2014 42.195 kilometres stand between you and a free galaxy.",
    "missions": 3,
    "name": "Aurelia Prime",
    "phase": "race",
    "progress": 0.0,
-   "start": "2027-06-21",
+   "start": "2027-07-11",
    "status": "locked"
   }
  ],
@@ -393,7 +438,7 @@
   "name": "Scout",
   "next_name": "Pilot",
   "next_threshold": 1200,
-  "progress": 0.2938,
+  "progress": 0.9875,
   "threshold": 400
  },
  "ranks": [
@@ -440,53 +485,88 @@
  ],
  "recent_xp": [
   {
-   "amount": 10,
-   "at": "2026-11-28T12:00:00Z",
-   "label": "Med-bay scan",
-   "reason": "checkin",
-   "ref": "50385195-3374-46f2-9cf0-f1ecbbeb322b"
+   "amount": 15,
+   "at": "2026-12-18T14:41:12Z",
+   "label": "Mobility session",
+   "reason": "session",
+   "ref": "63b50485-068f-4cdd-8e1c-8126ad426292"
   },
   {
    "amount": 13,
-   "at": "2026-11-28T10:35:10Z",
+   "at": "2026-12-18T13:01:12Z",
    "label": "1.3 km run",
    "reason": "run",
-   "ref": "e58f4afd-c2dc-4ac6-a410-81d6b463e3a9"
+   "ref": "b1451506-5ad9-4339-a4cc-cb9a82e78022"
   },
   {
    "amount": 100,
-   "at": "2026-11-28T10:35:10Z",
+   "at": "2026-12-18T13:01:12Z",
    "label": "Holo-Cartographer",
    "reason": "achievement",
    "ref": "holo_cartographer"
   },
   {
+   "amount": 10,
+   "at": "2026-12-18T12:00:00Z",
+   "label": "Med-bay scan",
+   "reason": "checkin",
+   "ref": "a605a3c1-b7c2-4663-b624-bf614d79e080"
+  },
+  {
    "amount": 62,
-   "at": "2026-11-26T10:35:10Z",
+   "at": "2026-12-16T13:01:12Z",
    "label": "6.2 km run",
    "reason": "run",
-   "ref": "2d037f06-ee06-431d-ab25-94f6b651bb50"
+   "ref": "244220d9-dc0f-4257-b163-4580521e947d"
   },
   {
    "amount": 100,
-   "at": "2026-11-26T10:35:10Z",
+   "at": "2026-12-16T13:01:12Z",
    "label": "First Steps",
    "reason": "achievement",
    "ref": "first_steps"
   },
   {
    "amount": 200,
-   "at": "2026-11-26T10:35:10Z",
+   "at": "2026-12-16T13:01:12Z",
    "label": "Hyperspace Jump",
    "reason": "achievement",
    "ref": "hyperspace_jump"
   },
   {
    "amount": 150,
-   "at": "2026-11-26T10:35:10Z",
+   "at": "2026-12-16T13:01:12Z",
    "label": "5K Holo-Badge",
    "reason": "achievement",
    "ref": "holo_5k"
+  },
+  {
+   "amount": 5,
+   "at": "2026-12-16T08:00:00Z",
+   "label": "Weigh-in logged",
+   "reason": "weigh_in",
+   "ref": "de111022-952e-4f53-bcea-ec2420260094"
+  },
+  {
+   "amount": 5,
+   "at": "2026-12-15T08:00:00Z",
+   "label": "Weigh-in logged",
+   "reason": "weigh_in",
+   "ref": "66b73cf4-269e-49b9-ac28-c9b83b0e4364"
+  },
+  {
+   "amount": 5,
+   "at": "2026-12-14T08:00:00Z",
+   "label": "Weigh-in logged",
+   "reason": "weigh_in",
+   "ref": "43d3d6de-cfd6-41ac-83c1-e308717523bb"
+  },
+  {
+   "amount": 300,
+   "at": "2026-12-13T08:00:00Z",
+   "label": "Steady Descent",
+   "reason": "achievement",
+   "ref": "steady_descent"
   }
  ],
  "streak": {
@@ -503,7 +583,9 @@
   "first_steps",
   "holo_5k",
   "holo_cartographer",
-  "hyperspace_jump"
+  "hyperspace_jump",
+  "ledger_4",
+  "steady_descent"
  ],
  "weeks": [
   {
@@ -512,8 +594,8 @@
    "flawless": false,
    "missions": 1,
    "score": 0.0,
-   "start": "2026-11-23"
+   "start": "2026-12-14"
   }
  ],
- "xp": 635
+ "xp": 1190
 }

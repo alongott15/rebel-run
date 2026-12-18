@@ -61,8 +61,8 @@ targets:
           - Exo2_700Bold.ttf
         NSLocationWhenInUseUsageDescription: Rebel Run uses your location to measure distance, pace and route while you run.
         NSLocationAlwaysAndWhenInUseUsageDescription: Rebel Run keeps tracking your run when the screen is locked, and only during a run.
-        NSHealthShareUsageDescription: Rebel Run can import runs you recorded with Apple Watch or other apps.
-        NSHealthUpdateUsageDescription: Rebel Run saves your runs, distance and route to Apple Health.
+        NSHealthShareUsageDescription: Rebel Run can import runs you recorded with Apple Watch or other apps, and body weight from smart scales if you turn on weight sync.
+        NSHealthUpdateUsageDescription: Rebel Run saves your runs, distance and route to Apple Health, and the weigh-ins you log if you turn on weight sync.
         NSFaceIDUsageDescription: Use Face ID to unlock Rebel Run.
         NSSupportsLiveActivities: true
         LSApplicationQueriesSchemes: [spotify]

@@ -16,9 +16,15 @@ A native SwiftUI app for iOS 17+. It talks to the same Rebel Run server as the w
     <td><img src="../docs/screenshots/ios/24-galaxy-badges.jpg" width="180" alt="Badges"></td>
     <td><img src="../docs/screenshots/ios/25-settings.jpg" width="180" alt="Settings"></td>
   </tr>
+  <tr>
+    <td><img src="../docs/screenshots/ios/27-weight-journey.jpg" width="180" alt="Weight journey"></td>
+    <td><img src="../docs/screenshots/ios/28-weight-journey-fuel.jpg" width="180" alt="Fuel plan"></td>
+    <td><img src="../docs/screenshots/ios/29-training-bay.jpg" width="180" alt="Training bay"></td>
+    <td><img src="../docs/screenshots/ios/31-session-player.jpg" width="180" alt="Guided session"></td>
+  </tr>
 </table>
 
-All 25 screenshots in [docs/screenshots/ios](../docs/screenshots/ios) are taken by the UI tour on CI
+All 33 screenshots in [docs/screenshots/ios](../docs/screenshots/ios) are taken by the UI tour on CI
 (push a commit with `[screenshots]` in its message to refresh them).
 
 What the native app adds over the web app:
@@ -27,7 +33,7 @@ What the native app adds over the web app:
 |---|---|---|
 | GPS with the screen locked | ✗ (screen must stay on) | ✓ background location |
 | Lock Screen & Dynamic Island | ✗ | ✓ Live Activity: time, distance, pace, current interval |
-| Apple Health | GPX import only | ✓ saves runs with route · ✓ imports Apple Watch runs |
+| Apple Health | GPX import only | ✓ saves runs with route · ✓ imports Apple Watch runs · ✓ body weight sync |
 | Voice crew over music | ✓ | ✓ ducks Spotify instead of pausing it |
 | Haptics on interval changes / splits | limited | ✓ |
 | Reminders | calendar feed | ✓ local notifications on mission days (+ calendar feed) |
@@ -35,7 +41,8 @@ What the native app adds over the web app:
 | Passkeys | ✓ | ✓ (needs a paid Apple developer account, see below) |
 
 Everything else is here too: onboarding and plan builder, the opening crawl, story transmissions,
-command deck, med-bay check-ins, missions (move/skip/restore), launch bay, debrief and rewards,
+command deck, med-bay check-ins, the weight-loss journey (weigh-ins, trend, goal, fuel plan),
+guided bodyweight strength and mobility sessions, missions (move/skip/restore), launch bay, debrief and rewards,
 logbook with charts and maps, GPX import/export, galaxy map, crew, hangar, badges, Spotify
 mission soundtracks, sessions, security log, data export and account deletion.
 

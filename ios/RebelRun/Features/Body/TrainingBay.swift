@@ -253,6 +253,7 @@ final class SessionEngine {
         let s = steps[i]
         left = s.seconds
         stepEnd = Date().addingTimeInterval(TimeInterval(s.seconds))
+        if stage == .paused { pausedLeft = TimeInterval(s.seconds) }   // skipped while paused
         lastBeep = -1
         UIImpactFeedbackGenerator(style: s.type == "rest" ? .light : .heavy).impactOccurred()
         say(Self.cue(s))

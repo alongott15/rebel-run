@@ -138,6 +138,15 @@ export const CREW: Record<string, Character> = {
     km: ["Exquisite. Effortless. Exactly right.", "Lovely. Don't you dare speed up."],
     target: ["Perfect. Now go and put your feet up."],
   },
+  juno: {
+    code: "juno", name: "Quartermaster Juno Pell", role: "Galley quartermaster", faction: "rebel", planet: null,
+    bio: "Runs the galley of the courier fleet and has fed three generations of runners. Believes a courier who skips breakfast before a boss fight is a courier who walks home.",
+    quote: "Fuel the hard days. Trim the easy ones.",
+    look: { kind: "human", skin: "#a56b46", hair: "#2b1b12", hairStyle: "bun", headgear: "bandana", outfit: "#5d6b3c", accent: "#ffb547" },
+    voice: { pitch: 1.08, rate: 1.0, prefer: ["Tessa", "Moira", "Karen", "en-ZA", "en-IE"] },
+    km: ["Remember to drink, courier. The galley can't refill you mid-dune."],
+    target: ["Done. Now come and eat something proper."],
+  },
   grusk: {
     code: "grusk", name: "Sandlord Grusk", role: "Dominion tax baron", faction: "dominion", planet: "dunerra",
     bio: "Rides a dune leviathan and taxes every drop of water on Dunerra. Can't stand anyone who moves faster than his beast.",
@@ -273,7 +282,7 @@ export function nextStoryEvent(d: Dashboard, seen: string[], name: string): Stor
 
 /** Characters the pilot has met, given which planets they've reached. */
 export function metCharacters(reachedPlanets: Set<string>, seen: string[]): Set<string> {
-  const met = new Set(["bx42", "vela", "vane"]);
+  const met = new Set(["bx42", "vela", "vane", "juno"]);
   for (const [planet, cast] of Object.entries(PLANET_CAST)) {
     if (reachedPlanets.has(planet) || seen.includes(`arrive_${planet}`)) {
       met.add(cast.ally);

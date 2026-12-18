@@ -70,6 +70,7 @@ export function RunTracker() {
   const [jump, setJump] = useState(false);
 
   // Summary form
+  const [fueled, setFueled] = useState<boolean | null>(null);
   const [rpe, setRpe] = useState<number | null>(null);
   const [notes, setNotes] = useState("");
   const [distInput, setDistInput] = useState("");
@@ -282,6 +283,7 @@ export function RunTracker() {
       rpe,
       notes: notes.trim() || null,
       workout_id: missionId,
+      ...(fueled !== null ? { fueled } : {}),
       ...(pts >= 2 ? { segments } : {}),
     };
     try {
@@ -342,6 +344,19 @@ export function RunTracker() {
             ))}
           </div>
         </div>
+        {(() => {
+          const sel = options.find((o) => o.id === missionId) ?? (mission?.id === missionId ? mission : undefined);
+          if (!sel || (sel.kind !== "long" && sel.kind !== "race")) return null;
+          return (
+            <div className="field">
+              <span>Did you fuel this boss fight? <span className="dim">(eaten before, carbs during if over 75 min)</span></span>
+              <div className="grid-2">
+                <button type="button" className={`btn btn--sm ${fueled === true ? "btn--primary" : "btn--ghost"}`} aria-pressed={fueled === true} onClick={() => setFueled(true)}>Yes, fuelled</button>
+                <button type="button" className={`btn btn--sm ${fueled === false ? "btn--primary" : "btn--ghost"}`} aria-pressed={fueled === false} onClick={() => setFueled(false)}>Not really</button>
+              </div>
+            </div>
+          );
+        })()}
         <div className="field">
           <span>Mission</span>
           <select className="select" value={missionId ?? ""} onChange={(e) => setMissionId(e.target.value || null)}>

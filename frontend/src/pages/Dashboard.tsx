@@ -15,6 +15,7 @@ import { Icon, KindIcon } from "../components/Icon";
 import { ErrorPanel, Loading, useToast } from "../components/ui";
 import { AllyTip, BossCard, Transmission } from "../components/Story";
 import { MedBayCard } from "../components/MedBay";
+import { BodyDashCard, SessionCard } from "../components/Body";
 
 export function Dashboard() {
   const user = useUser();
@@ -71,6 +72,8 @@ export function Dashboard() {
       {strengthToday && <StrengthCard m={strengthToday} />}
 
       <MedBayCard recovery={data.recovery} todayRun={runToday} />
+      {data.body && <BodyDashCard body={data.body} />}
+      {data.session_suggestion && <SessionCard s={data.session_suggestion} />}
 
       <WeekPanel data={data} units={units} />
 

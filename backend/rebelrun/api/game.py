@@ -136,16 +136,16 @@ def _session_suggestion(user, today, today_missions):
     if strength is not None:
         code = "strength_a" if strength_count % 2 == 0 else "strength_b"
         return {"routine": routines.describe(code, level), "workout_id": strength["id"],
-                "reason": "Droid maintenance is on today's plan."}
+                "reason": "On today's plan"}
     if any(s.kind == "mobility" for s in done_today):
         return None
     ran_today = db.session.scalar(db.select(Run.id).filter_by(user_id=user.id, local_date=today)) is not None
     if ran_today:
         return {"routine": routines.describe("cooldown", level), "workout_id": None,
-                "reason": "Eight minutes of stretching after today's run."}
+                "reason": "After today's run"}
     if not any(m["kind"] in lore.RUN_KINDS for m in today_missions):
         return {"routine": routines.describe("rest_day_reset", level), "workout_id": None,
-                "reason": "A gentle reset for a med-bay day."}
+                "reason": "Med-bay day"}
     return None
 
 

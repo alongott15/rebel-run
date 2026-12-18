@@ -21,6 +21,8 @@ export interface Profile {
   title: string;
   ship: ShipLoadout;
   story_seen: string[];
+  body_enabled: boolean;
+  body_display: "numbers" | "trend";
 }
 
 export interface User {
@@ -189,6 +191,8 @@ export interface Dashboard {
   };
   loadout: Loadout;
   recovery: Recovery;
+  body: BodyCard | null;
+  session_suggestion: SessionSuggestion | null;
 }
 
 export interface Credits { earned: number; spent: number; balance: number }
@@ -229,6 +233,7 @@ export interface RunDetail extends RunSummary {
   avg_hr: number | null;
   splits: number[];
   route: string | null;
+  fueled: boolean | null;
   created_at: string;
 }
 
@@ -261,3 +266,57 @@ export interface Stats {
 
 export interface SessionInfo { id: string; current: boolean; created_at: string; last_seen_at: string; user_agent: string | null; ip: string | null; method: string }
 export interface PasskeyInfo { id: string; name: string; created_at: string; last_used_at: string | null; backed_up: boolean }
+
+/* ------------------------------------------------------------------ weight-loss journey */
+
+export interface BodySettings {
+  enabled: boolean;
+  display: "numbers" | "trend";
+  height_cm: number | null;
+  birth_year: number | null;
+  sex: "female" | "male" | null;
+  goal_weight_kg: number | null;
+  goal_rate_kg_week: number | null;
+}
+export interface BodyPoint { date: string; weight_kg: number; trend_kg: number }
+export interface BodyEntry { id: string; date: string; weight_kg: number; waist_cm: number | null; source: "manual" | "health" }
+export interface BodyGoal {
+  weight_kg: number; rate_kg_week: number; to_go_kg: number; reached: boolean;
+  projected_date: string | null; set_on: string | null;
+}
+export type DayType = "boss" | "load" | "quality" | "easy" | "strength" | "rest";
+export interface Fuel {
+  date: string; day_type: DayType; headline: string; mission_title: string | null; phase: string | null;
+  maintenance_kcal: number; exercise_kcal: number; deficit_kcal: number; target_kcal: number;
+  protein_g: number; carbs_g: [number, number]; deficit_paused: string | null; precise: boolean; tips: string[];
+}
+export interface BodyState {
+  settings: BodySettings;
+  latest: { date: string; weight_kg: number } | null;
+  trend_kg: number | null;
+  weekly_rate_kg: number | null;
+  bmi: number | null;
+  healthy_min_kg: number | null;
+  max_rate_kg_week: number;
+  goal: BodyGoal | null;
+  warnings: string[];
+  stale: boolean;
+  points: BodyPoint[];
+  entries: BodyEntry[];
+  fuel: Fuel | null;
+}
+export type BodyCard = Pick<BodyState, "settings" | "latest" | "trend_kg" | "weekly_rate_kg" | "goal" | "warnings" | "stale" | "fuel" | "points">;
+
+export interface RoutineInfo {
+  code: string; kind: "strength" | "mobility"; name: string; summary: string; leader: string;
+  level: number | null; minutes: number; exercises: { code: string; name: string; cue: string }[];
+}
+export interface RoutineStep {
+  type: "work" | "rest" | "hold" | "transition"; exercise: string; name: string; cue: string;
+  seconds: number; side: "left" | "right" | null; round: number; rounds: number;
+}
+export interface SessionSuggestion { routine: RoutineInfo; workout_id: string | null; reason: string }
+export interface TrainingSessionInfo {
+  id: string; kind: "strength" | "mobility"; routine: string; routine_name: string; level: number;
+  started_at: string; local_date: string; duration_sec: number; rpe: number | null; workout_id: string | null;
+}

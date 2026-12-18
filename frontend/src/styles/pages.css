@@ -311,3 +311,31 @@ details > summary { cursor: pointer; }
 .pick-row { display: flex; align-items: center; gap: 12px; width: 100%; padding: 8px; border-radius: 12px; border: 1px solid var(--line); background: rgba(4,7,18,.5); color: inherit; text-align: left; }
 .pick-row.is-picked { border-color: rgba(var(--blade-rgb), .7); background: rgba(var(--blade-rgb), .08); }
 code { font-size: .85em; padding: 1px 5px; border-radius: 5px; background: rgba(255,255,255,.08); }
+
+/* ---------- weight journey ---------- */
+.trend-chart { width: 100%; height: auto; display: block; }
+.trend-chart__grid { stroke: var(--line); stroke-width: 1; }
+.trend-chart__label { fill: var(--text-faint); font-size: 9px; font-family: var(--font-display); }
+.trend-chart__label.gold { fill: var(--gold); }
+.trend-chart__goal { stroke: var(--gold); stroke-width: 1.2; stroke-dasharray: 4 4; opacity: .8; }
+.trend-chart__dot { fill: rgba(var(--blade-rgb), .35); }
+.trend-chart__line { fill: none; stroke: var(--blade); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 4px rgba(var(--blade-rgb), .6)); }
+.body-big { font-family: var(--font-display); font-size: 1.6rem; }
+.fuel-card--fuel { border-color: rgba(var(--gold-rgb), .35); }
+.fuel-stats .stat__value { font-size: 1.15rem; }
+.fuel-tips { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+.bullet-list { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+.plain-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.icon-btn { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--line); background: rgba(4,7,18,.5); color: var(--text-dim); cursor: pointer; }
+.icon-btn:hover { color: var(--danger); border-color: rgba(255,93,108,.4); }
+.session-player { min-height: 100dvh; justify-content: center; }
+.session-progress { height: 6px; border-radius: 999px; background: rgba(255,255,255,.08); overflow: hidden; }
+.session-progress i { display: block; height: 100%; background: var(--blade); box-shadow: 0 0 10px rgba(var(--blade-rgb), .6); transition: width .25s linear; }
+.session-step { align-items: center; padding-block: 22px; }
+.session-step h1 { font-size: 1.6rem; }
+.session-step--rest, .session-step--transition { border-color: rgba(143,220,255,.35); }
+.session-ring { width: min(62vw, 230px); height: auto; }
+.session-ring__bg { fill: none; stroke: rgba(255,255,255,.08); stroke-width: 8; }
+.session-ring__fg { fill: none; stroke: var(--blade); stroke-width: 8; stroke-linecap: round; filter: drop-shadow(0 0 6px rgba(var(--blade-rgb), .7)); transition: stroke-dasharray .25s linear; }
+.session-step--rest .session-ring__fg, .session-step--transition .session-ring__fg { stroke: #8fdcff; }
+.session-ring__text { fill: var(--text); font-family: var(--font-display); font-weight: 800; font-size: 34px; }

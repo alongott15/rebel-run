@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import { RadioSettings } from "../components/Music";
 import { useSpotifyStatus } from "../lib/spotify";
+import { useBody, useSaveBodySettings } from "../lib/body";
 import { useQueryClient } from "@tanstack/react-query";
 import { startRegistration } from "@simplewebauthn/browser";
 import { useAuth, useUser } from "../auth/AuthContext";
@@ -210,6 +211,8 @@ export function Settings() {
         <Link to="/plan/edit" className="btn btn--ghost btn--block"><Icon name="edit" size={18} /> Recalibrate plan</Link>
       </section>
 
+      <BodySettingsSection />
+
       <RadioSettings status={spotify.data} />
 
       <section className="holo stack">
@@ -354,3 +357,58 @@ export function Settings() {
     </main>
   );
 }
+
+function BodySettingsSection() {
+  const q = useBody();
+  const save = useSaveBodySettings();
+  const toast = useToast();
+  const s = q.data?.settings;
+  const [height, setHeight] = useState<string | null>(null);
+  const [year, setYear] = useState<string | null>(null);
+  if (!s) return null;
+  const h = height ?? (s.height_cm != null ? String(s.height_cm) : "");
+  const y = year ?? (s.birth_year != null ? String(s.birth_year) : "");
+  const run = (patch: Parameters<typeof save.mutate>[0], msg?: string) =>
+    save.mutate(patch, { onSuccess: () => msg && toast(msg), onError: (e) => toast(errorMessage(e), "error") });
+  return (
+    <section className="holo stack" id="weight-journey">
+      <span className="label">Weight journey</span>
+      <label className="toggle-row">
+        <span className="grow">
+          <b>Weight-loss journey</b>
+          <span className="small dim" style={{ display: "block" }}>Weigh-ins, a fuel plan tied to your training, and strength &amp; mobility rewards.</span>
+        </span>
+        <input type="checkbox" className="toggle" checked={s.enabled}
+          onChange={(e) => run({ enabled: e.target.checked }, e.target.checked ? "Weight journey on." : "Weight journey off. Your data stays until you delete it.")} />
+      </label>
+      {s.enabled && (
+        <>
+          <div className="field">
+            <span>Show</span>
+            <Segmented label="Show" value={s.display} onChange={(v) => run({ display: v })}
+              options={[{ value: "numbers", label: "Numbers" }, { value: "trend", label: "Trend only" }]} />
+            <span className="small dim">"Trend only" hides kilograms everywhere and shows the direction instead.</span>
+          </div>
+          <div className="grid-2">
+            <Field label="Height (cm)">
+              <input className="input" inputMode="numeric" value={h} onChange={(e) => setHeight(e.target.value)}
+                onBlur={() => h !== String(s.height_cm ?? "") && run({ height_cm: h ? Number(h) : null }, "Height saved.")} />
+            </Field>
+            <Field label="Birth year">
+              <input className="input" inputMode="numeric" value={y} onChange={(e) => setYear(e.target.value)}
+                onBlur={() => y !== String(s.birth_year ?? "") && run({ birth_year: y ? Number(y) : null }, "Birth year saved.")} />
+            </Field>
+          </div>
+          <div className="field">
+            <span>Sex (for the energy estimate)</span>
+            <Segmented label="Sex" value={s.sex ?? ""} onChange={(v) => run({ sex: v ? (v as "female" | "male") : null })}
+              options={[{ value: "", label: "Not set" }, { value: "female", label: "Female" }, { value: "male", label: "Male" }]} />
+          </div>
+          <Link to="/body" className="btn btn--ghost btn--block"><Icon name="chevronRight" size={18} /> Open weight journey</Link>
+        </>
+      )}
+      {!s.enabled && <Link to="/body" className="small">What is it? →</Link>}
+    </section>
+  );
+}
+

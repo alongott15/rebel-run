@@ -139,9 +139,14 @@ export function MissionDetail() {
       {m.status === "skipped" && (
         <button className="btn btn--ghost btn--block" onClick={() => act({ status: "planned" }, "Mission restored.")}>Restore mission</button>
       )}
+      {!isRun && !done && m.status !== "skipped" && (
+        <Link className="btn btn--primary btn--block" to={`/sessions/strength_a?workout=${m.id}`}>
+          <Icon name="play" /> Start guided session (bodyweight)
+        </Link>
+      )}
       {!isRun && (
-        <button className={`btn btn--block ${done ? "btn--ghost" : "btn--primary"}`} onClick={() => act({ status: done ? "planned" : "done" }, done ? "Marked as not done." : "Droid maintenance complete!")}>
-          <Icon name={done ? "x" : "check"} /> {done ? "Mark as not done" : "Mark complete"}
+        <button className="btn btn--block btn--ghost" onClick={() => act({ status: done ? "planned" : "done" }, done ? "Marked as not done." : "Droid maintenance complete!")}>
+          <Icon name={done ? "x" : "check"} /> {done ? "Mark as not done" : "Already done it? Mark complete"}
         </button>
       )}
 

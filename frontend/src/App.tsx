@@ -19,6 +19,8 @@ import { RunDetailPage } from "./pages/RunDetail";
 import { Galaxy } from "./pages/Galaxy";
 import { Settings } from "./pages/Settings";
 import { Soundtrack } from "./pages/Soundtrack";
+import { Body } from "./pages/Body";
+import { SessionPlayer, Sessions } from "./pages/Sessions";
 
 function Shell() {
   return (
@@ -79,8 +81,11 @@ export function App() {
             <Route path="/galaxy" element={<Galaxy />} />
             <Route path="/settings" element={<Settings />} />
             <Route path="/soundtrack" element={<Soundtrack />} />
+            <Route path="/body" element={<Body />} />
+            <Route path="/sessions" element={<Sessions />} />
           </Route>
           <Route path="/run" element={<RunTracker />} />
+          <Route path="/sessions/:code" element={<SessionPlayer />} />
           <Route path="/plan/edit" element={<Onboarding recalibrate />} />
           <Route path="/register" element={<Navigate to="/" replace />} />
           <Route path="*" element={<Navigate to="/" replace />} />

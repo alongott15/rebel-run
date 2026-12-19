@@ -103,7 +103,8 @@ final class AppTourUITests: XCTestCase {
         tapWhenReady(app.buttons["authSubmit"])
 
         // Onboarding
-        XCTAssertTrue(app.staticTexts["Call sign".uppercased()].waitForExistence(timeout: 15) || app.buttons["Continue"].exists)
+        // Password hashing on a cold CI runner can take a while.
+        XCTAssertTrue(app.staticTexts["Call sign".uppercased()].waitForExistence(timeout: 60) || app.buttons["Continue"].exists)
         app.buttons["Violet"].tap()
         snap("onboarding-pilot")
         tapWhenReady(app.buttons["Continue"])

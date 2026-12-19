@@ -54,6 +54,14 @@ final class FeatureTests: XCTestCase {
         XCTAssertNil(off.advice)
     }
 
+    func testWakingNoticeSkipsLocalServers() {
+        XCTAssertTrue(ServerWaking.isLocal("localhost"))
+        XCTAssertTrue(ServerWaking.isLocal("127.0.0.1"))
+        XCTAssertTrue(ServerWaking.isLocal("macbook.local"))
+        XCTAssertTrue(ServerWaking.isLocal("192.168.1.20"))
+        XCTAssertFalse(ServerWaking.isLocal("rebel-run.onrender.com"))
+    }
+
     func testHeatBands() {
         XCTAssertEqual(HeatBand.level(18), "ok")
         XCTAssertEqual(HeatBand.level(24), "warm")

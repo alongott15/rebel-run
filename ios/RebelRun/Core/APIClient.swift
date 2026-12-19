@@ -190,13 +190,14 @@ final class APIClient {
         req.httpBody = body
         let data: Data
         let response: URLResponse
-        let watch = UUID()
-        await ServerWaking.shared.started(watch)
+        // A server on this Mac or network never naps, so only remote ones get the "waking" notice.
+        let watch: UUID? = ServerWaking.isLocal(url.host) ? nil : UUID()
+        if let watch { await ServerWaking.shared.started(watch) }
         do {
             (data, response) = try await session.data(for: req)
-            await ServerWaking.shared.finished(watch)
+            if let watch { await ServerWaking.shared.finished(watch) }
         } catch {
-            await ServerWaking.shared.finished(watch)
+            if let watch { await ServerWaking.shared.finished(watch) }
             throw APIError.network
         }
         guard let http = response as? HTTPURLResponse else { throw APIError.network }

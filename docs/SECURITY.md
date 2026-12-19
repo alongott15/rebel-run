@@ -26,6 +26,9 @@ when you're out), so it is built defensively even though it is a personal app.
 | Content injection via music metadata | Spotify URIs validated (`spotify:(playlist|album|track):id`); artwork only from Spotify image CDNs (CSP `img-src`), no script or connect allowances |
 | Body data exposure (weight, height, birth year) | Off until you opt in; owner-scoped like every other record (IDOR tests); never in the calendar feed; goals validated against a healthy-weight floor and a safe weekly pace; Apple Health sync is opt-in, reads only body weight and skips the app's own samples; included in export and deleted with the account |
 | Fitness data exposure (steps, trial results, movement levels) | Owner-scoped (IDOR tests); every value range-checked by strict schemas (steps per day capped, no future days, a 60-day backfill window); Apple Health step sync is opt-in and read-only; imports and trials are idempotent; never in the calendar feed; included in export and deleted with the account |
+| Location leakage via weather lookups | Run timing uses a city you type, never GPS; only the city name and its coordinates rounded to 2 decimals (about 1 km) are stored, and only those coordinates are sent to Open-Meteo (HTTPS, keyless, fixed hosts that production can't override, 6 s timeout, generic User-Agent, nothing about you). Lookups go through your server, so the browser and app never contact the weather service; forecasts are cached for 30 minutes; search and forecast endpoints are rate-limited; turning run timing off deletes the stored city |
+| Sleep data exposure | Sleep prefill (iPhone) is opt-in and reads last night's sleep from Apple Health on the device; only the 1–5 rating you submit in the med-bay scan reaches the server |
+| Offline queue and widget data on the phone | Workouts saved without signal sit in a file-protected store tagged with the pilot who recorded them and only upload to that account (idempotent by `client_id`); the widget snapshot holds today's mission title, steps, streak and rank only and is deleted on sign-out |
 | Calendar feed leakage | 256-bit random token in the URL, only its hash stored; rotate or revoke anytime; read-only and rate-limited |
 | Misconfiguration | Production refuses to boot with a short `SECRET_KEY`, a non-HTTPS origin or insecure cookies |
 | Container breakout impact | Non-root user, read-only root FS, all Linux capabilities dropped, `no-new-privileges` |
@@ -41,6 +44,8 @@ when you're out), so it is built defensively even though it is a personal app.
 
 - [ ] `SECRET_KEY` is a fresh 48-character random value, stored only in `.env` (never committed).
 - [ ] `APP_ORIGIN` is your exact `https://` domain.
+- [ ] Optional: `WEATHER_ENABLED=false` turns off run timing (no requests to Open-Meteo at all).
+- [ ] The Render deploy hook URL lives only in the `RENDER_DEPLOY_HOOK_URL` GitHub secret (anyone with it can trigger a deploy).
 - [ ] Server firewall allows only 22, 80 and 443; SSH uses keys only.
 - [ ] Backups of the `rebelrun-data` volume are scheduled and tested.
 - [ ] A Face ID passkey is added and the password is a unique passphrase (use iCloud Keychain).

@@ -5,7 +5,7 @@ struct WakingBanner: View {
     var body: some View {
         if ServerWaking.shared.isWaking {
             HStack(spacing: 10) {
-                ProgressView().controlSize(.small).tint(Theme.text)
+                Image(systemName: "moon.zzz.fill").font(.system(size: 18)).foregroundStyle(Theme.gold)
                 VStack(alignment: .leading, spacing: 1) {
                     Text("Waking the server…").font(AppFont.body(14, .semibold)).foregroundStyle(Theme.text)
                     Text("It naps when idle; this can take up to a minute.").font(AppFont.body(12)).foregroundStyle(Theme.textDim)
@@ -15,12 +15,12 @@ struct WakingBanner: View {
             .padding(.horizontal, 14).padding(.vertical, 10)
             .background(RoundedRectangle(cornerRadius: 14).fill(Theme.space1.opacity(0.96)))
             .overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(Theme.lineStrong, lineWidth: 1))
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier("wakingBanner")
             .padding(.horizontal, Theme.gutter)
             .padding(.top, 6)
             .frame(maxHeight: .infinity, alignment: .top)
             .transition(.move(edge: .top).combined(with: .opacity))
-            .accessibilityElement(children: .combine)
-            .accessibilityIdentifier("wakingBanner")
             .allowsHitTesting(false)
         }
     }

@@ -130,12 +130,20 @@ For when the goal is weight loss and all-round fitness more than race day. One s
 - **Monthly fitness trial:** max push-ups (wall, incline, knee or full), squats in 60 seconds, a plank hold and an optional 3-minute step test to a 96 bpm metronome followed by a 15-second pulse count. The first trial sets your levels; later ones move each ladder at most one rung.
 - **Daily steps goal** that starts just above what you already walk and reviews itself weekly: +500 after five goal days, −500 after a rough week (4,000–12,000), or set your own. Streaks and 5 XP per goal day (five a week). The iPhone app syncs steps from **Apple Health**; the web app logs them by hand.
 
+### Weekly mission report
+- Every **Sunday from 17:00** a transmission from your crew sums up the week: sector score, runs and kilometres against the plan, Forge sessions, trials, steps, weigh-in trend, med-bay readiness, XP and new insignia, plus a look at next week's key mission.
+- A card on the dashboard flags a new report; older weeks are one tap away (back to the week you enlisted).
+
+### Heat-aware run timing
+- Pick your **city** (never GPS) and the dashboard suggests the **coolest window** for today's or tomorrow's run, sized to the mission, with an hour-by-hour feels-like strip and tips for heat, UV, humidity and running in the dark.
+- Free weather data from **[Open-Meteo](https://open-meteo.com/)**, no API key. Only the city's coordinates, rounded to about 1 km, are stored and sent; forecasts are cached for 30 minutes.
+
 ### Running
 - **Live GPS tracker:** accuracy, jitter and spike filtering; pause-aware segments; rolling and average pace.
 - **Interval coaching:** run/walk and workout timelines with voice cues and 3-2-1 beeps.
 - **Screen wake lock**, plus **crash-safe checkpoints**: if iOS reloads the app mid-run, you can resume.
 - **Manual logging** and **GPX import** (Apple Watch via HealthFit/RunGap, Strava, Garmin…) with route, splits, elevation and heart rate.
-- **Offline outbox:** runs recorded without signal sync automatically later (idempotent).
+- **Offline outbox:** runs, guided sessions and fitness trials recorded without signal are kept on the device and sync automatically later (idempotent).
 - **Holo route maps** drawn locally. There are no third-party map tiles, so your location never leaves your server.
 - **iPhone Calendar subscription** for native mission reminders.
 
@@ -249,7 +257,7 @@ frontend/
   src/pages/        Welcome, Onboarding, Dashboard, Missions, RunTracker, LogRun, Logbook, Galaxy, Settings
   src/components/   design system: holo panels, blade bars, droid, portraits, ships, planets, emblems, charts, cinematics
   src/lib/          API client, tracker, intervals, crew & story, audio voices, wake lock, offline queue
-ios/                native SwiftUI app (XcodeGen project, Live Activity widget, unit + UI tests) — see ios/README.md
+ios/                native SwiftUI app (XcodeGen project, widgets + Live Activity, unit + UI tests) — see ios/README.md
 deploy/             Caddyfile for automatic HTTPS
 ```
 
@@ -265,6 +273,7 @@ deploy/             Caddyfile for automatic HTTPS
 | `SESSION_IDLE_DAYS` / `SESSION_MAX_DAYS` | `14` / `60` | Session lifetimes |
 | `LOCKOUT_THRESHOLD` | `5` | Failed logins before exponential lockout |
 | `RATELIMIT_STORAGE_URI` | `memory://` | Use `redis://…` if you run several workers |
+| `WEATHER_ENABLED` | `true` | Heat-aware run timing via Open-Meteo (free, no key); `false` turns it off |
 | `SPOTIFY_CLIENT_ID` | — | Optional: enables mission soundtracks (see docs/DEPLOY.md) |
 | `APPLE_APP_IDS` | — | Optional: `TEAMID.bundle.id` list so the iPhone app can use passkeys (see ios/README.md) |
 
@@ -275,10 +284,12 @@ Production refuses to start with a weak secret, a non-HTTPS origin or insecure c
 ## Known limits (honest notes)
 
 - **Web app on iPhone:** iOS pauses web apps when the screen locks, so the PWA keeps the screen awake during runs. The **native app** has no such limit (background location, Live Activity).
-- **Apple Health** is native-app only (runs and body weight); the web app uses GPX import as the bridge for runs.
+- **Apple Health** is native-app only (runs, workouts, steps, sleep and body weight); the web app uses GPX import as the bridge for runs.
+- **Widgets** need the installer to grant an App Group. Sideloadly and AltStore with a free Apple ID usually do; if not, the widget shows a short note instead of your mission and the app works as normal.
+- **Free Render servers sleep** after about 15 idle minutes. The first request then takes up to a minute; both apps show a "waking the server" notice meanwhile.
 - **The fuel plan is an estimate.** Energy needs vary by person; adjust by how training feels, and check with a doctor before combining a calorie deficit with marathon training.
 - **Passkeys in the native app** need a paid Apple Developer account (Associated Domains); password sign-in works with a free account.
-- **Sideloaded builds** signed with a free Apple ID expire every 7 days (re-run from Xcode or let AltStore refresh).
+- **Sideloaded builds** signed with a free Apple ID expire every 7 days (re-install with Sideloadly, re-run from Xcode or let AltStore refresh). The iPhone app reminds you a day and three hours before.
 - **Push notifications** aren't implemented; the native app schedules local mission reminders and both apps offer a private calendar feed.
 
 ---

@@ -14,6 +14,12 @@ final class ServerWaking {
 
     var isWaking: Bool { !slow.isEmpty }
 
+    nonisolated static func isLocal(_ host: String?) -> Bool {
+        guard let host = host?.lowercased() else { return true }
+        return host == "localhost" || host == "127.0.0.1" || host == "::1" || host.hasSuffix(".local")
+            || host.hasPrefix("192.168.") || host.hasPrefix("10.")
+    }
+
     func started(_ id: UUID) {
         timers[id] = Task { [weak self] in
             try? await Task.sleep(for: Self.delay)

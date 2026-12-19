@@ -215,26 +215,6 @@ final class AppTourUITests: XCTestCase {
         pause(1.5)
         snap("settings")
 
-        // Heat-aware run timing: pick a city (live geocoding on CI; carry on if the weather service is unreachable)
-        let timing = app.buttons["runTimingRow"]
-        for _ in 0..<6 where timing.exists && !timing.isHittable { app.swipeUp(); pause(0.5) }
-        if timing.exists && timing.isHittable {
-            timing.tap()
-            let search = app.textFields["citySearch"]
-            if search.waitForExistence(timeout: 10) {
-                type("Tel Aviv", into: search)
-                let option = app.buttons["cityOption"].firstMatch
-                if option.waitForExistence(timeout: 20) {
-                    pause(1)
-                    snap("run-timing-city")
-                    option.tap()
-                    pause(2)
-                } else {
-                    app.navigationBars.buttons.firstMatch.tap()
-                }
-            }
-        }
-
         // Weight journey: opt in from Settings
         let what = app.buttons["What is it?"]
         for _ in 0..<6 where !what.isHittable { app.swipeUp(); pause(0.5) }
@@ -400,5 +380,33 @@ final class AppTourUITests: XCTestCase {
         app.swipeUp()
         pause(1)
         snap("dashboard-forge-scrolled")
+
+        // Heat-aware run timing (last, so earlier screenshot numbers stay put). Live weather on CI:
+        // if the weather service can't be reached the tour simply ends here.
+        tapWhenReady(app.tabBars.buttons["Settings"])
+        app.tabBars.buttons["Settings"].tap()   // a second tap returns to the top of Settings
+        pause(1)
+        for _ in 0..<3 { app.swipeDown(); pause(0.3) }
+        let timing = app.buttons["runTimingRow"]
+        for _ in 0..<6 where timing.exists && !timing.isHittable { app.swipeUp(); pause(0.5) }
+        guard timing.exists && timing.isHittable else { return }
+        timing.tap()
+        let search = app.textFields["citySearch"]
+        guard search.waitForExistence(timeout: 10) else { return }
+        type("Tel Aviv", into: search)
+        let option = app.buttons["cityOption"].firstMatch
+        guard option.waitForExistence(timeout: 20) else { return }
+        pause(1)
+        snap("run-timing-city")
+        option.tap()
+        pause(2)
+        tapWhenReady(app.tabBars.buttons["Base"])
+        for _ in 0..<3 { app.swipeDown(); pause(0.3) }
+        let card = app.descendants(matching: .any)["runTimingCard"].firstMatch
+        if card.waitForExistence(timeout: 20) {
+            for _ in 0..<2 where !card.isHittable { app.swipeUp(); pause(0.5) }
+            pause(4)   // the forecast loads after the card appears
+            snap("dashboard-run-timing")
+        }
     }
 }

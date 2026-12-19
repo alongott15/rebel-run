@@ -1,5 +1,6 @@
 {
  "counts": {
+  "forge": 0,
   "mobility": 1,
   "strength": 0
  },
@@ -7,14 +8,15 @@
  "sessions": [
   {
    "duration_sec": 900,
-   "id": "63b50485-068f-4cdd-8e1c-8126ad426292",
+   "id": "9ab61251-5460-44a8-9571-d5d1e2305d66",
    "kind": "mobility",
    "level": 1,
-   "local_date": "2026-12-18",
+   "local_date": "2026-12-19",
+   "program": "classic",
    "routine": "nimbara_flow",
    "routine_name": "Nimbara flow",
    "rpe": 3,
-   "started_at": "2026-12-18T14:41:12Z",
+   "started_at": "2026-12-19T16:08:31Z",
    "workout_id": null
   }
  ]

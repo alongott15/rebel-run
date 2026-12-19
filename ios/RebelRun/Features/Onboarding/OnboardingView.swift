@@ -413,9 +413,9 @@ func parseClock(_ v: String) -> Int? {
 
 enum PlanetInfo {
     static let names = ["dunerra": "Dunerra", "glacivar": "Glacivar", "verdalis": "Verdalis", "pyrrhos": "Pyrrhos",
-                        "nimbara": "Nimbara", "aurelia": "Aurelia Prime"]
+                        "nimbara": "Nimbara", "aurelia": "Aurelia Prime", "forge": "The Forge"]
     static let colors = ["dunerra": "#f2b25c", "glacivar": "#8fdcff", "verdalis": "#6be08a", "pyrrhos": "#ff7a45",
-                         "nimbara": "#e7b8ff", "aurelia": "#ffd95a"]
+                         "nimbara": "#e7b8ff", "aurelia": "#ffd95a", "forge": "#ff9a52"]
     static func name(_ code: String) -> String { names[code] ?? code.capitalized }
     static func color(_ code: String) -> Color { Color(hex: colors[code] ?? "#a3afcf") }
 }

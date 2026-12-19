@@ -134,7 +134,8 @@ final class TrackerTests: XCTestCase {
 
 final class CrewTests: XCTestCase {
     func testCastLoadsFromBundle() {
-        XCTAssertEqual(Crew.all.count, 14)
+        XCTAssertEqual(Crew.all.count, 15)
+        XCTAssertEqual(Crew.get("brakka")?.planet, "forge")
         XCTAssertEqual(Crew.get("juno")?.name, "Quartermaster Juno Pell")
         XCTAssertTrue(Crew.met(reached: [], seen: []).contains("juno"))
         XCTAssertEqual(Crew.ally(of: "dunerra")?.code, "sabo")
@@ -152,6 +153,19 @@ final class CrewTests: XCTestCase {
         let met = Crew.met(reached: ["dunerra"], seen: [])
         XCTAssertTrue(met.isSuperset(of: ["bx42", "vela", "vane", "sabo", "grusk"]))
         XCTAssertFalse(met.contains("kiri"))
+    }
+
+    func testForgeStory() throws {
+        let url = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "dashboard_forge", withExtension: "json"))
+        let d = try APIClient.shared.decoder.decode(Dashboard.self, from: Data(contentsOf: url))
+        XCTAssertTrue(d.isBodyweightFocus)
+        let arrive = Crew.nextStoryEvent(d, seen: ["intro"], name: "Pilot")
+        XCTAssertEqual(arrive?.code, "arrive_forge")
+        XCTAssertEqual(arrive?.speaker.code, "brakka")
+        XCTAssertNil(arrive?.intercept)
+        XCTAssertNil(Crew.nextStoryEvent(d, seen: ["intro", "arrive_forge"], name: "Pilot"))
+        XCTAssertTrue(Crew.met(reached: [], seen: ["arrive_forge"]).contains("brakka"))
+        XCTAssertFalse(Crew.met(reached: [], seen: []).contains("brakka"))
     }
 
     func testSoundtrackSlots() {

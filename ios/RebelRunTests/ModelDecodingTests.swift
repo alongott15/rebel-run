@@ -106,6 +106,91 @@ final class ModelDecodingTests: XCTestCase {
         XCTAssertEqual(engine.total, detail.steps.reduce(0) { $0 + $1.seconds })
     }
 
+    func testForgeState() throws {
+        let pitch: ForgeState = try fixture("forge_pitch")
+        XCTAssertFalse(pitch.isBodyweight)
+        XCTAssertNil(pitch.block)
+        XCTAssertEqual(pitch.levels.count, 8)
+        XCTAssertEqual(pitch.levels.first?.ladder.count, 6)
+        XCTAssertEqual(pitch.trialProtocol.stepTestBpm, 96)
+        XCTAssertEqual(pitch.trialProtocol.pushupVariants.map(\.code), ["wall", "incline", "knee", "full"])
+        XCTAssertEqual(pitch.trialProtocol.steps.first?.type, "warmup")
+
+        let f: ForgeState = try fixture("forge")
+        XCTAssertTrue(f.isBodyweight)
+        XCTAssertEqual(f.settings, ForgeSettings(days: 3, runs: 2, minutes: 30, jumps: false))
+        XCTAssertEqual(f.block?.number, 1)
+        let next = try XCTUnwrap(f.nextSession)
+        XCTAssertTrue(next.mission.isForge)
+        XCTAssertFalse(next.mission.isRun)
+        XCTAssertEqual(next.routine?.program, "forge")
+        XCTAssertEqual(next.routine?.moves?.isEmpty, false)
+        XCTAssertEqual(ForgeFmt.routineCode(next.mission), next.routine?.code)
+        let trial = try XCTUnwrap(f.nextTrial)
+        XCTAssertTrue(trial.isTrial && trial.isForge && !trial.isRun && !trial.canLaunch)
+        XCTAssertEqual(f.trials.first?.pushups, 14)
+        XCTAssertEqual(f.trials.first?.levelsAfter["squat"], 3)
+        XCTAssertEqual(f.counts.trials, 1)
+    }
+
+    func testForgeRoutineAndTrial() throws {
+        let detail: RoutineDetail = try fixture("forge_routine")
+        XCTAssertTrue(detail.routine.isForge)
+        XCTAssertEqual(detail.steps.first?.type, "warmup")
+        XCTAssertEqual(detail.steps.last?.type, "cooldown")
+        let work = try XCTUnwrap(detail.steps.first { $0.type == "work" })
+        XCTAssertNotNil(work.pattern)
+        XCTAssertNotNil(work.level)
+        XCTAssertNotNil(work.easier ?? work.harder)
+
+        let r: TrialResult = try fixture("trial_result")
+        XCTAssertTrue(r.trial.baseline)
+        XCTAssertFalse(r.duplicate)
+        XCTAssertEqual(r.changes.count, 8)
+        XCTAssertGreaterThan(r.reward?.xpGained ?? 0, 0)
+        XCTAssertEqual(ForgeFmt.defaultVariant(1), "wall")
+        XCTAssertEqual(ForgeFmt.defaultVariant(3), "knee")
+        XCTAssertEqual(ForgeFmt.defaultVariant(6), "full")
+    }
+
+    func testSwapMovesLaterStepsOfOnePattern() throws {
+        let detail: RoutineDetail = try fixture("forge_routine")
+        let f: ForgeState = try fixture("forge")
+        let workIdx = try XCTUnwrap(detail.steps.firstIndex { $0.type == "work" && $0.pattern == "squat" })
+        let pattern = "squat"
+        let ladder = try XCTUnwrap(f.levels.first { $0.pattern == pattern }?.ladder)
+        let before = try XCTUnwrap(detail.steps[workIdx].level)
+        let swapped = SessionEngine.swapped(detail.steps, from: workIdx, pattern: pattern, delta: 1, ladder: ladder)
+        XCTAssertEqual(swapped.count, detail.steps.count)
+        for (old, new) in zip(detail.steps, swapped) where old.type == "work" && old.pattern == pattern {
+            XCTAssertEqual(new.level, min(6, (old.level ?? 0) + 1))
+            XCTAssertEqual(new.name, ladder[(new.level ?? 1) - 1].name)
+            XCTAssertEqual(new.easier?.level, (new.level ?? 1) - 1)
+        }
+        for (old, new) in zip(detail.steps, swapped) where old.pattern != pattern {
+            XCTAssertEqual(old, new)
+        }
+        XCTAssertEqual(swapped[workIdx].level, before + 1)
+        // Steps before the current one stay as they were.
+        let later = SessionEngine.swapped(detail.steps, from: detail.steps.count, pattern: pattern, delta: -1, ladder: ladder)
+        XCTAssertEqual(later, detail.steps)
+    }
+
+    func testSteps() throws {
+        let s: StepsState = try fixture("steps")
+        XCTAssertEqual(s.today.steps, 8400)
+        XCTAssertTrue(s.auto)
+        XCTAssertNotNil(s.goal)
+        XCTAssertNotNil(s.average7)
+        XCTAssertFalse(s.days.isEmpty)
+        let d: Dashboard = try fixture("dashboard_forge")
+        XCTAssertEqual(d.steps?.today.steps, 8400)
+        XCTAssertNotNil(d.week.forgePlanned)
+        let marathon: Dashboard = try fixture("dashboard")
+        XCTAssertFalse(marathon.isBodyweightFocus)
+        XCTAssertNil(marathon.steps)
+    }
+
     func testSoundtrackEncodesExplicitNulls() throws {
         let s = SoundtrackSettings(easy: SpotifyItem(uri: "spotify:playlist:37i9dQZF1DX8NTLI2TtZa6", name: "Run"), long: nil,
                                    quality: nil, race: nil, power: nil, autoplay: true, shuffle: false)

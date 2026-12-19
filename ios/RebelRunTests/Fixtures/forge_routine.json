@@ -1,0 +1,1194 @@
+{
+ "routine": {
+  "block_week": 1,
+  "code": "forge_lower",
+  "exercises": [
+   {
+    "code": "pause_squat",
+    "cue": "Squat down, hold for two seconds at the bottom, then drive up.",
+    "name": "Pause squat"
+   },
+   {
+    "code": "reverse_lunge",
+    "cue": "Step back, lower the back knee gently, drive up through the front heel. Alternate legs.",
+    "name": "Reverse lunge"
+   },
+   {
+    "code": "single_leg_bridge",
+    "cue": "One foot down, other leg straight. Lift the hips without twisting.",
+    "name": "Single-leg bridge"
+   },
+   {
+    "code": "single_leg_calf_raise",
+    "cue": "One foot at a time, full range, slow on the way down.",
+    "name": "Single-leg calf raise"
+   },
+   {
+    "code": "knee_side_plank",
+    "cue": "Elbow under shoulder, knees bent and down, lift the hips.",
+    "name": "Knee side plank"
+   },
+   {
+    "code": "bw_squat",
+    "cue": "Sit back as if onto a chair, chest up, knees tracking over your toes.",
+    "name": "Bodyweight squat"
+   }
+  ],
+  "kind": "strength",
+  "leader": "brakka",
+  "level": 2,
+  "minutes": 31,
+  "moves": [
+   {
+    "code": "pause_squat",
+    "cue": "Squat down, hold for two seconds at the bottom, then drive up.",
+    "level": 3,
+    "name": "Pause squat",
+    "pattern": "squat"
+   },
+   {
+    "code": "reverse_lunge",
+    "cue": "Step back, lower the back knee gently, drive up through the front heel. Alternate legs.",
+    "level": 2,
+    "name": "Reverse lunge",
+    "pattern": "lunge"
+   },
+   {
+    "code": "single_leg_bridge",
+    "cue": "One foot down, other leg straight. Lift the hips without twisting.",
+    "level": 3,
+    "name": "Single-leg bridge",
+    "pattern": "hinge"
+   },
+   {
+    "code": "single_leg_calf_raise",
+    "cue": "One foot at a time, full range, slow on the way down.",
+    "level": 3,
+    "name": "Single-leg calf raise",
+    "pattern": "calf"
+   },
+   {
+    "code": "knee_side_plank",
+    "cue": "Elbow under shoulder, knees bent and down, lift the hips.",
+    "level": 2,
+    "name": "Knee side plank",
+    "pattern": "side"
+   },
+   {
+    "code": "bw_squat",
+    "cue": "Sit back as if onto a chair, chest up, knees tracking over your toes.",
+    "level": 2,
+    "name": "Bodyweight squat",
+    "pattern": "squat"
+   }
+  ],
+  "name": "Forge: Lower body",
+  "program": "forge",
+  "rest_sec": 25,
+  "rounds": 3,
+  "short": "Lower body",
+  "summary": "Squats, lunges, hips, calves and side work for strong running legs.",
+  "work_sec": 35
+ },
+ "steps": [
+  {
+   "cue": "Lift the knees, swing the arms, breathe.",
+   "exercise": "march",
+   "name": "March in place",
+   "round": 0,
+   "rounds": 3,
+   "seconds": 40,
+   "side": null,
+   "type": "warmup"
+  },
+  {
+   "cue": "Small to big circles, forwards then backwards.",
+   "exercise": "arm_circles",
+   "name": "Arm circles",
+   "round": 0,
+   "rounds": 3,
+   "seconds": 30,
+   "side": null,
+   "type": "warmup"
+  },
+  {
+   "cue": "Hands on hips, big slow circles both ways.",
+   "exercise": "hip_circles",
+   "name": "Hip circles",
+   "round": 0,
+   "rounds": 3,
+   "seconds": 30,
+   "side": null,
+   "type": "warmup"
+  },
+  {
+   "cue": "Hands on hips, hinge forward with a flat back, stand tall.",
+   "exercise": "good_morning",
+   "name": "Bodyweight good morning",
+   "round": 0,
+   "rounds": 3,
+   "seconds": 40,
+   "side": null,
+   "type": "warmup"
+  },
+  {
+   "cue": "Sit into a shallow squat, then stand and reach overhead.",
+   "exercise": "squat_reach",
+   "name": "Squat to reach",
+   "round": 0,
+   "rounds": 3,
+   "seconds": 40,
+   "side": null,
+   "type": "warmup"
+  },
+  {
+   "cue": "Squat down, hold for two seconds at the bottom, then drive up.",
+   "easier": {
+    "cue": "Sit back as if onto a chair, chest up, knees tracking over your toes.",
+    "exercise": "bw_squat",
+    "level": 2,
+    "name": "Bodyweight squat",
+    "per_side": false
+   },
+   "exercise": "pause_squat",
+   "harder": {
+    "cue": "Staggered stance, lower straight down, front knee over the ankle.",
+    "exercise": "split_squat",
+    "level": 4,
+    "name": "Split squat",
+    "per_side": true
+   },
+   "level": 3,
+   "name": "Pause squat",
+   "offset": 0,
+   "pattern": "squat",
+   "round": 1,
+   "rounds": 3,
+   "seconds": 35,
+   "side": null,
+   "type": "work"
+  },
+  {
+   "cue": "Shake it out and breathe.",
+   "exercise": "pause_squat",
+   "name": "Rest",
+   "round": 1,
+   "rounds": 3,
+   "seconds": 25,
+   "side": null,
+   "type": "rest"
+  },
+  {
+   "cue": "Step back, lower the back knee gently, drive up through the front heel. Alternate legs.",
+   "easier": {
+    "cue": "Hold a chair or wall, step back and lower gently, push back up. Alternate legs.",
+    "exercise": "supported_reverse_lunge",
+    "level": 1,
+    "name": "Supported reverse lunge",
+    "per_side": false
+   },
+   "exercise": "reverse_lunge",
+   "harder": {
+    "cue": "Step wide, sit back into one hip with the other leg straight. Alternate sides.",
+    "exercise": "lateral_lunge",
+    "level": 3,
+    "name": "Lateral lunge",
+    "per_side": false
+   },
+   "level": 2,
+   "name": "Reverse lunge",
+   "offset": 0,
+   "pattern": "lunge",
+   "round": 1,
+   "rounds": 3,
+   "seconds": 35,
+   "side": null,
+   "type": "work"
+  },
+  {
+   "cue": "Shake it out and breathe.",
+   "exercise": "reverse_lunge",
+   "name": "Rest",
+   "round": 1,
+   "rounds": 3,
+   "seconds": 25,
+   "side": null,
+   "type": "rest"
+  },
+  {
+   "cue": "One foot down, other leg straight. Lift the hips without twisting.",
+   "easier": {
+    "cue": "Hold a bridge and lift one foot at a time without the hips dropping.",
+    "exercise": "bridge_march",
+    "level": 2,
+    "name": "Bridge march",
+    "per_side": false
+   },
+   "exercise": "single_leg_bridge",
+   "harder": {
+    "cue": "Shoulders on the sofa edge, feet flat, drive the hips up to a straight line.",
+    "exercise": "hip_thrust",
+    "level": 4,
+    "name": "Hip thrust",
+    "per_side": false
+   },
+   "level": 3,
+   "name": "Single-leg bridge",
+   "offset": 0,
+   "pattern": "hinge",
+   "round": 1,
+   "rounds": 3,
+   "seconds": 26,
+   "side": "left",
+   "type": "work"
+  },
+  {
+   "cue": "Shake it out and breathe.",
+   "exercise": "single_leg_bridge",
+   "name": "Rest",
+   "round": 1,
+   "rounds": 3,
+   "seconds": 25,
+   "side": null,
+   "type": "rest"
+  },
+  {
+   "cue": "One foot down, other leg straight. Lift the hips without twisting.",
+   "easier": {
+    "cue": "Hold a bridge and lift one foot at a time without the hips dropping.",
+    "exercise": "bridge_march",
+    "level": 2,
+    "name": "Bridge march",
+    "per_side": false
+   },
+   "exercise": "single_leg_bridge",
+   "harder": {
+    "cue": "Shoulders on the sofa edge, feet flat, drive the hips up to a straight line.",
+    "exercise": "hip_thrust",
+    "level": 4,
+    "name": "Hip thrust",
+    "per_side": false
+   },
+   "level": 3,
+   "name": "Single-leg bridge",
+   "offset": 0,
+   "pattern": "hinge",
+   "round": 1,
+   "rounds": 3,
+   "seconds": 26,
+   "side": "right",
+   "type": "work"
+  },
+  {
+   "cue": "Shake it out and breathe.",
+   "exercise": "single_leg_bridge",
+   "name": "Rest",
+   "round": 1,
+   "rounds": 3,
+   "seconds": 25,
+   "side": null,
+   "type": "rest"
+  },
+  {
+   "cue": "One foot at a time, full range, slow on the way down.",
+   "easier": {
+    "cue": "Rise for one second, lower for three. Hold a wall for balance.",
+    "exercise": "slow_calf_raise",
+    "level": 2,
+    "name": "Slow calf raise",
+    "per_side": false
+   },
+   "exercise": "single_leg_calf_raise",
+   "harder": {
+    "cue": "Pause for two seconds at the top of every rep.",
+    "exercise": "single_leg_calf_pause",
+    "level": 4,
+    "name": "Single-leg calf raise with pause",
+    "per_side": true
+   },
+   "level": 3,
+   "name": "Single-leg calf raise",
+   "offset": 0,
+   "pattern": "calf",
+   "round": 1,
+   "rounds": 3,
+   "seconds": 26,
+   "side": "left",
+   "type": "work"
+  },
+  {
+   "cue": "Shake it out and breathe.",
+   "exercise": "single_leg_calf_raise",
+   "name": "Rest",
+   "round": 1,
+   "rounds": 3,
+   "seconds": 25,
+   "side": null,
+   "type": "rest"
+  },
+  {
+   "cue": "One foot at a time, full range, slow on the way down.",
+   "easier": {
+    "cue": "Rise for one second, lower for three. Hold a wall for balance.",
+    "exercise": "slow_calf_raise",
+    "level": 2,
+    "name": "Slow calf raise",
+    "per_side": false
+   },
+   "exercise": "single_leg_calf_raise",
+   "harder": {
+    "cue": "Pause for two seconds at the top of every rep.",
+    "exercise": "single_leg_calf_pause",
+    "level": 4,
+    "name": "Single-leg calf raise with pause",
+    "per_side": true
+   },
+   "level": 3,
+   "name": "Single-leg calf raise",
+   "offset": 0,
+   "pattern": "calf",
+   "round": 1,
+   "rounds": 3,
+   "seconds": 26,
+   "side": "right",
+   "type": "work"
+  },
+  {
+   "cue": "Shake it out and breathe.",
+   "exercise": "single_leg_calf_raise",
+   "name": "Rest",
+   "round": 1,
+   "rounds": 3,
+   "seconds": 25,
+   "side": null,
+   "type": "rest"
+  },
+  {
+   "cue": "Elbow under shoulder, knees bent and down, lift the hips.",
+   "easier": {
+    "cue": "Lie on your side, lift the top leg slightly behind you, toes forward.",
+    "exercise": "side_leg_raise",
+    "level": 1,
+    "name": "Side-lying leg raise",
+    "per_side": true
+   },
+   "exercise": "knee_side_plank",
+   "harder": {
+    "cue": "Elbow under shoulder, feet stacked, hips high.",
+    "exercise": "side_plank",
+    "level": 3,
+    "name": "Side plank",
+    "per_side": true
+   },
+   "level": 2,
+   "name": "Knee side plank",
+   "offset": 0,
+   "pattern": "side",
+   "round": 1,
+   "rounds": 3,
+   "seconds": 26,
+   "side": "left",
+   "type": "work"
+  },
+  {
+   "cue": "Shake it out and breathe.",
+   "exercise": "knee_side_plank",
+   "name": "Rest",
+   "round": 1,
+   "rounds": 3,
+   "seconds": 25,
+   "side": null,
+   "type": "rest"
+  },
+  {
+   "cue": "Elbow under shoulder, knees bent and down, lift the hips.",
+   "easier": {
+    "cue": "Lie on your side, lift the top leg slightly behind you, toes forward.",
+    "exercise": "side_leg_raise",
+    "level": 1,
+    "name": "Side-lying leg raise",
+    "per_side": true
+   },
+   "exercise": "knee_side_plank",
+   "harder": {
+    "cue": "Elbow under shoulder, feet stacked, hips high.",
+    "exercise": "side_plank",
+    "level": 3,
+    "name": "Side plank",
+    "per_side": true
+   },
+   "level": 2,
+   "name": "Knee side plank",
+   "offset": 0,
+   "pattern": "side",
+   "round": 1,
+   "rounds": 3,
+   "seconds": 26,
+   "side": "right",
+   "type": "work"
+  },
+  {
+   "cue": "Shake it out and breathe.",
+   "exercise": "knee_side_plank",
+   "name": "Rest",
+   "round": 1,
+   "rounds": 3,
+   "seconds": 25,
+   "side": null,
+   "type": "rest"
+  },
+  {
+   "cue": "Sit back as if onto a chair, chest up, knees tracking over your toes.",
+   "easier": {
+    "cue": "Sit down onto a chair and stand straight back up, hands off your knees.",
+    "exercise": "sit_to_stand",
+    "level": 1,
+    "name": "Sit-to-stand",
+    "per_side": false
+   },
+   "exercise": "bw_squat",
+   "harder": {
+    "cue": "Squat down, hold for two seconds at the bottom, then drive up.",
+    "exercise": "pause_squat",
+    "level": 3,
+    "name": "Pause squat",
+    "per_side": false
+   },
+   "level": 2,
+   "name": "Bodyweight squat",
+   "offset": -1,
+   "pattern": "squat",
+   "round": 1,
+   "rounds": 3,
+   "seconds": 35,
+   "side": null,
+   "type": "work"
+  },
+  {
+   "cue": "Round 1 done. Sip some water, round 2 is next.",
+   "exercise": "round_break",
+   "name": "Round break",
+   "round": 1,
+   "rounds": 3,
+   "seconds": 60,
+   "side": null,
+   "type": "rest"
+  },
+  {
+   "cue": "Squat down, hold for two seconds at the bottom, then drive up.",
+   "easier": {
+    "cue": "Sit back as if onto a chair, chest up, knees tracking over your toes.",
+    "exercise": "bw_squat",
+    "level": 2,
+    "name": "Bodyweight squat",
+    "per_side": false
+   },
+   "exercise": "pause_squat",
+   "harder": {
+    "cue": "Staggered stance, lower straight down, front knee over the ankle.",
+    "exercise": "split_squat",
+    "level": 4,
+    "name": "Split squat",
+    "per_side": true
+   },
+   "level": 3,
+   "name": "Pause squat",
+   "offset": 0,
+   "pattern": "squat",
+   "round": 2,
+   "rounds": 3,
+   "seconds": 35,
+   "side": null,
+   "type": "work"
+  },
+  {
+   "cue": "Shake it out and breathe.",
+   "exercise": "pause_squat",
+   "name": "Rest",
+   "round": 2,
+   "rounds": 3,
+   "seconds": 25,
+   "side": null,
+   "type": "rest"
+  },
+  {
+   "cue": "Step back, lower the back knee gently, drive up through the front heel. Alternate legs.",
+   "easier": {
+    "cue": "Hold a chair or wall, step back and lower gently, push back up. Alternate legs.",
+    "exercise": "supported_reverse_lunge",
+    "level": 1,
+    "name": "Supported reverse lunge",
+    "per_side": false
+   },
+   "exercise": "reverse_lunge",
+   "harder": {
+    "cue": "Step wide, sit back into one hip with the other leg straight. Alternate sides.",
+    "exercise": "lateral_lunge",
+    "level": 3,
+    "name": "Lateral lunge",
+    "per_side": false
+   },
+   "level": 2,
+   "name": "Reverse lunge",
+   "offset": 0,
+   "pattern": "lunge",
+   "round": 2,
+   "rounds": 3,
+   "seconds": 35,
+   "side": null,
+   "type": "work"
+  },
+  {
+   "cue": "Shake it out and breathe.",
+   "exercise": "reverse_lunge",
+   "name": "Rest",
+   "round": 2,
+   "rounds": 3,
+   "seconds": 25,
+   "side": null,
+   "type": "rest"
+  },
+  {
+   "cue": "One foot down, other leg straight. Lift the hips without twisting.",
+   "easier": {
+    "cue": "Hold a bridge and lift one foot at a time without the hips dropping.",
+    "exercise": "bridge_march",
+    "level": 2,
+    "name": "Bridge march",
+    "per_side": false
+   },
+   "exercise": "single_leg_bridge",
+   "harder": {
+    "cue": "Shoulders on the sofa edge, feet flat, drive the hips up to a straight line.",
+    "exercise": "hip_thrust",
+    "level": 4,
+    "name": "Hip thrust",
+    "per_side": false
+   },
+   "level": 3,
+   "name": "Single-leg bridge",
+   "offset": 0,
+   "pattern": "hinge",
+   "round": 2,
+   "rounds": 3,
+   "seconds": 26,
+   "side": "left",
+   "type": "work"
+  },
+  {
+   "cue": "Shake it out and breathe.",
+   "exercise": "single_leg_bridge",
+   "name": "Rest",
+   "round": 2,
+   "rounds": 3,
+   "seconds": 25,
+   "side": null,
+   "type": "rest"
+  },
+  {
+   "cue": "One foot down, other leg straight. Lift the hips without twisting.",
+   "easier": {
+    "cue": "Hold a bridge and lift one foot at a time without the hips dropping.",
+    "exercise": "bridge_march",
+    "level": 2,
+    "name": "Bridge march",
+    "per_side": false
+   },
+   "exercise": "single_leg_bridge",
+   "harder": {
+    "cue": "Shoulders on the sofa edge, feet flat, drive the hips up to a straight line.",
+    "exercise": "hip_thrust",
+    "level": 4,
+    "name": "Hip thrust",
+    "per_side": false
+   },
+   "level": 3,
+   "name": "Single-leg bridge",
+   "offset": 0,
+   "pattern": "hinge",
+   "round": 2,
+   "rounds": 3,
+   "seconds": 26,
+   "side": "right",
+   "type": "work"
+  },
+  {
+   "cue": "Shake it out and breathe.",
+   "exercise": "single_leg_bridge",
+   "name": "Rest",
+   "round": 2,
+   "rounds": 3,
+   "seconds": 25,
+   "side": null,
+   "type": "rest"
+  },
+  {
+   "cue": "One foot at a time, full range, slow on the way down.",
+   "easier": {
+    "cue": "Rise for one second, lower for three. Hold a wall for balance.",
+    "exercise": "slow_calf_raise",
+    "level": 2,
+    "name": "Slow calf raise",
+    "per_side": false
+   },
+   "exercise": "single_leg_calf_raise",
+   "harder": {
+    "cue": "Pause for two seconds at the top of every rep.",
+    "exercise": "single_leg_calf_pause",
+    "level": 4,
+    "name": "Single-leg calf raise with pause",
+    "per_side": true
+   },
+   "level": 3,
+   "name": "Single-leg calf raise",
+   "offset": 0,
+   "pattern": "calf",
+   "round": 2,
+   "rounds": 3,
+   "seconds": 26,
+   "side": "left",
+   "type": "work"
+  },
+  {
+   "cue": "Shake it out and breathe.",
+   "exercise": "single_leg_calf_raise",
+   "name": "Rest",
+   "round": 2,
+   "rounds": 3,
+   "seconds": 25,
+   "side": null,
+   "type": "rest"
+  },
+  {
+   "cue": "One foot at a time, full range, slow on the way down.",
+   "easier": {
+    "cue": "Rise for one second, lower for three. Hold a wall for balance.",
+    "exercise": "slow_calf_raise",
+    "level": 2,
+    "name": "Slow calf raise",
+    "per_side": false
+   },
+   "exercise": "single_leg_calf_raise",
+   "harder": {
+    "cue": "Pause for two seconds at the top of every rep.",
+    "exercise": "single_leg_calf_pause",
+    "level": 4,
+    "name": "Single-leg calf raise with pause",
+    "per_side": true
+   },
+   "level": 3,
+   "name": "Single-leg calf raise",
+   "offset": 0,
+   "pattern": "calf",
+   "round": 2,
+   "rounds": 3,
+   "seconds": 26,
+   "side": "right",
+   "type": "work"
+  },
+  {
+   "cue": "Shake it out and breathe.",
+   "exercise": "single_leg_calf_raise",
+   "name": "Rest",
+   "round": 2,
+   "rounds": 3,
+   "seconds": 25,
+   "side": null,
+   "type": "rest"
+  },
+  {
+   "cue": "Elbow under shoulder, knees bent and down, lift the hips.",
+   "easier": {
+    "cue": "Lie on your side, lift the top leg slightly behind you, toes forward.",
+    "exercise": "side_leg_raise",
+    "level": 1,
+    "name": "Side-lying leg raise",
+    "per_side": true
+   },
+   "exercise": "knee_side_plank",
+   "harder": {
+    "cue": "Elbow under shoulder, feet stacked, hips high.",
+    "exercise": "side_plank",
+    "level": 3,
+    "name": "Side plank",
+    "per_side": true
+   },
+   "level": 2,
+   "name": "Knee side plank",
+   "offset": 0,
+   "pattern": "side",
+   "round": 2,
+   "rounds": 3,
+   "seconds": 26,
+   "side": "left",
+   "type": "work"
+  },
+  {
+   "cue": "Shake it out and breathe.",
+   "exercise": "knee_side_plank",
+   "name": "Rest",
+   "round": 2,
+   "rounds": 3,
+   "seconds": 25,
+   "side": null,
+   "type": "rest"
+  },
+  {
+   "cue": "Elbow under shoulder, knees bent and down, lift the hips.",
+   "easier": {
+    "cue": "Lie on your side, lift the top leg slightly behind you, toes forward.",
+    "exercise": "side_leg_raise",
+    "level": 1,
+    "name": "Side-lying leg raise",
+    "per_side": true
+   },
+   "exercise": "knee_side_plank",
+   "harder": {
+    "cue": "Elbow under shoulder, feet stacked, hips high.",
+    "exercise": "side_plank",
+    "level": 3,
+    "name": "Side plank",
+    "per_side": true
+   },
+   "level": 2,
+   "name": "Knee side plank",
+   "offset": 0,
+   "pattern": "side",
+   "round": 2,
+   "rounds": 3,
+   "seconds": 26,
+   "side": "right",
+   "type": "work"
+  },
+  {
+   "cue": "Shake it out and breathe.",
+   "exercise": "knee_side_plank",
+   "name": "Rest",
+   "round": 2,
+   "rounds": 3,
+   "seconds": 25,
+   "side": null,
+   "type": "rest"
+  },
+  {
+   "cue": "Sit back as if onto a chair, chest up, knees tracking over your toes.",
+   "easier": {
+    "cue": "Sit down onto a chair and stand straight back up, hands off your knees.",
+    "exercise": "sit_to_stand",
+    "level": 1,
+    "name": "Sit-to-stand",
+    "per_side": false
+   },
+   "exercise": "bw_squat",
+   "harder": {
+    "cue": "Squat down, hold for two seconds at the bottom, then drive up.",
+    "exercise": "pause_squat",
+    "level": 3,
+    "name": "Pause squat",
+    "per_side": false
+   },
+   "level": 2,
+   "name": "Bodyweight squat",
+   "offset": -1,
+   "pattern": "squat",
+   "round": 2,
+   "rounds": 3,
+   "seconds": 35,
+   "side": null,
+   "type": "work"
+  },
+  {
+   "cue": "Round 2 done. Sip some water, round 3 is next.",
+   "exercise": "round_break",
+   "name": "Round break",
+   "round": 2,
+   "rounds": 3,
+   "seconds": 60,
+   "side": null,
+   "type": "rest"
+  },
+  {
+   "cue": "Squat down, hold for two seconds at the bottom, then drive up.",
+   "easier": {
+    "cue": "Sit back as if onto a chair, chest up, knees tracking over your toes.",
+    "exercise": "bw_squat",
+    "level": 2,
+    "name": "Bodyweight squat",
+    "per_side": false
+   },
+   "exercise": "pause_squat",
+   "harder": {
+    "cue": "Staggered stance, lower straight down, front knee over the ankle.",
+    "exercise": "split_squat",
+    "level": 4,
+    "name": "Split squat",
+    "per_side": true
+   },
+   "level": 3,
+   "name": "Pause squat",
+   "offset": 0,
+   "pattern": "squat",
+   "round": 3,
+   "rounds": 3,
+   "seconds": 35,
+   "side": null,
+   "type": "work"
+  },
+  {
+   "cue": "Shake it out and breathe.",
+   "exercise": "pause_squat",
+   "name": "Rest",
+   "round": 3,
+   "rounds": 3,
+   "seconds": 25,
+   "side": null,
+   "type": "rest"
+  },
+  {
+   "cue": "Step back, lower the back knee gently, drive up through the front heel. Alternate legs.",
+   "easier": {
+    "cue": "Hold a chair or wall, step back and lower gently, push back up. Alternate legs.",
+    "exercise": "supported_reverse_lunge",
+    "level": 1,
+    "name": "Supported reverse lunge",
+    "per_side": false
+   },
+   "exercise": "reverse_lunge",
+   "harder": {
+    "cue": "Step wide, sit back into one hip with the other leg straight. Alternate sides.",
+    "exercise": "lateral_lunge",
+    "level": 3,
+    "name": "Lateral lunge",
+    "per_side": false
+   },
+   "level": 2,
+   "name": "Reverse lunge",
+   "offset": 0,
+   "pattern": "lunge",
+   "round": 3,
+   "rounds": 3,
+   "seconds": 35,
+   "side": null,
+   "type": "work"
+  },
+  {
+   "cue": "Shake it out and breathe.",
+   "exercise": "reverse_lunge",
+   "name": "Rest",
+   "round": 3,
+   "rounds": 3,
+   "seconds": 25,
+   "side": null,
+   "type": "rest"
+  },
+  {
+   "cue": "One foot down, other leg straight. Lift the hips without twisting.",
+   "easier": {
+    "cue": "Hold a bridge and lift one foot at a time without the hips dropping.",
+    "exercise": "bridge_march",
+    "level": 2,
+    "name": "Bridge march",
+    "per_side": false
+   },
+   "exercise": "single_leg_bridge",
+   "harder": {
+    "cue": "Shoulders on the sofa edge, feet flat, drive the hips up to a straight line.",
+    "exercise": "hip_thrust",
+    "level": 4,
+    "name": "Hip thrust",
+    "per_side": false
+   },
+   "level": 3,
+   "name": "Single-leg bridge",
+   "offset": 0,
+   "pattern": "hinge",
+   "round": 3,
+   "rounds": 3,
+   "seconds": 26,
+   "side": "left",
+   "type": "work"
+  },
+  {
+   "cue": "Shake it out and breathe.",
+   "exercise": "single_leg_bridge",
+   "name": "Rest",
+   "round": 3,
+   "rounds": 3,
+   "seconds": 25,
+   "side": null,
+   "type": "rest"
+  },
+  {
+   "cue": "One foot down, other leg straight. Lift the hips without twisting.",
+   "easier": {
+    "cue": "Hold a bridge and lift one foot at a time without the hips dropping.",
+    "exercise": "bridge_march",
+    "level": 2,
+    "name": "Bridge march",
+    "per_side": false
+   },
+   "exercise": "single_leg_bridge",
+   "harder": {
+    "cue": "Shoulders on the sofa edge, feet flat, drive the hips up to a straight line.",
+    "exercise": "hip_thrust",
+    "level": 4,
+    "name": "Hip thrust",
+    "per_side": false
+   },
+   "level": 3,
+   "name": "Single-leg bridge",
+   "offset": 0,
+   "pattern": "hinge",
+   "round": 3,
+   "rounds": 3,
+   "seconds": 26,
+   "side": "right",
+   "type": "work"
+  },
+  {
+   "cue": "Shake it out and breathe.",
+   "exercise": "single_leg_bridge",
+   "name": "Rest",
+   "round": 3,
+   "rounds": 3,
+   "seconds": 25,
+   "side": null,
+   "type": "rest"
+  },
+  {
+   "cue": "One foot at a time, full range, slow on the way down.",
+   "easier": {
+    "cue": "Rise for one second, lower for three. Hold a wall for balance.",
+    "exercise": "slow_calf_raise",
+    "level": 2,
+    "name": "Slow calf raise",
+    "per_side": false
+   },
+   "exercise": "single_leg_calf_raise",
+   "harder": {
+    "cue": "Pause for two seconds at the top of every rep.",
+    "exercise": "single_leg_calf_pause",
+    "level": 4,
+    "name": "Single-leg calf raise with pause",
+    "per_side": true
+   },
+   "level": 3,
+   "name": "Single-leg calf raise",
+   "offset": 0,
+   "pattern": "calf",
+   "round": 3,
+   "rounds": 3,
+   "seconds": 26,
+   "side": "left",
+   "type": "work"
+  },
+  {
+   "cue": "Shake it out and breathe.",
+   "exercise": "single_leg_calf_raise",
+   "name": "Rest",
+   "round": 3,
+   "rounds": 3,
+   "seconds": 25,
+   "side": null,
+   "type": "rest"
+  },
+  {
+   "cue": "One foot at a time, full range, slow on the way down.",
+   "easier": {
+    "cue": "Rise for one second, lower for three. Hold a wall for balance.",
+    "exercise": "slow_calf_raise",
+    "level": 2,
+    "name": "Slow calf raise",
+    "per_side": false
+   },
+   "exercise": "single_leg_calf_raise",
+   "harder": {
+    "cue": "Pause for two seconds at the top of every rep.",
+    "exercise": "single_leg_calf_pause",
+    "level": 4,
+    "name": "Single-leg calf raise with pause",
+    "per_side": true
+   },
+   "level": 3,
+   "name": "Single-leg calf raise",
+   "offset": 0,
+   "pattern": "calf",
+   "round": 3,
+   "rounds": 3,
+   "seconds": 26,
+   "side": "right",
+   "type": "work"
+  },
+  {
+   "cue": "Shake it out and breathe.",
+   "exercise": "single_leg_calf_raise",
+   "name": "Rest",
+   "round": 3,
+   "rounds": 3,
+   "seconds": 25,
+   "side": null,
+   "type": "rest"
+  },
+  {
+   "cue": "Elbow under shoulder, knees bent and down, lift the hips.",
+   "easier": {
+    "cue": "Lie on your side, lift the top leg slightly behind you, toes forward.",
+    "exercise": "side_leg_raise",
+    "level": 1,
+    "name": "Side-lying leg raise",
+    "per_side": true
+   },
+   "exercise": "knee_side_plank",
+   "harder": {
+    "cue": "Elbow under shoulder, feet stacked, hips high.",
+    "exercise": "side_plank",
+    "level": 3,
+    "name": "Side plank",
+    "per_side": true
+   },
+   "level": 2,
+   "name": "Knee side plank",
+   "offset": 0,
+   "pattern": "side",
+   "round": 3,
+   "rounds": 3,
+   "seconds": 26,
+   "side": "left",
+   "type": "work"
+  },
+  {
+   "cue": "Shake it out and breathe.",
+   "exercise": "knee_side_plank",
+   "name": "Rest",
+   "round": 3,
+   "rounds": 3,
+   "seconds": 25,
+   "side": null,
+   "type": "rest"
+  },
+  {
+   "cue": "Elbow under shoulder, knees bent and down, lift the hips.",
+   "easier": {
+    "cue": "Lie on your side, lift the top leg slightly behind you, toes forward.",
+    "exercise": "side_leg_raise",
+    "level": 1,
+    "name": "Side-lying leg raise",
+    "per_side": true
+   },
+   "exercise": "knee_side_plank",
+   "harder": {
+    "cue": "Elbow under shoulder, feet stacked, hips high.",
+    "exercise": "side_plank",
+    "level": 3,
+    "name": "Side plank",
+    "per_side": true
+   },
+   "level": 2,
+   "name": "Knee side plank",
+   "offset": 0,
+   "pattern": "side",
+   "round": 3,
+   "rounds": 3,
+   "seconds": 26,
+   "side": "right",
+   "type": "work"
+  },
+  {
+   "cue": "Shake it out and breathe.",
+   "exercise": "knee_side_plank",
+   "name": "Rest",
+   "round": 3,
+   "rounds": 3,
+   "seconds": 25,
+   "side": null,
+   "type": "rest"
+  },
+  {
+   "cue": "Sit back as if onto a chair, chest up, knees tracking over your toes.",
+   "easier": {
+    "cue": "Sit down onto a chair and stand straight back up, hands off your knees.",
+    "exercise": "sit_to_stand",
+    "level": 1,
+    "name": "Sit-to-stand",
+    "per_side": false
+   },
+   "exercise": "bw_squat",
+   "harder": {
+    "cue": "Squat down, hold for two seconds at the bottom, then drive up.",
+    "exercise": "pause_squat",
+    "level": 3,
+    "name": "Pause squat",
+    "per_side": false
+   },
+   "level": 2,
+   "name": "Bodyweight squat",
+   "offset": -1,
+   "pattern": "squat",
+   "round": 3,
+   "rounds": 3,
+   "seconds": 35,
+   "side": null,
+   "type": "work"
+  },
+  {
+   "cue": "Knees wide, arms long, let your breathing slow down.",
+   "exercise": "childs_pose",
+   "name": "Child's pose",
+   "round": 3,
+   "rounds": 3,
+   "seconds": 40,
+   "side": null,
+   "type": "cooldown"
+  },
+  {
+   "cue": "On your back, ankle over the opposite knee, pull the leg in.",
+   "exercise": "figure_four",
+   "name": "Figure-four stretch",
+   "round": 3,
+   "rounds": 3,
+   "seconds": 30,
+   "side": "left",
+   "type": "cooldown"
+  },
+  {
+   "cue": "On your back, ankle over the opposite knee, pull the leg in.",
+   "exercise": "figure_four",
+   "name": "Figure-four stretch",
+   "round": 3,
+   "rounds": 3,
+   "seconds": 30,
+   "side": "right",
+   "type": "cooldown"
+  },
+  {
+   "cue": "Hold a wall, heel to glute, knees together.",
+   "exercise": "quad_stretch",
+   "name": "Standing quad stretch",
+   "round": 3,
+   "rounds": 3,
+   "seconds": 25,
+   "side": "left",
+   "type": "cooldown"
+  },
+  {
+   "cue": "Hold a wall, heel to glute, knees together.",
+   "exercise": "quad_stretch",
+   "name": "Standing quad stretch",
+   "round": 3,
+   "rounds": 3,
+   "seconds": 25,
+   "side": "right",
+   "type": "cooldown"
+  },
+  {
+   "cue": "In for four, hold for four, out for four, hold for four.",
+   "exercise": "breathing",
+   "name": "Box breathing",
+   "round": 3,
+   "rounds": 3,
+   "seconds": 40,
+   "side": null,
+   "type": "cooldown"
+  }
+ ]
+}

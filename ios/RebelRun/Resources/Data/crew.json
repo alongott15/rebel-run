@@ -283,6 +283,39 @@
    "defeat": []
   },
   {
+   "code": "brakka",
+   "name": "Forgemaster Brakka Vey",
+   "role": "Forgemaster of the Rebellion",
+   "faction": "rebel",
+   "planet": "forge",
+   "bio": "Hammered starship hulls in the asteroid foundries for thirty years before the Rebellion asked her to rebuild its pilots instead. No machines, no weights: just your own body, good form and showing up.",
+   "quote": "Clean reps. Every one of them counts.",
+   "accent": "#ff9a52",
+   "voice": {
+    "pitch": 0.82,
+    "rate": 0.96,
+    "prefer": [
+     "Moira",
+     "Karen",
+     "Tessa",
+     "en-GB",
+     "en-IE"
+    ]
+   },
+   "arrive": "Welcome to the Forge, {name}. Out here we rebuild pilots the old way: your own bodyweight, clean form and showing up. A few sessions a week, a trial every month, and you'll be a little stronger each time. Grab some floor.",
+   "liberate": null,
+   "start": [
+    "Furnace is lit, {name}. Clean reps, steady breathing. Let's work."
+   ],
+   "km": [],
+   "target": [
+    "Session done. That's another hammer blow on the hull."
+   ],
+   "intro": null,
+   "taunts": [],
+   "defeat": []
+  },
+  {
    "code": "grusk",
    "name": "Sandlord Grusk",
    "role": "Dominion tax baron",

@@ -5,7 +5,7 @@
     250,
     330
    ],
-   "date": "2026-12-18",
+   "date": "2026-12-19",
    "day_type": "rest",
    "deficit_kcal": 440,
    "deficit_paused": null,
@@ -23,165 +23,165 @@
    ]
   },
   "goal": {
-   "projected_date": "2027-03-02",
+   "projected_date": "2027-03-03",
    "rate_kg_week": 0.4,
    "reached": false,
-   "set_on": "2026-12-18",
+   "set_on": "2026-12-19",
    "to_go_kg": 4.9,
    "weight_kg": 78.0
   },
   "latest": {
-   "date": "2026-12-18",
+   "date": "2026-12-19",
    "weight_kg": 82.3
   },
   "points": [
    {
-    "date": "2026-11-19",
+    "date": "2026-11-20",
     "trend_kg": 84.28,
     "weight_kg": 83.9
    },
    {
-    "date": "2026-11-20",
+    "date": "2026-11-21",
     "trend_kg": 84.24,
     "weight_kg": 83.9
    },
    {
-    "date": "2026-11-21",
+    "date": "2026-11-22",
     "trend_kg": 84.26,
     "weight_kg": 84.4
    },
    {
-    "date": "2026-11-22",
+    "date": "2026-11-23",
     "trend_kg": 84.21,
     "weight_kg": 83.8
    },
    {
-    "date": "2026-11-23",
+    "date": "2026-11-24",
     "trend_kg": 84.16,
     "weight_kg": 83.7
    },
    {
-    "date": "2026-11-24",
+    "date": "2026-11-25",
     "trend_kg": 84.17,
     "weight_kg": 84.2
    },
    {
-    "date": "2026-11-25",
+    "date": "2026-11-26",
     "trend_kg": 84.11,
     "weight_kg": 83.6
    },
    {
-    "date": "2026-11-26",
+    "date": "2026-11-27",
     "trend_kg": 84.05,
     "weight_kg": 83.5
    },
    {
-    "date": "2026-11-27",
+    "date": "2026-11-28",
     "trend_kg": 84.05,
     "weight_kg": 84.1
    },
    {
-    "date": "2026-11-28",
+    "date": "2026-11-29",
     "trend_kg": 83.99,
     "weight_kg": 83.4
    },
    {
-    "date": "2026-11-29",
+    "date": "2026-11-30",
     "trend_kg": 83.92,
     "weight_kg": 83.3
    },
    {
-    "date": "2026-11-30",
+    "date": "2026-12-01",
     "trend_kg": 83.92,
     "weight_kg": 83.9
    },
    {
-    "date": "2026-12-01",
+    "date": "2026-12-02",
     "trend_kg": 83.85,
     "weight_kg": 83.2
    },
    {
-    "date": "2026-12-02",
+    "date": "2026-12-03",
     "trend_kg": 83.78,
     "weight_kg": 83.2
    },
    {
-    "date": "2026-12-03",
+    "date": "2026-12-04",
     "trend_kg": 83.77,
     "weight_kg": 83.7
    },
    {
-    "date": "2026-12-04",
+    "date": "2026-12-05",
     "trend_kg": 83.7,
     "weight_kg": 83.0
    },
    {
-    "date": "2026-12-05",
+    "date": "2026-12-06",
     "trend_kg": 83.63,
     "weight_kg": 83.0
    },
    {
-    "date": "2026-12-06",
+    "date": "2026-12-07",
     "trend_kg": 83.61,
     "weight_kg": 83.5
    },
    {
-    "date": "2026-12-07",
+    "date": "2026-12-08",
     "trend_kg": 83.54,
     "weight_kg": 82.9
    },
    {
-    "date": "2026-12-08",
+    "date": "2026-12-09",
     "trend_kg": 83.47,
     "weight_kg": 82.8
    },
    {
-    "date": "2026-12-09",
+    "date": "2026-12-10",
     "trend_kg": 83.45,
     "weight_kg": 83.3
    },
    {
-    "date": "2026-12-10",
+    "date": "2026-12-11",
     "trend_kg": 83.38,
     "weight_kg": 82.7
    },
    {
-    "date": "2026-12-11",
+    "date": "2026-12-12",
     "trend_kg": 83.3,
     "weight_kg": 82.6
    },
    {
-    "date": "2026-12-12",
+    "date": "2026-12-13",
     "trend_kg": 83.29,
     "weight_kg": 83.2
    },
    {
-    "date": "2026-12-13",
+    "date": "2026-12-14",
     "trend_kg": 83.21,
     "weight_kg": 82.5
    },
    {
-    "date": "2026-12-14",
+    "date": "2026-12-15",
     "trend_kg": 83.13,
     "weight_kg": 82.4
    },
    {
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "trend_kg": 83.12,
     "weight_kg": 83.0
    },
    {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "trend_kg": 83.03,
     "weight_kg": 82.3
    },
    {
-    "date": "2026-12-17",
+    "date": "2026-12-18",
     "trend_kg": 82.96,
     "weight_kg": 82.3
    },
    {
-    "date": "2026-12-18",
+    "date": "2026-12-19",
     "trend_kg": 82.89,
     "weight_kg": 82.3
    }
@@ -200,12 +200,13 @@
   "warnings": [],
   "weekly_rate_kg": -0.46
  },
+ "focus": "marathon",
  "game": {
-  "achievements_total": 37,
+  "achievements_total": 46,
   "achievements_unlocked": 6,
   "credits": {
-   "balance": 297,
-   "earned": 297,
+   "balance": 296,
+   "earned": 296,
    "spent": 0
   },
   "heat": {
@@ -221,7 +222,7 @@
    "name": "Scout",
    "next_name": "Pilot",
    "next_threshold": 1200,
-   "progress": 0.9875,
+   "progress": 0.9812,
    "threshold": 400
   },
   "recent_unlocks": [
@@ -231,8 +232,17 @@
     "glyph": "map",
     "name": "Holo-Cartographer",
     "tier": "bronze",
-    "unlocked_at": "2026-12-18T13:01:12Z",
+    "unlocked_at": "2026-12-19T14:28:31Z",
     "xp": 100
+   },
+   {
+    "code": "steady_descent",
+    "desc": "Lose weight at a safe pace (never more than 1% a week) for 4 weeks in a row.",
+    "glyph": "feather",
+    "name": "Steady Descent",
+    "tier": "silver",
+    "unlocked_at": "2026-12-19T08:00:00Z",
+    "xp": 300
    },
    {
     "code": "first_steps",
@@ -240,7 +250,7 @@
     "glyph": "boot",
     "name": "First Steps",
     "tier": "bronze",
-    "unlocked_at": "2026-12-16T13:01:12Z",
+    "unlocked_at": "2026-12-17T14:28:31Z",
     "xp": 100
    },
    {
@@ -249,61 +259,52 @@
     "glyph": "warp",
     "name": "Hyperspace Jump",
     "tier": "silver",
-    "unlocked_at": "2026-12-16T13:01:12Z",
+    "unlocked_at": "2026-12-17T14:28:31Z",
     "xp": 200
-   },
-   {
-    "code": "holo_5k",
-    "desc": "Complete a single run of 5 km.",
-    "glyph": "5k",
-    "name": "5K Holo-Badge",
-    "tier": "bronze",
-    "unlocked_at": "2026-12-16T13:01:12Z",
-    "xp": 150
    }
   ],
   "recent_xp": [
    {
     "amount": 15,
-    "at": "2026-12-18T14:41:12Z",
+    "at": "2026-12-19T16:08:31Z",
     "label": "Mobility session",
     "reason": "session",
-    "ref": "63b50485-068f-4cdd-8e1c-8126ad426292"
+    "ref": "9ab61251-5460-44a8-9571-d5d1e2305d66"
    },
    {
     "amount": 13,
-    "at": "2026-12-18T13:01:12Z",
+    "at": "2026-12-19T14:28:31Z",
     "label": "1.3 km run",
     "reason": "run",
-    "ref": "b1451506-5ad9-4339-a4cc-cb9a82e78022"
+    "ref": "21a0b69f-e809-4294-b676-3c45388de279"
    },
    {
     "amount": 100,
-    "at": "2026-12-18T13:01:12Z",
+    "at": "2026-12-19T14:28:31Z",
     "label": "Holo-Cartographer",
     "reason": "achievement",
     "ref": "holo_cartographer"
    },
    {
     "amount": 10,
-    "at": "2026-12-18T12:00:00Z",
+    "at": "2026-12-19T12:00:00Z",
     "label": "Med-bay scan",
     "reason": "checkin",
-    "ref": "a605a3c1-b7c2-4663-b624-bf614d79e080"
+    "ref": "b094452b-65e2-41f5-b9a4-e0cd4359ef60"
+   },
+   {
+    "amount": 300,
+    "at": "2026-12-19T08:00:00Z",
+    "label": "Steady Descent",
+    "reason": "achievement",
+    "ref": "steady_descent"
    },
    {
     "amount": 62,
-    "at": "2026-12-16T13:01:12Z",
+    "at": "2026-12-17T14:28:31Z",
     "label": "6.2 km run",
     "reason": "run",
-    "ref": "244220d9-dc0f-4257-b163-4580521e947d"
-   },
-   {
-    "amount": 100,
-    "at": "2026-12-16T13:01:12Z",
-    "label": "First Steps",
-    "reason": "achievement",
-    "ref": "first_steps"
+    "ref": "c49fabed-1e3a-4dc6-9b45-86284bef2346"
    }
   ],
   "streak": {
@@ -324,7 +325,7 @@
    "ledger_4",
    "steady_descent"
   ],
-  "xp": 1190
+  "xp": 1185
  },
  "loadout": {
   "blade": "cyan",
@@ -336,9 +337,9 @@
   "title_name": "Recruit"
  },
  "next_mission": {
-  "briefing": "The sandstorm hides you as long as you keep rhythm. Run, walk, repeat \u2014 consistency beats heroics.",
-  "date": "2026-12-19",
-  "id": "ef781621-f195-4809-88e2-81f43c1349e7",
+  "briefing": "Scouts move in bursts across the dunes. Run the intervals, walk to recover, and finish feeling like you could do more.",
+  "date": "2026-12-20",
+  "id": "7f6c438a-ab33-490d-ba7b-e090524492f4",
   "instructions": "5 min brisk walk warm-up \u00b7 6 \u00d7 (4 min run / 1 min walk) \u00b7 5 min walk cool-down. Run at an easy, conversational effort (RPE 3\u20134/10). This first flight calibrates your droid \u2014 note how it feels, no heroics.",
   "intensity": "easy",
   "kind": "runwalk",
@@ -371,7 +372,7 @@
  },
  "plan": {
   "days_to_race": 210,
-  "id": "d5c64812-a822-4f68-9e3e-7065b65f08ec",
+  "id": "49e358f5-b65f-45c2-9501-10f57e60ad20",
   "paces": {
    "easy": [
     468,
@@ -403,7 +404,7 @@
    "lore": "A sun-scorched outpost squeezed by Sandlord Grusk's tax patrols. Old courier Sabo Renn teaches recruits to cross the dunes in bursts \u2014 run, walk, repeat \u2014 until your legs remember what they were built for.",
    "name": "Dunerra"
   },
-  "race_date": "2027-07-16",
+  "race_date": "2027-07-17",
   "race_name": null,
   "warnings": [],
   "week_index": 0,
@@ -418,7 +419,7 @@
   },
   "recent": [
    {
-    "date": "2026-12-18",
+    "date": "2026-12-19",
     "energy": 4,
     "level": "green",
     "note": null,
@@ -429,7 +430,7 @@
    }
   ],
   "today": {
-   "date": "2026-12-18",
+   "date": "2026-12-19",
    "energy": 4,
    "level": "green",
    "note": null,
@@ -440,16 +441,19 @@
   }
  },
  "session_suggestion": null,
- "today": "2026-12-18",
+ "steps": null,
+ "today": "2026-12-19",
  "today_missions": [],
  "week": {
+  "forge_done": 0,
+  "forge_planned": 0,
   "km_done": 7.5,
   "km_planned": 4.7,
   "missions": [
    {
-    "briefing": "The sandstorm hides you as long as you keep rhythm. Run, walk, repeat \u2014 consistency beats heroics.",
-    "date": "2026-12-19",
-    "id": "ef781621-f195-4809-88e2-81f43c1349e7",
+    "briefing": "Scouts move in bursts across the dunes. Run the intervals, walk to recover, and finish feeling like you could do more.",
+    "date": "2026-12-20",
+    "id": "7f6c438a-ab33-490d-ba7b-e090524492f4",
     "instructions": "5 min brisk walk warm-up \u00b7 6 \u00d7 (4 min run / 1 min walk) \u00b7 5 min walk cool-down. Run at an easy, conversational effort (RPE 3\u20134/10). This first flight calibrates your droid \u2014 note how it feels, no heroics.",
     "intensity": "easy",
     "kind": "runwalk",

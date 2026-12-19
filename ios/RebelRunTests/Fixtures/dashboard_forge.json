@@ -1,0 +1,583 @@
+{
+ "body": {
+  "fuel": {
+   "carbs_g": [
+    330,
+    415
+   ],
+   "date": "2026-12-19",
+   "day_type": "easy",
+   "deficit_kcal": 440,
+   "deficit_paused": null,
+   "exercise_kcal": 160,
+   "headline": "Patrol day",
+   "maintenance_kcal": 2470,
+   "mission_title": "Long Patrol",
+   "phase": "forge",
+   "precise": true,
+   "protein_g": 150,
+   "target_kcal": 2050,
+   "tips": [
+    "Build meals around protein and vegetables, and keep some carbs before the run.",
+    "Feeling flat on easy runs is a sign to eat a little more, not less."
+   ]
+  },
+  "goal": {
+   "projected_date": "2027-03-03",
+   "rate_kg_week": 0.4,
+   "reached": false,
+   "set_on": "2026-12-19",
+   "to_go_kg": 4.9,
+   "weight_kg": 78.0
+  },
+  "latest": {
+   "date": "2026-12-19",
+   "weight_kg": 82.3
+  },
+  "points": [
+   {
+    "date": "2026-11-20",
+    "trend_kg": 84.28,
+    "weight_kg": 83.9
+   },
+   {
+    "date": "2026-11-21",
+    "trend_kg": 84.24,
+    "weight_kg": 83.9
+   },
+   {
+    "date": "2026-11-22",
+    "trend_kg": 84.26,
+    "weight_kg": 84.4
+   },
+   {
+    "date": "2026-11-23",
+    "trend_kg": 84.21,
+    "weight_kg": 83.8
+   },
+   {
+    "date": "2026-11-24",
+    "trend_kg": 84.16,
+    "weight_kg": 83.7
+   },
+   {
+    "date": "2026-11-25",
+    "trend_kg": 84.17,
+    "weight_kg": 84.2
+   },
+   {
+    "date": "2026-11-26",
+    "trend_kg": 84.11,
+    "weight_kg": 83.6
+   },
+   {
+    "date": "2026-11-27",
+    "trend_kg": 84.05,
+    "weight_kg": 83.5
+   },
+   {
+    "date": "2026-11-28",
+    "trend_kg": 84.05,
+    "weight_kg": 84.1
+   },
+   {
+    "date": "2026-11-29",
+    "trend_kg": 83.99,
+    "weight_kg": 83.4
+   },
+   {
+    "date": "2026-11-30",
+    "trend_kg": 83.92,
+    "weight_kg": 83.3
+   },
+   {
+    "date": "2026-12-01",
+    "trend_kg": 83.92,
+    "weight_kg": 83.9
+   },
+   {
+    "date": "2026-12-02",
+    "trend_kg": 83.85,
+    "weight_kg": 83.2
+   },
+   {
+    "date": "2026-12-03",
+    "trend_kg": 83.78,
+    "weight_kg": 83.2
+   },
+   {
+    "date": "2026-12-04",
+    "trend_kg": 83.77,
+    "weight_kg": 83.7
+   },
+   {
+    "date": "2026-12-05",
+    "trend_kg": 83.7,
+    "weight_kg": 83.0
+   },
+   {
+    "date": "2026-12-06",
+    "trend_kg": 83.63,
+    "weight_kg": 83.0
+   },
+   {
+    "date": "2026-12-07",
+    "trend_kg": 83.61,
+    "weight_kg": 83.5
+   },
+   {
+    "date": "2026-12-08",
+    "trend_kg": 83.54,
+    "weight_kg": 82.9
+   },
+   {
+    "date": "2026-12-09",
+    "trend_kg": 83.47,
+    "weight_kg": 82.8
+   },
+   {
+    "date": "2026-12-10",
+    "trend_kg": 83.45,
+    "weight_kg": 83.3
+   },
+   {
+    "date": "2026-12-11",
+    "trend_kg": 83.38,
+    "weight_kg": 82.7
+   },
+   {
+    "date": "2026-12-12",
+    "trend_kg": 83.3,
+    "weight_kg": 82.6
+   },
+   {
+    "date": "2026-12-13",
+    "trend_kg": 83.29,
+    "weight_kg": 83.2
+   },
+   {
+    "date": "2026-12-14",
+    "trend_kg": 83.21,
+    "weight_kg": 82.5
+   },
+   {
+    "date": "2026-12-15",
+    "trend_kg": 83.13,
+    "weight_kg": 82.4
+   },
+   {
+    "date": "2026-12-16",
+    "trend_kg": 83.12,
+    "weight_kg": 83.0
+   },
+   {
+    "date": "2026-12-17",
+    "trend_kg": 83.03,
+    "weight_kg": 82.3
+   },
+   {
+    "date": "2026-12-18",
+    "trend_kg": 82.96,
+    "weight_kg": 82.3
+   },
+   {
+    "date": "2026-12-19",
+    "trend_kg": 82.89,
+    "weight_kg": 82.3
+   }
+  ],
+  "settings": {
+   "birth_year": 1992,
+   "display": "numbers",
+   "enabled": true,
+   "goal_rate_kg_week": 0.4,
+   "goal_weight_kg": 78.0,
+   "height_cm": 178.0,
+   "sex": "male"
+  },
+  "stale": false,
+  "trend_kg": 82.89,
+  "warnings": [],
+  "weekly_rate_kg": -0.46
+ },
+ "focus": "bodyweight",
+ "game": {
+  "achievements_total": 46,
+  "achievements_unlocked": 7,
+  "credits": {
+   "balance": 347,
+   "earned": 347,
+   "spent": 0
+  },
+  "heat": {
+   "acute_km": 7.5,
+   "chronic_km": 1.9,
+   "level": "cool",
+   "ratio": 4.0
+  },
+  "legend": false,
+  "rank": {
+   "base_name": "Pilot",
+   "index": 2,
+   "name": "Pilot",
+   "next_name": "Pathfinder",
+   "next_threshold": 2500,
+   "progress": 0.1462,
+   "threshold": 1200
+  },
+  "recent_unlocks": [
+   {
+    "code": "trial_first",
+    "desc": "Complete your first fitness trial.",
+    "glyph": "gauge",
+    "name": "Baseline Logged",
+    "tier": "bronze",
+    "unlocked_at": "2026-12-19T15:58:31Z",
+    "xp": 100
+   },
+   {
+    "code": "holo_cartographer",
+    "desc": "Record a run with live GPS.",
+    "glyph": "map",
+    "name": "Holo-Cartographer",
+    "tier": "bronze",
+    "unlocked_at": "2026-12-19T14:28:31Z",
+    "xp": 100
+   },
+   {
+    "code": "steady_descent",
+    "desc": "Lose weight at a safe pace (never more than 1% a week) for 4 weeks in a row.",
+    "glyph": "feather",
+    "name": "Steady Descent",
+    "tier": "silver",
+    "unlocked_at": "2026-12-19T08:00:00Z",
+    "xp": 300
+   },
+   {
+    "code": "first_steps",
+    "desc": "Log your very first run.",
+    "glyph": "boot",
+    "name": "First Steps",
+    "tier": "bronze",
+    "unlocked_at": "2026-12-17T14:28:31Z",
+    "xp": 100
+   }
+  ],
+  "recent_xp": [
+   {
+    "amount": 5,
+    "at": "2026-12-19T21:00:00Z",
+    "label": "Step goal reached",
+    "reason": "steps",
+    "ref": "23706d26-e23b-4ef0-887c-643b5b12fbd6"
+   },
+   {
+    "amount": 15,
+    "at": "2026-12-19T16:08:31Z",
+    "label": "Mobility session",
+    "reason": "session",
+    "ref": "9ab61251-5460-44a8-9571-d5d1e2305d66"
+   },
+   {
+    "amount": 100,
+    "at": "2026-12-19T15:58:31Z",
+    "label": "Fitness trial",
+    "reason": "trial",
+    "ref": "8746f143-11c7-4230-bb70-7825901203eb"
+   },
+   {
+    "amount": 100,
+    "at": "2026-12-19T15:58:31Z",
+    "label": "Baseline Logged",
+    "reason": "achievement",
+    "ref": "trial_first"
+   },
+   {
+    "amount": 13,
+    "at": "2026-12-19T14:28:31Z",
+    "label": "1.3 km run",
+    "reason": "run",
+    "ref": "21a0b69f-e809-4294-b676-3c45388de279"
+   },
+   {
+    "amount": 100,
+    "at": "2026-12-19T14:28:31Z",
+    "label": "Holo-Cartographer",
+    "reason": "achievement",
+    "ref": "holo_cartographer"
+   }
+  ],
+  "streak": {
+   "best": 0,
+   "current": 0
+  },
+  "totals": {
+   "km": 7.5,
+   "longest_km": 6.2,
+   "runs": 2,
+   "seconds": 2780
+  },
+  "unlocked_codes": [
+   "first_steps",
+   "holo_5k",
+   "holo_cartographer",
+   "hyperspace_jump",
+   "ledger_4",
+   "steady_descent",
+   "trial_first"
+  ],
+  "xp": 1390
+ },
+ "loadout": {
+  "blade": "cyan",
+  "droid": "classic",
+  "engine": "standard",
+  "hull": "scout",
+  "paint": "rebel",
+  "title": "title_recruit",
+  "title_name": "Recruit"
+ },
+ "next_mission": {
+  "briefing": "Brakka wants your heart strong as well as your frame. Keep it conversational and come back hungry for the next session.",
+  "date": "2026-12-19",
+  "id": "6303dd01-2d77-405f-bafa-c037fafb9159",
+  "instructions": "5 min brisk walk warm-up \u00b7 7 \u00d7 (4 min run / 1 min walk) \u00b7 5 min walk cool-down. Easy, conversational effort (RPE 3\u20134/10).",
+  "intensity": "easy",
+  "kind": "runwalk",
+  "phase": "forge",
+  "planet": "forge",
+  "run": null,
+  "status": "today",
+  "structure": {
+   "cooldown_sec": 300,
+   "reps": 7,
+   "segments": [
+    {
+     "kind": "run",
+     "sec": 240
+    },
+    {
+     "kind": "walk",
+     "sec": 60
+    }
+   ],
+   "type": "intervals",
+   "warmup_sec": 300,
+   "zone": "easy"
+  },
+  "target_distance_km": null,
+  "target_duration_sec": 2640,
+  "title": "Long Patrol",
+  "week_index": 0,
+  "xp": 50
+ },
+ "plan": {
+  "days_to_race": 210,
+  "id": "49e358f5-b65f-45c2-9501-10f57e60ad20",
+  "paces": {
+   "easy": [
+    468,
+    522
+   ],
+   "interval": [
+    376,
+    392
+   ],
+   "long": [
+    480,
+    530
+   ],
+   "marathon": 436,
+   "projected_marathon_sec": 18415,
+   "tempo": [
+    403,
+    419
+   ]
+  },
+  "phase": "forge",
+  "planet": {
+   "ally": "brakka",
+   "biome": "Hidden rebel foundry",
+   "boss": "The Monthly Trial",
+   "boss_code": "",
+   "code": "forge",
+   "color": "#ff9a52",
+   "lore": "A foundry carved into an asteroid where the Rebellion rebuilds its pilots. Forgemaster Brakka Vey trains recruits with nothing but their own bodyweight: steady sessions, honest trials, a little stronger every month.",
+   "name": "The Forge"
+  },
+  "race_date": "2027-07-17",
+  "race_name": null,
+  "warnings": [],
+  "week_index": 0,
+  "weeks": 30
+ },
+ "recovery": {
+  "advice": {
+   "headline": "All systems green",
+   "level": "green",
+   "suggest": "go",
+   "text": "Fly the mission as planned."
+  },
+  "recent": [
+   {
+    "date": "2026-12-19",
+    "energy": 4,
+    "level": "green",
+    "note": null,
+    "pain": false,
+    "readiness": 75,
+    "sleep": 4,
+    "soreness": 2
+   }
+  ],
+  "today": {
+   "date": "2026-12-19",
+   "energy": 4,
+   "level": "green",
+   "note": null,
+   "pain": false,
+   "readiness": 75,
+   "sleep": 4,
+   "soreness": 2
+  }
+ },
+ "session_suggestion": null,
+ "steps": {
+  "auto": true,
+  "average_7": 6440,
+  "goal": 7500,
+  "streak": {
+   "best": 1,
+   "current": 1
+  },
+  "today": {
+   "date": "2026-12-19",
+   "goal": 7500,
+   "hit": true,
+   "source": "manual",
+   "steps": 8400
+  },
+  "week": {
+   "days_logged": 6,
+   "hits": 1,
+   "start": "2026-12-14",
+   "total": 39050
+  }
+ },
+ "today": "2026-12-19",
+ "today_missions": [
+  {
+   "briefing": "Brakka wants your heart strong as well as your frame. Keep it conversational and come back hungry for the next session.",
+   "date": "2026-12-19",
+   "id": "6303dd01-2d77-405f-bafa-c037fafb9159",
+   "instructions": "5 min brisk walk warm-up \u00b7 7 \u00d7 (4 min run / 1 min walk) \u00b7 5 min walk cool-down. Easy, conversational effort (RPE 3\u20134/10).",
+   "intensity": "easy",
+   "kind": "runwalk",
+   "phase": "forge",
+   "planet": "forge",
+   "run": null,
+   "status": "today",
+   "structure": {
+    "cooldown_sec": 300,
+    "reps": 7,
+    "segments": [
+     {
+      "kind": "run",
+      "sec": 240
+     },
+     {
+      "kind": "walk",
+      "sec": 60
+     }
+    ],
+    "type": "intervals",
+    "warmup_sec": 300,
+    "zone": "easy"
+   },
+   "target_distance_km": null,
+   "target_duration_sec": 2640,
+   "title": "Long Patrol",
+   "week_index": 0,
+   "xp": 50
+  }
+ ],
+ "week": {
+  "forge_done": 0,
+  "forge_planned": 0,
+  "km_done": 7.5,
+  "km_planned": 0,
+  "missions": [
+   {
+    "briefing": "Brakka wants your heart strong as well as your frame. Keep it conversational and come back hungry for the next session.",
+    "date": "2026-12-19",
+    "id": "6303dd01-2d77-405f-bafa-c037fafb9159",
+    "instructions": "5 min brisk walk warm-up \u00b7 7 \u00d7 (4 min run / 1 min walk) \u00b7 5 min walk cool-down. Easy, conversational effort (RPE 3\u20134/10).",
+    "intensity": "easy",
+    "kind": "runwalk",
+    "phase": "forge",
+    "planet": "forge",
+    "run": null,
+    "status": "today",
+    "structure": {
+     "cooldown_sec": 300,
+     "reps": 7,
+     "segments": [
+      {
+       "kind": "run",
+       "sec": 240
+      },
+      {
+       "kind": "walk",
+       "sec": 60
+      }
+     ],
+     "type": "intervals",
+     "warmup_sec": 300,
+     "zone": "easy"
+    },
+    "target_distance_km": null,
+    "target_duration_sec": 2640,
+    "title": "Long Patrol",
+    "week_index": 0,
+    "xp": 50
+   },
+   {
+    "briefing": "A patrol around the foundry perimeter. Easy legs, easy breathing: this run feeds the Forge, it doesn't compete with it.",
+    "date": "2026-12-20",
+    "id": "c9c4cf30-a9c8-4645-8884-3ca23e80c71c",
+    "instructions": "5 min brisk walk warm-up \u00b7 6 \u00d7 (4 min run / 1 min walk) \u00b7 5 min walk cool-down. Easy, conversational effort (RPE 3\u20134/10).",
+    "intensity": "easy",
+    "kind": "runwalk",
+    "phase": "forge",
+    "planet": "forge",
+    "run": null,
+    "status": "upcoming",
+    "structure": {
+     "cooldown_sec": 300,
+     "reps": 6,
+     "segments": [
+      {
+       "kind": "run",
+       "sec": 240
+      },
+      {
+       "kind": "walk",
+       "sec": 60
+      }
+     ],
+     "type": "intervals",
+     "warmup_sec": 300,
+     "zone": "easy"
+    },
+    "target_distance_km": null,
+    "target_duration_sec": 2340,
+    "title": "Foundry Patrol",
+    "week_index": 0,
+    "xp": 50
+   }
+  ],
+  "run_missions": 2,
+  "score": 0.0,
+  "start": "2026-12-14"
+ }
+}

@@ -2,17 +2,17 @@
  "bests": {
   "10k": null,
   "5k": {
-   "date": "2026-12-16",
+   "date": "2026-12-17",
    "estimated_sec": 1855,
    "pace_sec_per_km": 371,
-   "run_id": "244220d9-dc0f-4257-b163-4580521e947d"
+   "run_id": "c49fabed-1e3a-4dc6-9b45-86284bef2346"
   },
   "half": null,
   "marathon": null
  },
  "rpe": [
   {
-   "date": "2026-12-18",
+   "date": "2026-12-19",
    "km": 1.3,
    "rpe": 4
   }

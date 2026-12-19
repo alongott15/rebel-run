@@ -20,6 +20,14 @@ struct SessionLaunch: Identifiable, Equatable {
     var code: String
     var level: Int? = nil
     var workoutId: String? = nil
+    /// A Forge program session (loaded from /forge/routines, with easier/harder swaps).
+    var forge = false
+}
+
+/// Pending monthly fitness trial (shown full-screen above the tabs).
+struct TrialLaunch: Identifiable, Equatable {
+    let id = UUID()
+    var workoutId: String? = nil
 }
 
 /// App-wide state: server, session, the signed-in pilot and their dashboard.
@@ -36,6 +44,7 @@ final class AppModel {
     var toast: Toast?
     var activeRun: RunLaunch?
     var activeSession: SessionLaunch?
+    var activeTrial: TrialLaunch?
     var reward: RunSaveResponse?
     var showCrawl = false
     var pendingStory: StoryEvent?
@@ -43,13 +52,15 @@ final class AppModel {
     /// Bumped whenever data changes so screens holding their own copies reload.
     var dataVersion = 0
 
-    enum Tab: Hashable { case base, missions, logbook, galaxy, settings }
+    enum Tab: Hashable { case base, forge, missions, logbook, galaxy, settings }
 
     let api = APIClient.shared
 
     var units: Units { user?.profile.units ?? .km }
     var blade: String { dashboard?.loadout.blade ?? user?.profile.bladeColor ?? "cyan" }
     var serverHost: String { api.baseURL?.host ?? "" }
+    /// Bodyweight-first: the Forge program leads and runs drop to a few easy patrols.
+    var bodyweightFocus: Bool { (dashboard?.focus ?? user?.profile.trainingFocus) == "bodyweight" }
 
     // MARK: lifecycle
 
@@ -89,6 +100,7 @@ final class AppModel {
         if phase == .ready {
             await refreshDashboard()
             await syncHealthWeight()
+            await syncHealthSteps()
         }
         Notifications.shared.refreshIfEnabled(app: self)
     }
@@ -116,6 +128,7 @@ final class AppModel {
         dashboard = nil
         activeRun = nil
         activeSession = nil
+        activeTrial = nil
         selectedTab = .base
         phase = .signedOut
         Notifications.shared.clearAll()
@@ -166,6 +179,19 @@ final class AppModel {
             if let r = try await HealthBody.shared.importRecent(api: api), r.imported > 0 {
                 await refreshDashboard()
                 if let reward = r.reward, reward.xpGained > 0 { show("Apple Health weigh-ins synced · +\(reward.xpGained) XP") }
+            }
+        } catch {
+            if force { handle(error) }
+        }
+    }
+
+    /// Pulls daily step totals from Apple Health when the pilot turned steps sync on. Throttled to every 15 minutes.
+    func syncHealthSteps(force: Bool = false) async {
+        guard HealthSteps.shared.syncEnabled, force || HealthSteps.shared.importDue, let today = dashboard?.today else { return }
+        do {
+            if let r = try await HealthSteps.shared.importRecent(api: api, today: today) {
+                await refreshDashboard()
+                if let reward = r.reward, reward.xpGained > 0 { show("Steps goal hit · +\(reward.xpGained) XP") }
             }
         } catch {
             if force { handle(error) }

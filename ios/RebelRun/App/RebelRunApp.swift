@@ -25,9 +25,14 @@ struct RebelRunApp: App {
             switch phase {
             case .background: lock.didEnterBackground()
             case .active:
-                lock.didBecomeActive(running: app.activeRun != nil || app.activeSession != nil)
+                lock.didBecomeActive(running: app.activeRun != nil || app.activeSession != nil || app.activeTrial != nil)
                 app.warmUp()
-                if app.phase == .ready { Task { await app.syncHealthWeight() } }
+                if app.phase == .ready {
+                    Task {
+                        await app.syncHealthWeight()
+                        await app.syncHealthSteps()
+                    }
+                }
             default: break
             }
         }

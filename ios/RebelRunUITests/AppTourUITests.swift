@@ -251,5 +251,110 @@ final class AppTourUITests: XCTestCase {
         app.swipeUp()
         pause(1)
         snap("dashboard-weight")
+
+        // The Forge: make bodyweight training the main program
+        tapWhenReady(app.tabBars.buttons["Settings"])
+        pause(1)
+        let explore = app.buttons["exploreForge"]
+        for _ in 0..<8 where !explore.isHittable { app.swipeUp(); pause(0.5) }
+        tapWhenReady(explore)
+        let switchFocus = app.buttons["switchToBodyweight"]
+        XCTAssertTrue(switchFocus.waitForExistence(timeout: 20))
+        pause(1.5)
+        snap("forge-pitch")
+        for _ in 0..<6 where !switchFocus.isHittable { app.swipeUp(); pause(0.5) }
+        tapWhenReady(switchFocus)
+        tapWhenReady(app.buttons["Switch"].firstMatch)
+
+        // Forgemaster Brakka's welcome
+        let ack = app.buttons["Acknowledge"]
+        if ack.waitForExistence(timeout: 15) {
+            pause(3)
+            snap("transmission-forge")
+            ack.tap()
+        }
+        tapWhenReady(app.tabBars.buttons["Forge"])
+        let startTrial = app.buttons["startTrial"].firstMatch
+        XCTAssertTrue(startTrial.waitForExistence(timeout: 20))
+        pause(1.5)
+        snap("forge-program")
+        app.swipeUp()
+        pause(1)
+        snap("forge-levels")
+        app.swipeUp()
+        pause(1)
+        snap("forge-trials-steps")
+
+        // Baseline fitness trial: count push-ups, start the squat minute, then enter the rest by hand
+        for _ in 0..<4 where !startTrial.isHittable { app.swipeDown(); pause(0.5) }
+        tapWhenReady(startTrial)
+        let beginTrial = app.buttons["beginTrial"]
+        XCTAssertTrue(beginTrial.waitForExistence(timeout: 20))
+        pause(1)
+        snap("trial-intro")
+        for _ in 0..<3 where !beginTrial.isHittable { app.swipeUp(); pause(0.5) }
+        tapWhenReady(beginTrial)
+        tapWhenReady(app.buttons["trialNext"])                  // skip the warm-up
+        let counter = app.buttons["tapCounter"]
+        XCTAssertTrue(counter.waitForExistence(timeout: 10))
+        for _ in 0..<14 { counter.tap() }
+        pause(1)
+        snap("trial-pushups")
+        tapWhenReady(app.buttons["trialNext"])                  // push-ups done
+        tapWhenReady(app.buttons["trialNext"])                  // "I'm ready" after the rest
+        tapWhenReady(app.buttons["startTimer"])
+        if counter.waitForExistence(timeout: 5) { for _ in 0..<27 { counter.tap() } }
+        pause(1)
+        snap("trial-squats")
+        tapWhenReady(app.buttons["End"])
+        let saveTrial = app.buttons["saveTrial"]
+        XCTAssertTrue(saveTrial.waitForExistence(timeout: 10))
+        pause(1)
+        snap("trial-review")
+        for _ in 0..<3 where !saveTrial.isHittable { app.swipeUp(); pause(0.5) }
+        tapWhenReady(saveTrial)
+        let trialDone = app.buttons["trialDone"]
+        XCTAssertTrue(trialDone.waitForExistence(timeout: 20))
+        pause(2)
+        snap("trial-levels")
+        for _ in 0..<4 where !trialDone.isHittable { app.swipeUp(); pause(0.5) }
+        tapWhenReady(trialDone)
+
+        // A Forge session from the program card, with a harder swap mid-move
+        let startSession = app.buttons["startForgeSession"].firstMatch
+        if startSession.waitForExistence(timeout: 15) {
+            for _ in 0..<4 where !startSession.isHittable { app.swipeUp(); pause(0.5) }
+            tapWhenReady(startSession)
+            let beginForge = app.buttons["beginSession"]
+            XCTAssertTrue(beginForge.waitForExistence(timeout: 20))
+            pause(1)
+            snap("forge-session-ready")
+            for _ in 0..<4 where !beginForge.isHittable { app.swipeUp(); pause(0.5) }
+            tapWhenReady(beginForge)
+            let harder = app.buttons["swapHarder"]
+            for _ in 0..<10 where !harder.exists {
+                if app.buttons["Skip"].exists { app.buttons["Skip"].tap() }
+                pause(0.8)
+            }
+            if harder.exists {
+                pause(1)
+                snap("forge-session-player")
+                if harder.isEnabled { harder.tap() }
+                pause(1.5)
+                snap("forge-session-harder")
+            }
+            tapWhenReady(app.buttons["End"])
+            tapWhenReady(app.buttons["End session"])
+            XCTAssertTrue(app.buttons["Discard"].waitForExistence(timeout: 10))
+            app.buttons["Discard"].tap()
+        }
+
+        // The command deck in bodyweight focus
+        tapWhenReady(app.tabBars.buttons["Base"])
+        pause(2)
+        snap("dashboard-forge")
+        app.swipeUp()
+        pause(1)
+        snap("dashboard-forge-scrolled")
     }
 }

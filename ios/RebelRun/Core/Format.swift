@@ -120,13 +120,13 @@ enum Fmt {
     static let kindLabel: [String: String] = [
         "runwalk": "Run / walk", "easy": "Easy run", "strides": "Easy + strides", "long": "Long run",
         "tempo": "Tempo", "intervals": "Intervals", "fartlek": "Fartlek", "hills": "Hills",
-        "shakeout": "Shakeout", "race": "Race day", "strength": "Strength",
+        "shakeout": "Shakeout", "race": "Race day", "strength": "Strength", "trial": "Fitness trial",
     ]
 
     static func kind(_ k: String?) -> String { k.flatMap { kindLabel[$0] } ?? "Run" }
 
     static func missionTarget(_ m: Mission, _ units: Units) -> String {
-        if m.kind == "strength" { return m.targetDurationSec.map { humanDuration(Double($0)) } ?? "" }
+        if m.kind == "strength" || m.kind == "trial" { return m.targetDurationSec.map { humanDuration(Double($0)) } ?? "" }
         if m.phase == "foundation", let sec = m.targetDurationSec {
             let approx = m.targetDistanceKm.map { " · ≈\(distShort($0, units)) \(unit(units))" } ?? ""
             return humanDuration(Double(sec)) + approx
@@ -152,6 +152,7 @@ enum Fmt {
         case "peak": return "Peak"
         case "taper": return "Taper"
         case "race": return "Race week"
+        case "forge": return "The Forge"
         default: return phase.capitalized
         }
     }

@@ -37,6 +37,18 @@ struct MissionsView: View {
         return Dictionary(grouping: p.workouts, by: \.weekIndex).sorted { $0.key < $1.key }
     }
 
+    private func weekSubtitle(planet: String, missions: [Mission], summary: WeekSummary?, start: String, units: Units) -> String {
+        var text = "\(PlanetInfo.name(planet)) · \(Fmt.shortDate(missions.first?.date ?? start))"
+        if planet == "forge" {
+            let sessions = missions.filter { $0.isForge && !$0.isTrial }.count
+            let runs = missions.filter(\.isRun).count
+            text += " · \(sessions) session\(sessions == 1 ? "" : "s") · \(runs) run\(runs == 1 ? "" : "s")"
+        } else if let summary {
+            text += " · \(Fmt.dist(summary.km, units, digits: 0)) \(Fmt.unit(units))"
+        }
+        return text
+    }
+
     private var currentWeek: Int? {
         let today = app.dashboard?.today ?? Fmt.isoDate(Date())
         return plan.value?.workouts.first(where: { $0.date >= today })?.weekIndex
@@ -47,17 +59,32 @@ struct MissionsView: View {
         let units = app.units
         let today = app.dashboard?.today ?? Fmt.isoDate(Date())
         LazyVStack(alignment: .leading, spacing: 12) {
-            HStack {
-                StatTile(label: "Weeks", value: "\(p.weeks)")
-                StatTile(label: "Race", value: Fmt.shortDate(p.raceDate))
-                StatTile(label: "Peak long", value: Fmt.distShort(p.summary.peakLongRunKm, units), unit: Fmt.unit(units))
+            if app.bodyweightFocus {
+                let ahead = p.workouts.filter { $0.date >= today && !$0.isDone && $0.status != "skipped" }
+                VStack(alignment: .leading, spacing: 10) {
+                    Kicker("The Forge program", color: Color(hex: "#ff9a52"))
+                    HStack {
+                        StatTile(label: "Sessions ahead", value: "\(ahead.filter { $0.isForge && !$0.isTrial }.count)")
+                        StatTile(label: "Runs ahead", value: "\(ahead.filter(\.isRun).count)")
+                        StatTile(label: "Next trial", value: ahead.first(where: \.isTrial).map { Fmt.shortDate($0.date) } ?? "—")
+                    }
+                }
+                .holo(hud: true)
+            } else {
+                HStack {
+                    StatTile(label: "Weeks", value: "\(p.weeks)")
+                    StatTile(label: "Race", value: Fmt.shortDate(p.raceDate))
+                    StatTile(label: "Peak long", value: Fmt.distShort(p.summary.peakLongRunKm, units), unit: Fmt.unit(units))
+                }
+                .holo(hud: true)
             }
-            .holo(hud: true)
             ForEach(weeks, id: \.0) { week, missions in
                 let summary = p.summary.weekly.first { $0.week == week + 1 } ?? p.summary.weekly.first { $0.week == week }
                 let planet = missions.first?.planet ?? "dunerra"
-                let done = missions.filter { $0.isRun && $0.isDone }.count
-                let total = missions.filter(\.isRun).count
+                let counted = missions.filter { $0.isRun || $0.isForge }
+                let done = counted.filter(\.isDone).count
+                let total = counted.count
+                let forgeWeek = planet == "forge"
                 VStack(alignment: .leading, spacing: 10) {
                     Button {
                         withAnimation(.snappy) {
@@ -70,9 +97,10 @@ struct MissionsView: View {
                                 HStack(spacing: 6) {
                                     Text("Week \(week + 1)").font(AppFont.display(17)).foregroundStyle(Theme.text)
                                     if week == currentWeek { Chip(text: "Now", color: Theme.gold) }
-                                    if summary?.cutback == true { Chip(text: "Recovery", color: Color(hex: "#8fdcff")) }
+                                    if !forgeWeek && summary?.cutback == true { Chip(text: "Recovery", color: Color(hex: "#8fdcff")) }
+                                    if missions.contains(where: \.isTrial) { Chip(text: "Trial", color: Color(hex: "#ff9a52")) }
                                 }
-                                Text("\(PlanetInfo.name(planet)) · \(Fmt.shortDate(missions.first?.date ?? p.startDate))\(summary.map { " · \(Fmt.dist($0.km, units, digits: 0)) \(Fmt.unit(units))" } ?? "")")
+                                Text(weekSubtitle(planet: planet, missions: missions, summary: summary, start: p.startDate, units: units))
                                     .font(AppFont.body(13)).foregroundStyle(Theme.textDim)
                             }
                             Spacer()
@@ -123,7 +151,7 @@ struct MissionDetailView: View {
     @ViewBuilder
     private func content(_ m: Mission) -> some View {
         let units = app.units
-        let ally = Crew.ally(of: m.planet)
+        let ally = m.planet == "forge" ? Crew.get("brakka") : Crew.ally(of: m.planet)
         let boss = Crew.boss(of: m.planet)
         VStack(alignment: .leading, spacing: 16) {
             VStack(alignment: .leading, spacing: 8) {
@@ -236,6 +264,32 @@ struct MissionDetailView: View {
             if m.status == "skipped" {
                 AsyncButton { await act(m, ["status": "planned"], "Mission restored.") } label: { Text("Restore mission") }
                     .buttonStyle(.bladeGhost)
+            } else if m.isForge {
+                let done = m.status == "done"
+                if !done {
+                    Button {
+                        if m.isTrial {
+                            app.activeTrial = TrialLaunch(workoutId: m.id)
+                        } else {
+                            app.activeSession = SessionLaunch(code: ForgeFmt.routineCode(m), workoutId: m.id, forge: true)
+                        }
+                    } label: {
+                        Label(m.isTrial ? "Start the fitness trial" : "Start Forge session", systemImage: "play.fill")
+                    }
+                    .buttonStyle(.blade)
+                    .accessibilityIdentifier(m.isTrial ? "startTrial" : "startForgeSession")
+                }
+                if m.isTrial {
+                    if done {
+                        NavigationLink { ForgeView() } label: { Label("See your trial results", systemImage: "gauge.with.needle") }
+                            .buttonStyle(.bladeGhost)
+                    }
+                } else {
+                    AsyncButton { await act(m, ["status": done ? "planned" : "done"], done ? "Marked as not done." : "Forge session complete!") } label: {
+                        Label(done ? "Mark as not done" : "Already done it? Mark complete", systemImage: done ? "arrow.uturn.backward" : "checkmark")
+                    }
+                    .buttonStyle(.bladeGhost)
+                }
             } else if !m.isRun {
                 let done = m.status == "done"
                 if !done {

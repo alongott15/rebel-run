@@ -1,8 +1,8 @@
 {
  "first_workouts": [
   {
-   "briefing": "The sandstorm hides you as long as you keep rhythm. Run, walk, repeat \u2014 consistency beats heroics.",
-   "date": "2026-12-19",
+   "briefing": "Scouts move in bursts across the dunes. Run the intervals, walk to recover, and finish feeling like you could do more.",
+   "date": "2026-12-20",
    "instructions": "5 min brisk walk warm-up \u00b7 6 \u00d7 (4 min run / 1 min walk) \u00b7 5 min walk cool-down. Run at an easy, conversational effort (RPE 3\u20134/10). This first flight calibrates your droid \u2014 note how it feels, no heroics.",
    "intensity": "easy",
    "kind": "runwalk",
@@ -261,11 +261,20 @@
  ],
  "summary": {
   "ability": "returning",
+  "focus": "marathon",
   "foundation_weeks": 6,
   "goal_time_sec": null,
   "paces": null,
   "peak_long_run_km": 30.0,
   "peak_week_km": 56.5,
+  "phase_targets": {
+   "base": 32,
+   "build": 32,
+   "foundation": 25,
+   "peak": 20,
+   "race": 3,
+   "taper": 8
+  },
   "phases": [
    {
     "end_week": 6,
@@ -304,9 +313,9 @@
     "start_week": 30
    }
   ],
-  "race_date": "2027-07-16",
+  "race_date": "2027-07-17",
   "recommended_weeks": 26,
-  "start_date": "2026-12-18",
+  "start_date": "2026-12-19",
   "total_km": 889.4,
   "warnings": [],
   "weekly": [
@@ -564,7 +573,7 @@
    },
    {
     "cutback": false,
-    "km": 40.0,
+    "km": 35.0,
     "long_run_km": 16.5,
     "phase": "taper",
     "planet": "nimbara",
@@ -573,7 +582,7 @@
    },
    {
     "cutback": false,
-    "km": 45.2,
+    "km": 50.2,
     "long_run_km": 42.195,
     "phase": "race",
     "planet": "aurelia",

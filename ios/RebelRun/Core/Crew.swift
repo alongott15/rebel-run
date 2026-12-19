@@ -91,6 +91,11 @@ enum Crew {
             return StoryEvent(code: "liberate_\(planet)", speaker: ally, kicker: "Planet liberated",
                               text: fill(ally.liberate ?? "", name: name), intercept: (boss, pick(boss.defeat, seed: 1) ?? ""))
         }
+        if let p = d.plan?.planet, p.code == "forge" {
+            guard !has("arrive_forge"), let brakka = get("brakka") else { return nil }
+            return StoryEvent(code: "arrive_forge", speaker: brakka, kicker: "Incoming transmission · The Forge",
+                              text: fill(brakka.arrive ?? "", name: name), intercept: nil)
+        }
         if let p = d.plan?.planet, !has("arrive_\(p.code)"), let ally = ally(of: p.code), let boss = boss(of: p.code) {
             return StoryEvent(code: "arrive_\(p.code)", speaker: ally, kicker: "Arriving on \(p.name)",
                               text: fill(ally.arrive ?? "", name: name), intercept: (boss, boss.intro ?? boss.quote))
@@ -101,6 +106,7 @@ enum Crew {
     /// Characters the pilot has met, given which planets they've reached.
     static func met(reached: Set<String>, seen: [String]) -> Set<String> {
         var out: Set<String> = ["bx42", "vela", "vane", "juno"]
+        if seen.contains("arrive_forge") { out.insert("brakka") }
         for planet in planetOrder where reached.contains(planet) || seen.contains("arrive_\(planet)") {
             if let a = ally(of: planet) { out.insert(a.code) }
             if let b = boss(of: planet) { out.insert(b.code) }
@@ -142,13 +148,13 @@ enum Droid {
         if let p = d.plan, p.daysToRace > 0, p.daysToRace <= 7 {
             return "\(p.daysToRace) day\(p.daysToRace == 1 ? "" : "s") to the final jump. The hard work is banked — now we rest, sleep and stay calm."
         }
-        let todayRun = d.todayMissions.first { $0.kind != "strength" }
+        let todayRun = d.todayMissions.first(where: \.isRun)
         if let r = todayRun, r.status == "completed" || r.status == "partial" {
             return r.status == "completed"
                 ? "Mission complete. Excellent flying, \(first). Refuel with some protein and carbs and let the repairs begin."
                 : "Partial mission logged — that still counts. Every kilometre moves the campaign forward."
         }
-        let missedRecently = d.week.missions.contains { $0.status == "missed" && $0.kind != "strength" }
+        let missedRecently = d.week.missions.contains { $0.status == "missed" && $0.isRun }
         if let r = todayRun {
             switch r.kind {
             case "long":
@@ -168,6 +174,12 @@ enum Droid {
         if missedRecently { return "Even the best pilots take detours. No catch-up heroics — just fly the next mission as planned." }
         if g.streak.current >= 2 { return "Hyperlane streak: \(g.streak.current) weeks. The galaxy is starting to talk about you, \(first)." }
         if g.heat.level == "cooling" { return "Engines are cooling — your recent volume dipped. A gentle patrol run will warm them back up." }
+        if let trial = d.todayMissions.first(where: \.isTrial), !trial.isDone {
+            return "Trial day at the Forge, \(first). Warm up, give each test an honest effort, and the levels sort themselves out."
+        }
+        if d.todayMissions.contains(where: { $0.isForge && !$0.isDone }) {
+            return "Forge session on the schedule. Clean reps over fast reps, and swap a move easier or harder whenever you need to."
+        }
         if d.todayMissions.contains(where: { $0.kind == "strength" }) { return "Droid maintenance day. Twenty minutes of strength keeps the hull together for 42 km." }
         return "Med-bay day. Rest is when your legs rebuild stronger. Hydrate, stretch, and sleep well."
     }

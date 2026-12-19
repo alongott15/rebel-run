@@ -1,10 +1,10 @@
 {
  "calendar_enabled": false,
- "created_at": "2026-12-18T15:01:11Z",
+ "created_at": "2026-12-19T16:28:31Z",
  "display_name": "Fixture Pilot",
  "email": "pilot@example.com",
  "has_password": true,
- "id": "d6554829-7884-4a49-a8de-4e12567d2f50",
+ "id": "c25dde49-816d-4cb5-902f-677a74a66910",
  "passkey_count": 0,
  "profile": {
   "ability": "returning",
@@ -29,6 +29,7 @@
   "story_seen": [],
   "timezone": "UTC",
   "title": "title_recruit",
+  "training_focus": "marathon",
   "units": "km"
  }
 }

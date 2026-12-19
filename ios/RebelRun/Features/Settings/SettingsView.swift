@@ -9,6 +9,7 @@ struct SettingsView: View {
     @State private var voiceOn = VoiceCrew.enabled
     @State private var storyVoice = VoiceCrew.storyVoiceEnabled
     @State private var healthSave = HealthKitManager.shared.saveEnabled
+    @State private var healthSteps = HealthSteps.shared.syncEnabled
     @State private var spotify: SpotifyStatus?
     @State private var recalibrate = false
     @State private var confirmLogout = false
@@ -20,6 +21,7 @@ struct SettingsView: View {
             if let user = app.user {
                 pilotSection(user)
                 trainingSection
+                TrainingFocusSection()
                 healthSection
                 WeightJourneySection()
                 radioSection
@@ -111,9 +113,27 @@ struct SettingsView: View {
                         if on { Task { try? await HealthKitManager.shared.requestAuthorization() } }
                     }
                 NavigationLink("Import runs from Apple Health") { HealthImportView() }
+                Toggle("Sync daily steps", isOn: $healthSteps)
+                    .onChange(of: healthSteps) { _, on in Task { await setStepsSync(on) } }
             } header: { Text("Apple Health") } footer: {
-                Text("Runs tracked in Rebel Run are saved as outdoor running workouts with their route. Imports bring in runs from Apple Watch and other apps.")
+                Text("Runs tracked in Rebel Run are saved as outdoor running workouts with their route. Imports bring in runs from Apple Watch and other apps. Step sync fills in your daily steps goal from iPhone and Apple Watch.")
             }
+        }
+    }
+
+    private func setStepsSync(_ on: Bool) async {
+        guard on != HealthSteps.shared.syncEnabled else { return }
+        guard on else {
+            HealthSteps.shared.syncEnabled = false
+            return
+        }
+        do {
+            try await HealthSteps.shared.requestAuthorization()
+            HealthSteps.shared.syncEnabled = true
+            await app.syncHealthSteps(force: true)
+        } catch {
+            healthSteps = false
+            app.handle(error)
         }
     }
 

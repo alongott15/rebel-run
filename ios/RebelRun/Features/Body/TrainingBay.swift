@@ -124,7 +124,7 @@ struct SessionSuggestionCard: View {
         let r = suggestion.routine
         VStack(alignment: .leading, spacing: 12) {
             HStack(alignment: .firstTextBaseline) {
-                Kicker("\(r.kind == "strength" ? "Droid maintenance" : "Mobility") · \(suggestion.reason)")
+                Kicker("\(r.isForge ? "The Forge" : r.kind == "strength" ? "Droid maintenance" : "Mobility") · \(suggestion.reason)")
                 Spacer()
                 Text("\(r.minutes) min\(r.level.map { " · L\($0)" } ?? "")")
                     .font(AppFont.body(12, .semibold)).foregroundStyle(Theme.textDim)
@@ -138,7 +138,7 @@ struct SessionSuggestionCard: View {
                 }
             }
             Button {
-                app.activeSession = SessionLaunch(code: r.code, level: r.level, workoutId: suggestion.workoutId)
+                app.activeSession = SessionLaunch(code: r.code, level: r.level, workoutId: suggestion.workoutId, forge: r.isForge)
             } label: { Label("Start guided session", systemImage: "play.fill") }
                 .buttonStyle(.blade)
                 .accessibilityIdentifier("startSuggestedSession")
@@ -156,7 +156,7 @@ final class SessionEngine {
     enum Stage { case ready, running, paused, done }
 
     let routine: RoutineInfo
-    let steps: [RoutineStep]
+    private(set) var steps: [RoutineStep]
     let total: Int
     let clientId = UUID().uuidString.lowercased()
     private(set) var stage: Stage = .ready
@@ -227,6 +227,43 @@ final class SessionEngine {
         if index + 1 >= steps.count { finish() } else { enter(index + 1) }
     }
 
+    /// Swaps the current move (and the same move in later rounds) one rung easier or harder.
+    @discardableResult
+    func swap(_ delta: Int, ladder: [LadderRung]) -> Bool {
+        let cur = step
+        guard cur.type == "work", let pattern = cur.pattern else { return false }
+        let next = Self.swapped(steps, from: index, pattern: pattern, delta: delta, ladder: ladder)
+        guard next != steps else { return false }
+        steps = next
+        say("\(delta < 0 ? "Easier" : "Harder"): \(steps[index].name).")
+        return true
+    }
+
+    /// Pure helper behind `swap`: later work steps of one movement pattern move one rung up or down its ladder.
+    nonisolated static func swapped(_ steps: [RoutineStep], from: Int, pattern: String, delta: Int, ladder: [LadderRung]) -> [RoutineStep] {
+        func variant(_ level: Int) -> StepVariant? {
+            guard level >= 1, level <= ladder.count else { return nil }
+            let r = ladder[level - 1]
+            return StepVariant(level: level, exercise: r.code, name: r.name, cue: r.cue, perSide: r.perSide)
+        }
+        return steps.enumerated().map { i, s in
+            guard i >= from, s.type == "work", s.pattern == pattern, let current = s.level else { return s }
+            let level = min(6, max(1, current + delta))
+            guard level != current, level <= ladder.count else { return s }
+            let rung = ladder[level - 1]
+            var out = s
+            out.exercise = rung.code
+            out.name = rung.name
+            out.level = level
+            let perSide = rung.perSide ?? false
+            out.cue = perSide && s.side == nil ? "\(rung.cue) Switch sides halfway." : rung.cue
+            out.side = perSide ? s.side : nil
+            out.easier = variant(level - 1)
+            out.harder = variant(level + 1)
+            return out
+        }
+    }
+
     func finish(spoken: Bool = false) {
         guard stage != .done else { return }
         endedAt = Date()
@@ -295,13 +332,14 @@ struct SessionPlayerView: View {
     var launch: SessionLaunch
     @Environment(AppModel.self) private var app
     @State private var detail: RoutineDetail?
+    @State private var levels: [ForgeLevel] = []
     @State private var error: Error?
 
     var body: some View {
         ZStack {
             SpaceBackground().ignoresSafeArea()
             if let detail, !detail.steps.isEmpty {
-                SessionPlayer(routine: detail.routine, steps: detail.steps, workoutId: launch.workoutId)
+                SessionPlayer(routine: detail.routine, steps: detail.steps, workoutId: launch.workoutId, levels: levels)
             } else if let error {
                 VStack {
                     HStack {
@@ -321,9 +359,17 @@ struct SessionPlayerView: View {
     private func load() async {
         error = nil
         do {
-            var query: [URLQueryItem] = []
-            if let level = launch.level { query.append(URLQueryItem(name: "level", value: String(level))) }
-            detail = try await app.api.get("/sessions/routines/\(launch.code)", query: query)
+            if launch.forge {
+                var query: [URLQueryItem] = []
+                if let w = launch.workoutId { query.append(URLQueryItem(name: "workout_id", value: w)) }
+                let forge: ForgeState = try await app.api.get("/forge")
+                levels = forge.levels
+                detail = try await app.api.get("/forge/routines/\(launch.code)", query: query)
+            } else {
+                var query: [URLQueryItem] = []
+                if let level = launch.level { query.append(URLQueryItem(name: "level", value: String(level))) }
+                detail = try await app.api.get("/sessions/routines/\(launch.code)", query: query)
+            }
         } catch {
             self.error = error
             app.handle(error, silent: true)
@@ -340,9 +386,37 @@ private struct SessionPlayer: View {
     @State private var error: String?
     @State private var confirmEnd = false
 
-    init(routine: RoutineInfo, steps: [RoutineStep], workoutId: String?) {
+    /// Ladder per movement pattern, and the saved level each swap moves from (Forge sessions only).
+    private let ladders: [String: [LadderRung]]
+    @State private var bases: [String: Int]
+
+    init(routine: RoutineInfo, steps: [RoutineStep], workoutId: String?, levels: [ForgeLevel] = []) {
         self.workoutId = workoutId
         _engine = State(initialValue: SessionEngine(routine: routine, steps: steps))
+        ladders = Dictionary(uniqueKeysWithValues: levels.map { ($0.pattern, $0.ladder) })
+        _bases = State(initialValue: Dictionary(uniqueKeysWithValues: levels.map { ($0.pattern, $0.level) }))
+    }
+
+    private var canSwap: Bool {
+        let s = engine.step
+        return s.type == "work" && s.pattern.flatMap { ladders[$0] } != nil
+    }
+
+    private func swap(_ delta: Int) {
+        let s = engine.step
+        guard let pattern = s.pattern, let ladder = ladders[pattern], engine.swap(delta, ladder: ladder) else { return }
+        UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+        // The change sticks: next time this movement starts from the new rung.
+        guard let base = bases[pattern] else { return }
+        let level = min(6, max(1, base + delta))
+        guard level != base else { return }
+        bases[pattern] = level
+        Task {
+            do {
+                let _: ForgeLevelsResponse = try await app.api.postJSON("/forge/levels", json: ["pattern": pattern, "level": level], method: "PATCH")
+                app.dataVersion += 1
+            } catch { app.handle(error, silent: true) }
+        }
     }
 
     var body: some View {
@@ -373,7 +447,7 @@ private struct SessionPlayer: View {
         return ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 closeRow
-                Kicker(r.kind == "strength" ? "Droid maintenance · level \(r.level ?? 1)" : "Mobility", color: Theme.blade(app.blade))
+                Kicker(readyKicker(r), color: r.isForge ? Color(hex: "#ff9a52") : Theme.blade(app.blade))
                 Text(r.name).font(AppFont.display(30)).foregroundStyle(Theme.text)
                 Text("\(r.summary) About \(r.minutes) minutes.").font(AppFont.body(15)).foregroundStyle(Theme.textDim)
                     .fixedSize(horizontal: false, vertical: true)
@@ -386,15 +460,20 @@ private struct SessionPlayer: View {
                 .holo(padding: 14)
                 VStack(alignment: .leading, spacing: 8) {
                     Kicker("Exercises")
-                    ForEach(Array(r.exercises.enumerated()), id: \.element.code) { i, e in
+                    ForEach(Array(r.exercises.enumerated()), id: \.offset) { i, e in
                         HStack(alignment: .top, spacing: 8) {
                             Text("\(i + 1).").font(AppFont.display(14)).foregroundStyle(Theme.blade(app.blade)).frame(width: 22, alignment: .leading)
-                            Text("\(Text(e.name).bold()): \(e.cue)")
-                                .font(AppFont.body(14)).foregroundStyle(Theme.textDim)
-                                .fixedSize(horizontal: false, vertical: true)
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text("\(Text(e.name).bold()): \(e.cue)")
+                                    .font(AppFont.body(14)).foregroundStyle(Theme.textDim)
+                                    .fixedSize(horizontal: false, vertical: true)
+                                if let move = r.moves?[safe: i] { LevelPips(level: move.level) }
+                            }
                         }
                     }
-                    Text("Stop if anything hurts sharply. Easier versions are fine: knees down, smaller range, slower tempo.")
+                    Text(r.isForge
+                         ? "Stop if anything hurts sharply. Too hard or too easy? Tap Easier or Harder during a move and the change sticks for next time."
+                         : "Stop if anything hurts sharply. Easier versions are fine: knees down, smaller range, slower tempo.")
                         .font(AppFont.body(12)).foregroundStyle(Theme.textFaint)
                         .fixedSize(horizontal: false, vertical: true)
                         .padding(.top, 4)
@@ -430,6 +509,7 @@ private struct SessionPlayer: View {
                 if let side = s.side {
                     Text(side == "left" ? "Left side" : "Right side").font(AppFont.body(15, .semibold)).foregroundStyle(Theme.textDim)
                 }
+                if canSwap, let level = s.level { LevelPips(level: level) }
                 ZStack {
                     RingGauge(value: engine.stepProgress, color: color, lineWidth: 12)
                     Text("\(engine.left)").font(AppFont.display(64, .heavy)).foregroundStyle(Theme.text).monospacedDigit()
@@ -443,6 +523,20 @@ private struct SessionPlayer: View {
             }
             .frame(maxWidth: .infinity)
             .holo(hud: true, padding: 22, tint: color)
+            if canSwap {
+                HStack(spacing: 12) {
+                    Button { swap(-1) } label: { Label("Easier", systemImage: "minus") }
+                        .buttonStyle(.bladeGhost)
+                        .disabled(s.easier == nil)
+                        .accessibilityLabel(s.easier.map { "Easier: \($0.name)" } ?? "Already the easiest version")
+                        .accessibilityIdentifier("swapEasier")
+                    Button { swap(1) } label: { Label("Harder", systemImage: "plus") }
+                        .buttonStyle(.bladeGhost)
+                        .disabled(s.harder == nil)
+                        .accessibilityLabel(s.harder.map { "Harder: \($0.name)" } ?? "Already the hardest version")
+                        .accessibilityIdentifier("swapHarder")
+                }
+            }
             if let n = engine.next {
                 Text("Next: \(n.type == "rest" ? "rest" : SessionEngine.title(n))\(n.side.map { " (\($0))" } ?? "")")
                     .font(AppFont.body(14)).foregroundStyle(Theme.textFaint)
@@ -549,8 +643,21 @@ private struct SessionPlayer: View {
 
     // MARK: helpers
 
+    private func readyKicker(_ r: RoutineInfo) -> String {
+        if r.isForge {
+            var parts = ["The Forge"]
+            if let w = r.blockWeek { parts.append("block week \(w)") }
+            if let n = r.rounds { parts.append("\(n) rounds") }
+            if let w = r.workSec, let rest = r.restSec { parts.append("\(w)s on / \(rest)s off") }
+            return parts.joined(separator: " · ")
+        }
+        return r.kind == "strength" ? "Droid maintenance · level \(r.level ?? 1)" : "Mobility"
+    }
+
     private func stepLabel(_ s: RoutineStep) -> String {
         switch s.type {
+        case "warmup": return "Warm-up"
+        case "cooldown": return "Cool-down"
         case "rest": return "Rest"
         case "transition": return "Get ready"
         case "hold": return "Hold"
@@ -561,7 +668,8 @@ private struct SessionPlayer: View {
     private func stepColor(_ s: RoutineStep) -> Color {
         switch s.type {
         case "rest": return Theme.ok
-        case "transition": return Theme.gold
+        case "transition", "warmup": return Theme.gold
+        case "cooldown": return Theme.violet
         case "hold": return Theme.violet
         default: return Theme.blade(app.blade)
         }

@@ -79,6 +79,23 @@ def main(out_dir: str) -> None:
         save("hangar", c.get("/api/hangar"))
         save("spotify_status", c.get("/api/spotify/status"))
         save("sessions", c.get("/api/auth/sessions"))
+        # The Forge: daily steps, the bodyweight-first switch, a baseline trial and a session timeline.
+        csrf = {"X-CSRF-Token": c.csrf() or ""}
+        c.post("/api/steps/import", json={"days": [
+            {"date": (today - timedelta(days=d)).isoformat(), "steps": 5200 + d * 310} for d in range(10, 0, -1)
+        ]})
+        save("steps", c.c.put(f"/api/steps/{today.isoformat()}", json={"steps": 8400}, headers=csrf))
+        save("forge_pitch", c.get("/api/forge"))
+        save("forge_switch", c.c.put("/api/forge/settings", json={"focus": "bodyweight", "days": 3, "runs": 2,
+                                                                  "minutes": 30, "jumps": False}, headers=csrf))
+        save("trial_result", c.post("/api/forge/trials", json={
+            "client_id": "7f0c2a52-6d1e-4a8e-9a43-1f2b3c4d5e6f",
+            "started_at": (datetime.now(UTC) - timedelta(minutes=30)).isoformat(),
+            "pushup_variant": "knee", "pushups": 14, "squats": 31, "plank_sec": 52, "recovery_hr": 112,
+        }))
+        save("forge", c.get("/api/forge"))
+        save("forge_routine", c.get("/api/forge/routines/forge_lower"))
+        save("dashboard_forge", c.get("/api/dashboard"))
         print("wrote", len(list(out.glob("*.json"))), "fixtures to", out)
 
 

@@ -1,0 +1,127 @@
+{
+ "auto": true,
+ "average_7": 6440,
+ "days": [
+  {
+   "date": "2026-12-09",
+   "goal": null,
+   "hit": false,
+   "source": "health",
+   "steps": 8300
+  },
+  {
+   "date": "2026-12-10",
+   "goal": null,
+   "hit": false,
+   "source": "health",
+   "steps": 7990
+  },
+  {
+   "date": "2026-12-11",
+   "goal": null,
+   "hit": false,
+   "source": "health",
+   "steps": 7680
+  },
+  {
+   "date": "2026-12-12",
+   "goal": null,
+   "hit": false,
+   "source": "health",
+   "steps": 7370
+  },
+  {
+   "date": "2026-12-13",
+   "goal": null,
+   "hit": false,
+   "source": "health",
+   "steps": 7060
+  },
+  {
+   "date": "2026-12-14",
+   "goal": null,
+   "hit": false,
+   "source": "health",
+   "steps": 6750
+  },
+  {
+   "date": "2026-12-15",
+   "goal": null,
+   "hit": false,
+   "source": "health",
+   "steps": 6440
+  },
+  {
+   "date": "2026-12-16",
+   "goal": null,
+   "hit": false,
+   "source": "health",
+   "steps": 6130
+  },
+  {
+   "date": "2026-12-17",
+   "goal": null,
+   "hit": false,
+   "source": "health",
+   "steps": 5820
+  },
+  {
+   "date": "2026-12-18",
+   "goal": null,
+   "hit": false,
+   "source": "health",
+   "steps": 5510
+  },
+  {
+   "date": "2026-12-19",
+   "goal": 7500,
+   "hit": true,
+   "source": "manual",
+   "steps": 8400
+  }
+ ],
+ "goal": 7500,
+ "limits": {
+  "max": 12000,
+  "min": 4000
+ },
+ "next_review": "2026-12-26",
+ "reward": {
+  "credits_gained": 1,
+  "rank": {
+   "base_name": "Scout",
+   "index": 1,
+   "name": "Scout",
+   "next_name": "Pilot",
+   "next_threshold": 1200,
+   "progress": 0.9875,
+   "threshold": 400
+  },
+  "rank_up": false,
+  "streak": {
+   "best": 0,
+   "current": 0
+  },
+  "unlocked": [],
+  "xp_gained": 5,
+  "xp_total": 1190
+ },
+ "streak": {
+  "best": 1,
+  "current": 1
+ },
+ "today": {
+  "date": "2026-12-19",
+  "goal": 7500,
+  "hit": true,
+  "source": "manual",
+  "steps": 8400
+ },
+ "total": 77450,
+ "week": {
+  "days_logged": 6,
+  "hits": 1,
+  "start": "2026-12-14",
+  "total": 39050
+ }
+}

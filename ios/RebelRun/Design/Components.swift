@@ -255,6 +255,7 @@ enum KindIcon {
         case "hills": return "mountain.2.fill"
         case "race": return "flag.checkered"
         case "strength": return "dumbbell.fill"
+        case "trial": return "gauge.with.needle"
         default: return "figure.run"
         }
     }

@@ -48,6 +48,8 @@ struct Profile: Codable, Hashable {
     var storySeen: [String]
     var bodyEnabled: Bool?
     var bodyDisplay: String?
+    var trainingFocus: String?
+    var isBodyweightFocus: Bool { trainingFocus == "bodyweight" }
 }
 
 struct User: Codable, Hashable {
@@ -78,6 +80,11 @@ struct Structure: Codable, Hashable {
     var mainKm: Double?
     var cooldownKm: Double?
     var mpKm: Double?
+    // Forge sessions and trials
+    var routine: String?
+    var block: Int?
+    var blockWeek: Int?
+    var baseline: Bool?
 }
 
 struct MissionRunRef: Codable, Hashable { var id: String; var distanceKm: Double; var durationSec: Int }
@@ -100,7 +107,10 @@ struct Mission: Codable, Hashable, Identifiable {
     var xp: Int
     var run: MissionRunRef?
 
-    var isRun: Bool { kind != "strength" }
+    var isRun: Bool { kind != "strength" && kind != "trial" }
+    var isTrial: Bool { kind == "trial" }
+    /// A Forge bodyweight session or a monthly fitness trial.
+    var isForge: Bool { isTrial || (kind == "strength" && structure?.type == "forge") }
     var isBoss: Bool { kind == "long" || kind == "race" }
     var isDone: Bool { ["completed", "partial", "attempted", "done"].contains(status) }
     var canLaunch: Bool { isRun && !isDone && status != "skipped" }
@@ -234,6 +244,7 @@ struct DashPlan: Codable, Hashable {
 struct DashWeek: Codable, Hashable {
     var start: String; var missions: [Mission]; var kmDone: Double; var kmPlanned: Double
     var score: Double; var runMissions: Int
+    var forgePlanned: Int?; var forgeDone: Int?
 }
 
 struct DashGame: Codable, Hashable {
@@ -254,6 +265,9 @@ struct Dashboard: Codable, Hashable {
     var recovery: Recovery
     var body: BodyCard?
     var sessionSuggestion: SessionSuggestion?
+    var focus: String?
+    var steps: StepsCard?
+    var isBodyweightFocus: Bool { focus == "bodyweight" }
 }
 
 struct HangarItem: Codable, Hashable, Identifiable {
@@ -566,11 +580,25 @@ struct RoutineInfo: Codable, Hashable, Identifiable {
     var level: Int?
     var minutes: Int
     var exercises: [RoutineExercise]
+    // Forge sessions only
+    var program: String?
+    var short: String?
+    var rounds: Int?
+    var workSec: Int?
+    var restSec: Int?
+    var blockWeek: Int?
+    var moves: [ForgeMove]?
     var id: String { code }
+    var isForge: Bool { program == "forge" }
 }
 
+struct ForgeMove: Codable, Hashable { var pattern: String; var level: Int; var code: String; var name: String; var cue: String }
+
+/// The neighbouring rung on a movement ladder, offered as an easier / harder swap mid-session.
+struct StepVariant: Codable, Hashable { var level: Int; var exercise: String; var name: String; var cue: String; var perSide: Bool? }
+
 struct RoutineStep: Codable, Hashable {
-    var type: String             // work | rest | hold | transition
+    var type: String             // work | rest | hold | transition | warmup | cooldown
     var exercise: String
     var name: String
     var cue: String
@@ -578,6 +606,12 @@ struct RoutineStep: Codable, Hashable {
     var side: String?
     var round: Int
     var rounds: Int
+    // Forge work steps
+    var pattern: String?
+    var level: Int?
+    var offset: Int?
+    var easier: StepVariant?
+    var harder: StepVariant?
 }
 
 struct RoutineList: Codable { var level: Int; var routines: [RoutineInfo] }
@@ -597,7 +631,133 @@ struct TrainingSessionInfo: Codable, Hashable, Identifiable {
     var workoutId: String?
 }
 
-struct SessionCounts: Codable, Hashable { var strength: Int; var mobility: Int }
+struct SessionCounts: Codable, Hashable { var strength: Int; var mobility: Int; var forge: Int? }
 struct TrainingSessionList: Codable { var sessions: [TrainingSessionInfo]; var counts: SessionCounts; var level: Int }
 struct SessionSaveResponse: Codable { var session: TrainingSessionInfo; var reward: Reward?; var duplicate: Bool }
 
+
+// MARK: The Forge (bodyweight-first program)
+
+struct LadderRung: Codable, Hashable, Identifiable {
+    var code: String; var name: String; var cue: String; var perSide: Bool?; var jump: Bool?; var level: Int
+    var id: Int { level }
+}
+
+struct ForgeExercise: Codable, Hashable { var code: String; var name: String; var cue: String; var perSide: Bool? }
+
+struct ForgeLevel: Codable, Hashable, Identifiable {
+    var pattern: String; var name: String; var level: Int; var exercise: ForgeExercise; var ladder: [LadderRung]
+    var id: String { pattern }
+}
+
+struct ForgeSettings: Codable, Hashable { var days: Int; var runs: Int; var minutes: Int; var jumps: Bool }
+struct ForgeOptions: Codable, Hashable { var days: [Int]; var runs: [Int]; var minutes: [Int]; var maxWeekly: Int }
+struct ForgeMarathon: Codable, Hashable { var raceDate: String?; var weeksToRace: Int; var canSwitchBack: Bool; var minWeeks: Int }
+struct ForgeBlock: Codable, Hashable { var number: Int; var week: Int; var weeks: Int; var start: String; var workSec: Int; var restSec: Int }
+
+struct ForgeStation: Codable, Hashable {
+    var code: String; var name: String; var biome: String; var color: String; var lore: String
+    var ally: String; var boss: String; var bossCode: String; var phase: String
+}
+
+struct ForgeWeek: Codable, Hashable { var start: String; var missions: [Mission]; var sessionsPlanned: Int; var sessionsDone: Int }
+struct ForgeCounts: Codable, Hashable { var sessions: Int; var trials: Int }
+
+struct TrialProtocolStep: Codable, Hashable { var type: String; var test: String?; var name: String; var seconds: Int?; var cue: String }
+struct PushupVariant: Codable, Hashable, Identifiable { var code: String; var name: String; var id: String { code } }
+struct TrialProtocol: Codable, Hashable { var steps: [TrialProtocolStep]; var stepTestBpm: Int; var pushupVariants: [PushupVariant] }
+
+struct TrialRecord: Codable, Hashable, Identifiable {
+    var id: String
+    var date: String
+    var startedAt: String
+    var pushupVariant: String
+    var pushups: Int
+    var squats: Int
+    var plankSec: Int
+    var recoveryHr: Int?
+    var baseline: Bool
+    var levelsBefore: [String: Int]
+    var levelsAfter: [String: Int]
+    var workoutId: String?
+}
+
+/// A Forge mission with its session laid out (the next session card).
+struct MissionWithRoutine: Codable, Hashable {
+    var mission: Mission
+    var routine: RoutineInfo?
+    private enum Keys: String, CodingKey { case routine }
+    init(from decoder: Decoder) throws {
+        mission = try Mission(from: decoder)
+        routine = try decoder.container(keyedBy: Keys.self).decodeIfPresent(RoutineInfo.self, forKey: .routine)
+    }
+    func encode(to encoder: Encoder) throws {
+        try mission.encode(to: encoder)
+        var c = encoder.container(keyedBy: Keys.self)
+        try c.encodeIfPresent(routine, forKey: .routine)
+    }
+}
+
+struct ForgeState: Codable, Hashable {
+    var today: String
+    var focus: String
+    var coach: String
+    var station: ForgeStation
+    var hasPlan: Bool
+    var settings: ForgeSettings
+    var options: ForgeOptions
+    var marathon: ForgeMarathon
+    var block: ForgeBlock?
+    var levels: [ForgeLevel]
+    var nextSession: MissionWithRoutine?
+    var nextTrial: Mission?
+    var week: ForgeWeek
+    var routines: [RoutineInfo]
+    var trials: [TrialRecord]
+    var counts: ForgeCounts
+    var trialProtocol: TrialProtocol
+    var isBodyweight: Bool { focus == "bodyweight" }
+}
+
+struct ForgeLevelsResponse: Codable { var levels: [ForgeLevel] }
+struct TrialChange: Codable, Hashable, Identifiable {
+    var pattern: String; var name: String; var before: Int; var after: Int; var exercise: String
+    var id: String { pattern }
+}
+struct TrialResult: Codable, Hashable {
+    var trial: TrialRecord; var levels: [ForgeLevel]; var changes: [TrialChange]; var reward: Reward?; var duplicate: Bool
+}
+
+// MARK: Daily steps
+
+struct StepDay: Codable, Hashable, Identifiable {
+    var date: String; var steps: Int; var goal: Int?; var hit: Bool; var source: String
+    var id: String { date }
+}
+struct StepsToday: Codable, Hashable { var date: String; var steps: Int?; var goal: Int?; var hit: Bool; var source: String? }
+struct StepsWeek: Codable, Hashable { var start: String; var total: Int; var hits: Int; var daysLogged: Int }
+struct StepsLimits: Codable, Hashable { var min: Int; var max: Int }
+
+struct StepsState: Codable, Hashable {
+    var goal: Int?
+    var auto: Bool
+    var nextReview: String?
+    var limits: StepsLimits
+    var today: StepsToday
+    var days: [StepDay]
+    var week: StepsWeek
+    var average7: Int?
+    var streak: Streak
+    var total: Int
+    var reward: Reward?
+}
+
+/// The command-deck slice of the steps state.
+struct StepsCard: Codable, Hashable {
+    var goal: Int?
+    var auto: Bool
+    var today: StepsToday
+    var week: StepsWeek
+    var streak: Streak
+    var average7: Int?
+}

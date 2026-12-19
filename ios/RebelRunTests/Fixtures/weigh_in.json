@@ -3,253 +3,253 @@
   "bmi": 26.2,
   "entries": [
    {
-    "date": "2026-12-18",
-    "id": "daba2067-4c47-460f-a49b-fdd6263922cb",
+    "date": "2026-12-19",
+    "id": "12502d33-756d-427b-82fb-170d4538e916",
     "source": "manual",
     "waist_cm": null,
     "weight_kg": 82.3
    },
    {
+    "date": "2026-12-18",
+    "id": "82f7cbfc-16bf-4f82-a4c3-686c7bd3e418",
+    "source": "health",
+    "waist_cm": null,
+    "weight_kg": 82.3
+   },
+   {
     "date": "2026-12-17",
-    "id": "d881bafe-d8d0-4553-89d1-9f2208d0a647",
+    "id": "716980c7-a904-44d2-8861-172ff86afed9",
     "source": "health",
     "waist_cm": null,
     "weight_kg": 82.3
    },
    {
     "date": "2026-12-16",
-    "id": "de111022-952e-4f53-bcea-ec2420260094",
-    "source": "health",
-    "waist_cm": null,
-    "weight_kg": 82.3
-   },
-   {
-    "date": "2026-12-15",
-    "id": "66b73cf4-269e-49b9-ac28-c9b83b0e4364",
+    "id": "33de2513-f641-4aad-be4f-1b4890801342",
     "source": "health",
     "waist_cm": null,
     "weight_kg": 83.0
    },
    {
-    "date": "2026-12-14",
-    "id": "43d3d6de-cfd6-41ac-83c1-e308717523bb",
+    "date": "2026-12-15",
+    "id": "290deb0c-e308-4609-a898-34ed9f8319d2",
     "source": "health",
     "waist_cm": null,
     "weight_kg": 82.4
    },
    {
-    "date": "2026-12-13",
-    "id": "38328608-c67f-4c66-bbe8-369e898698c9",
+    "date": "2026-12-14",
+    "id": "5ce25512-3f67-4ecb-a263-0015dbbd24fb",
     "source": "health",
     "waist_cm": null,
     "weight_kg": 82.5
    },
    {
-    "date": "2026-12-12",
-    "id": "3ba82d10-6d70-47cc-873f-a45f174029a7",
+    "date": "2026-12-13",
+    "id": "db529e98-dca2-47a8-9538-265134ae4ea3",
     "source": "health",
     "waist_cm": null,
     "weight_kg": 83.2
    },
    {
-    "date": "2026-12-11",
-    "id": "63fb8d7c-5fad-42d0-bf29-b479a7511c42",
+    "date": "2026-12-12",
+    "id": "68f8a1b1-ef48-41bb-a1f1-5a70029cae68",
     "source": "health",
     "waist_cm": null,
     "weight_kg": 82.6
    },
    {
-    "date": "2026-12-10",
-    "id": "0fa8c936-85e0-4de7-afab-d38e61a64d09",
+    "date": "2026-12-11",
+    "id": "f3c05d4d-2681-49d9-ae9a-36896519e310",
     "source": "health",
     "waist_cm": null,
     "weight_kg": 82.7
    },
    {
-    "date": "2026-12-09",
-    "id": "ccc81049-626a-43f2-86de-996481a7f7ed",
+    "date": "2026-12-10",
+    "id": "64116896-9e08-42dc-98d1-629f01c6fa87",
     "source": "health",
     "waist_cm": null,
     "weight_kg": 83.3
    },
    {
-    "date": "2026-12-08",
-    "id": "ebe429cd-6905-43e6-bc7e-a8b8beac50bb",
+    "date": "2026-12-09",
+    "id": "20ab3e2a-ea5b-4eb8-aa1d-1670186c1637",
     "source": "health",
     "waist_cm": null,
     "weight_kg": 82.8
    },
    {
-    "date": "2026-12-07",
-    "id": "3bd43b16-7f86-4a1b-bd65-33e5f6021b53",
+    "date": "2026-12-08",
+    "id": "ea8d39a0-7220-4213-a451-15d33e4eb66e",
     "source": "health",
     "waist_cm": null,
     "weight_kg": 82.9
    },
    {
-    "date": "2026-12-06",
-    "id": "23d78ef8-3b2d-4b6a-8a0b-4868c3225c9b",
+    "date": "2026-12-07",
+    "id": "bb02a362-f632-4c9a-9d78-946183a6509d",
     "source": "health",
     "waist_cm": null,
     "weight_kg": 83.5
    },
    {
+    "date": "2026-12-06",
+    "id": "3e84d52d-0679-4908-9010-40aaed1501c2",
+    "source": "health",
+    "waist_cm": null,
+    "weight_kg": 83.0
+   },
+   {
     "date": "2026-12-05",
-    "id": "03e91c13-08f2-4750-b9b9-9920115ff583",
+    "id": "a031796d-1582-4d8a-a07e-d8a97ff15876",
     "source": "health",
     "waist_cm": null,
     "weight_kg": 83.0
    },
    {
     "date": "2026-12-04",
-    "id": "ceff3793-94e0-4fa4-94e7-a33d7e19e127",
-    "source": "health",
-    "waist_cm": null,
-    "weight_kg": 83.0
-   },
-   {
-    "date": "2026-12-03",
-    "id": "ff3639d7-ecce-4c96-b023-c3a8f8dcfa8e",
+    "id": "466b786d-5d89-408c-8c8b-69de571516b1",
     "source": "health",
     "waist_cm": null,
     "weight_kg": 83.7
    },
    {
+    "date": "2026-12-03",
+    "id": "d94c4d0e-8cfb-47f0-9aa5-b21eb9f6fc4e",
+    "source": "health",
+    "waist_cm": null,
+    "weight_kg": 83.2
+   },
+   {
     "date": "2026-12-02",
-    "id": "36c4fc1c-ea09-42b8-82f5-914e2e6ed4df",
+    "id": "ed53021c-9cfe-41e0-861a-07870ffae67d",
     "source": "health",
     "waist_cm": null,
     "weight_kg": 83.2
    },
    {
     "date": "2026-12-01",
-    "id": "ee86cdbc-7590-4006-bb9c-bc07ac8be914",
-    "source": "health",
-    "waist_cm": null,
-    "weight_kg": 83.2
-   },
-   {
-    "date": "2026-11-30",
-    "id": "99fb93ea-b982-4429-8554-5eb2f944d587",
+    "id": "24cc2298-382d-4603-8d9c-ee4e43062fe5",
     "source": "health",
     "waist_cm": null,
     "weight_kg": 83.9
    },
    {
-    "date": "2026-11-29",
-    "id": "f487ea9e-cb87-43fa-80b0-f2d54f605003",
+    "date": "2026-11-30",
+    "id": "7d88c79b-e840-42b6-b308-8b9aa5eb86b3",
     "source": "health",
     "waist_cm": null,
     "weight_kg": 83.3
    },
    {
-    "date": "2026-11-28",
-    "id": "2f6b08cd-d8a7-4a23-b7a2-93a0204fc912",
+    "date": "2026-11-29",
+    "id": "f5f334ae-537e-46ed-a5fc-e2b2ae4642a5",
     "source": "health",
     "waist_cm": null,
     "weight_kg": 83.4
    },
    {
-    "date": "2026-11-27",
-    "id": "54de0d32-afa9-466c-80e5-438c7fdb1e4f",
+    "date": "2026-11-28",
+    "id": "d6cba41b-4536-41e5-bc25-332c911ef562",
     "source": "health",
     "waist_cm": null,
     "weight_kg": 84.1
    },
    {
-    "date": "2026-11-26",
-    "id": "e6d146ea-140a-4b5c-a780-b229db7478db",
+    "date": "2026-11-27",
+    "id": "cce46973-7084-4f35-8fc7-c016ad7ee07b",
     "source": "health",
     "waist_cm": null,
     "weight_kg": 83.5
    },
    {
-    "date": "2026-11-25",
-    "id": "2553b9db-0aaf-41dc-b79b-5ba866dc20cf",
+    "date": "2026-11-26",
+    "id": "244693d0-7258-413f-9aab-ce6432610c80",
     "source": "health",
     "waist_cm": null,
     "weight_kg": 83.6
    },
    {
-    "date": "2026-11-24",
-    "id": "88731418-0656-4df9-a7e1-ab324316a1f8",
+    "date": "2026-11-25",
+    "id": "23289bc9-d230-4525-88a2-5cc3c54aee29",
     "source": "health",
     "waist_cm": null,
     "weight_kg": 84.2
    },
    {
-    "date": "2026-11-23",
-    "id": "bd7740a9-e065-4050-909a-9b62d1be4a68",
+    "date": "2026-11-24",
+    "id": "564240db-2299-4de6-929b-88d9ed26044f",
     "source": "health",
     "waist_cm": null,
     "weight_kg": 83.7
    },
    {
-    "date": "2026-11-22",
-    "id": "c1f75ed0-7862-42d4-9ae8-d356e2bb0aca",
+    "date": "2026-11-23",
+    "id": "5824d60f-931d-4421-bc66-c0518d3049ee",
     "source": "health",
     "waist_cm": null,
     "weight_kg": 83.8
    },
    {
-    "date": "2026-11-21",
-    "id": "f3257bcc-476c-4e64-b2c8-1bc66ffe92b9",
+    "date": "2026-11-22",
+    "id": "0a6bf070-2121-43e0-8bc0-9e2c1050015f",
     "source": "health",
     "waist_cm": null,
     "weight_kg": 84.4
    },
    {
+    "date": "2026-11-21",
+    "id": "2bd9a2b6-fd04-4053-a5b7-2614060941b0",
+    "source": "health",
+    "waist_cm": null,
+    "weight_kg": 83.9
+   },
+   {
     "date": "2026-11-20",
-    "id": "f3c11be1-20c3-439e-be03-a98c713488d0",
+    "id": "15ac8a7f-e62e-4c0b-a402-f58fc0cbeb76",
     "source": "health",
     "waist_cm": null,
     "weight_kg": 83.9
    },
    {
     "date": "2026-11-19",
-    "id": "5cdac379-4261-473d-b382-a1ebce1f4cbb",
-    "source": "health",
-    "waist_cm": null,
-    "weight_kg": 83.9
-   },
-   {
-    "date": "2026-11-18",
-    "id": "253497c2-2829-4ef2-b391-cb8bfe24cccc",
+    "id": "6d519db1-2f58-4c98-a8d0-67c6394ccfca",
     "source": "health",
     "waist_cm": null,
     "weight_kg": 84.6
    },
    {
+    "date": "2026-11-18",
+    "id": "6c0a7cdd-fc49-4d0f-b665-d6680ce01cc3",
+    "source": "health",
+    "waist_cm": null,
+    "weight_kg": 84.1
+   },
+   {
     "date": "2026-11-17",
-    "id": "77618196-ba38-41ff-b93a-d7c834ef72f4",
+    "id": "9d3c270f-3ce8-4845-9ee0-0cd02a28693d",
     "source": "health",
     "waist_cm": null,
     "weight_kg": 84.1
    },
    {
     "date": "2026-11-16",
-    "id": "81d5bcdf-7ca3-47a2-a319-3cbbb991d1ef",
-    "source": "health",
-    "waist_cm": null,
-    "weight_kg": 84.1
-   },
-   {
-    "date": "2026-11-15",
-    "id": "3e18d9c7-512e-414b-8eb1-997de37d05d0",
+    "id": "868973b7-dbc4-41b5-a817-a4cd6f7a2184",
     "source": "health",
     "waist_cm": null,
     "weight_kg": 84.8
    },
    {
-    "date": "2026-11-14",
-    "id": "528d0664-b1e5-484c-86fa-4f72bf3e8960",
+    "date": "2026-11-15",
+    "id": "c81284c3-1840-4f8d-aacb-71483c29e466",
     "source": "health",
     "waist_cm": null,
     "weight_kg": 84.2
    },
    {
-    "date": "2026-11-13",
-    "id": "db5fb5eb-57ac-4834-a382-d19871c98d4f",
+    "date": "2026-11-14",
+    "id": "98867001-0f92-4211-bf7f-2b0691223c41",
     "source": "health",
     "waist_cm": null,
     "weight_kg": 84.3
@@ -260,7 +260,7 @@
     250,
     330
    ],
-   "date": "2026-12-18",
+   "date": "2026-12-19",
    "day_type": "rest",
    "deficit_kcal": 440,
    "deficit_paused": null,
@@ -278,197 +278,197 @@
    ]
   },
   "goal": {
-   "projected_date": "2027-03-02",
+   "projected_date": "2027-03-03",
    "rate_kg_week": 0.4,
    "reached": false,
-   "set_on": "2026-12-18",
+   "set_on": "2026-12-19",
    "to_go_kg": 4.9,
    "weight_kg": 78.0
   },
   "healthy_min_kg": 58.7,
   "latest": {
-   "date": "2026-12-18",
+   "date": "2026-12-19",
    "weight_kg": 82.3
   },
   "max_rate_kg_week": 0.75,
   "points": [
    {
-    "date": "2026-11-13",
+    "date": "2026-11-14",
     "trend_kg": 84.3,
     "weight_kg": 84.3
    },
    {
-    "date": "2026-11-14",
+    "date": "2026-11-15",
     "trend_kg": 84.29,
     "weight_kg": 84.2
    },
    {
-    "date": "2026-11-15",
+    "date": "2026-11-16",
     "trend_kg": 84.34,
     "weight_kg": 84.8
    },
    {
-    "date": "2026-11-16",
+    "date": "2026-11-17",
     "trend_kg": 84.32,
     "weight_kg": 84.1
    },
    {
-    "date": "2026-11-17",
+    "date": "2026-11-18",
     "trend_kg": 84.3,
     "weight_kg": 84.1
    },
    {
-    "date": "2026-11-18",
+    "date": "2026-11-19",
     "trend_kg": 84.33,
     "weight_kg": 84.6
    },
    {
-    "date": "2026-11-19",
+    "date": "2026-11-20",
     "trend_kg": 84.28,
     "weight_kg": 83.9
    },
    {
-    "date": "2026-11-20",
+    "date": "2026-11-21",
     "trend_kg": 84.24,
     "weight_kg": 83.9
    },
    {
-    "date": "2026-11-21",
+    "date": "2026-11-22",
     "trend_kg": 84.26,
     "weight_kg": 84.4
    },
    {
-    "date": "2026-11-22",
+    "date": "2026-11-23",
     "trend_kg": 84.21,
     "weight_kg": 83.8
    },
    {
-    "date": "2026-11-23",
+    "date": "2026-11-24",
     "trend_kg": 84.16,
     "weight_kg": 83.7
    },
    {
-    "date": "2026-11-24",
+    "date": "2026-11-25",
     "trend_kg": 84.17,
     "weight_kg": 84.2
    },
    {
-    "date": "2026-11-25",
+    "date": "2026-11-26",
     "trend_kg": 84.11,
     "weight_kg": 83.6
    },
    {
-    "date": "2026-11-26",
+    "date": "2026-11-27",
     "trend_kg": 84.05,
     "weight_kg": 83.5
    },
    {
-    "date": "2026-11-27",
+    "date": "2026-11-28",
     "trend_kg": 84.05,
     "weight_kg": 84.1
    },
    {
-    "date": "2026-11-28",
+    "date": "2026-11-29",
     "trend_kg": 83.99,
     "weight_kg": 83.4
    },
    {
-    "date": "2026-11-29",
+    "date": "2026-11-30",
     "trend_kg": 83.92,
     "weight_kg": 83.3
    },
    {
-    "date": "2026-11-30",
+    "date": "2026-12-01",
     "trend_kg": 83.92,
     "weight_kg": 83.9
    },
    {
-    "date": "2026-12-01",
+    "date": "2026-12-02",
     "trend_kg": 83.85,
     "weight_kg": 83.2
    },
    {
-    "date": "2026-12-02",
+    "date": "2026-12-03",
     "trend_kg": 83.78,
     "weight_kg": 83.2
    },
    {
-    "date": "2026-12-03",
+    "date": "2026-12-04",
     "trend_kg": 83.77,
     "weight_kg": 83.7
    },
    {
-    "date": "2026-12-04",
+    "date": "2026-12-05",
     "trend_kg": 83.7,
     "weight_kg": 83.0
    },
    {
-    "date": "2026-12-05",
+    "date": "2026-12-06",
     "trend_kg": 83.63,
     "weight_kg": 83.0
    },
    {
-    "date": "2026-12-06",
+    "date": "2026-12-07",
     "trend_kg": 83.61,
     "weight_kg": 83.5
    },
    {
-    "date": "2026-12-07",
+    "date": "2026-12-08",
     "trend_kg": 83.54,
     "weight_kg": 82.9
    },
    {
-    "date": "2026-12-08",
+    "date": "2026-12-09",
     "trend_kg": 83.47,
     "weight_kg": 82.8
    },
    {
-    "date": "2026-12-09",
+    "date": "2026-12-10",
     "trend_kg": 83.45,
     "weight_kg": 83.3
    },
    {
-    "date": "2026-12-10",
+    "date": "2026-12-11",
     "trend_kg": 83.38,
     "weight_kg": 82.7
    },
    {
-    "date": "2026-12-11",
+    "date": "2026-12-12",
     "trend_kg": 83.3,
     "weight_kg": 82.6
    },
    {
-    "date": "2026-12-12",
+    "date": "2026-12-13",
     "trend_kg": 83.29,
     "weight_kg": 83.2
    },
    {
-    "date": "2026-12-13",
+    "date": "2026-12-14",
     "trend_kg": 83.21,
     "weight_kg": 82.5
    },
    {
-    "date": "2026-12-14",
+    "date": "2026-12-15",
     "trend_kg": 83.13,
     "weight_kg": 82.4
    },
    {
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "trend_kg": 83.12,
     "weight_kg": 83.0
    },
    {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "trend_kg": 83.03,
     "weight_kg": 82.3
    },
    {
-    "date": "2026-12-17",
+    "date": "2026-12-18",
     "trend_kg": 82.96,
     "weight_kg": 82.3
    },
    {
-    "date": "2026-12-18",
+    "date": "2026-12-19",
     "trend_kg": 82.89,
     "weight_kg": 82.3
    }
@@ -488,8 +488,8 @@
   "weekly_rate_kg": -0.46
  },
  "entry": {
-  "date": "2026-12-18",
-  "id": "daba2067-4c47-460f-a49b-fdd6263922cb",
+  "date": "2026-12-19",
+  "id": "12502d33-756d-427b-82fb-170d4538e916",
   "source": "manual",
   "waist_cm": null,
   "weight_kg": 82.3
@@ -502,7 +502,7 @@
    "name": "Scout",
    "next_name": "Pilot",
    "next_threshold": 1200,
-   "progress": 0.9688,
+   "progress": 0.9625,
    "threshold": 400
   },
   "rank_up": false,
@@ -512,6 +512,6 @@
   },
   "unlocked": [],
   "xp_gained": 0,
-  "xp_total": 1175
+  "xp_total": 1170
  }
 }

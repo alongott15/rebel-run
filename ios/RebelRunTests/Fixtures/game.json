@@ -6,7 +6,7 @@
    "glyph": "boot",
    "name": "First Steps",
    "tier": "bronze",
-   "unlocked_at": "2026-12-16T13:01:12Z",
+   "unlocked_at": "2026-12-17T14:28:31Z",
    "xp": 100
   },
   {
@@ -15,7 +15,7 @@
    "glyph": "map",
    "name": "Holo-Cartographer",
    "tier": "bronze",
-   "unlocked_at": "2026-12-18T13:01:12Z",
+   "unlocked_at": "2026-12-19T14:28:31Z",
    "xp": 100
   },
   {
@@ -42,7 +42,7 @@
    "glyph": "warp",
    "name": "Hyperspace Jump",
    "tier": "silver",
-   "unlocked_at": "2026-12-16T13:01:12Z",
+   "unlocked_at": "2026-12-17T14:28:31Z",
    "xp": 200
   },
   {
@@ -60,7 +60,7 @@
    "glyph": "5k",
    "name": "5K Holo-Badge",
    "tier": "bronze",
-   "unlocked_at": "2026-12-16T13:01:12Z",
+   "unlocked_at": "2026-12-17T14:28:31Z",
    "xp": 150
   },
   {
@@ -258,7 +258,7 @@
    "glyph": "feather",
    "name": "Steady Descent",
    "tier": "silver",
-   "unlocked_at": "2026-12-13T08:00:00Z",
+   "unlocked_at": "2026-12-19T08:00:00Z",
    "xp": 300
   },
   {
@@ -287,6 +287,87 @@
    "tier": "bronze",
    "unlocked_at": null,
    "xp": 200
+  },
+  {
+   "code": "forge_first",
+   "desc": "Complete your first Forge session.",
+   "glyph": "anvil",
+   "name": "Into the Forge",
+   "tier": "bronze",
+   "unlocked_at": null,
+   "xp": 100
+  },
+  {
+   "code": "forge_25",
+   "desc": "Complete 25 Forge sessions.",
+   "glyph": "anvil",
+   "name": "Forge-Tempered",
+   "tier": "silver",
+   "unlocked_at": null,
+   "xp": 300
+  },
+  {
+   "code": "forge_75",
+   "desc": "Complete 75 Forge sessions.",
+   "glyph": "anvil",
+   "name": "Durasteel",
+   "tier": "gold",
+   "unlocked_at": null,
+   "xp": 800
+  },
+  {
+   "code": "trial_first",
+   "desc": "Complete your first fitness trial.",
+   "glyph": "gauge",
+   "name": "Baseline Logged",
+   "tier": "bronze",
+   "unlocked_at": null,
+   "xp": 100
+  },
+  {
+   "code": "trial_level_up",
+   "desc": "Move up a level in any movement at a fitness trial.",
+   "glyph": "gauge",
+   "name": "Stronger Than Last Month",
+   "tier": "silver",
+   "unlocked_at": null,
+   "xp": 200
+  },
+  {
+   "code": "floor_pilot",
+   "desc": "Reach full push-ups (push level 4) at a fitness trial.",
+   "glyph": "bolt",
+   "name": "Floor Pilot",
+   "tier": "silver",
+   "unlocked_at": null,
+   "xp": 250
+  },
+  {
+   "code": "steps_streak_7",
+   "desc": "Hit your daily step goal 7 days in a row.",
+   "glyph": "steps",
+   "name": "Long Patrol",
+   "tier": "bronze",
+   "unlocked_at": null,
+   "xp": 150
+  },
+  {
+   "code": "steps_week_100k",
+   "desc": "Walk 100,000 steps in one week (Monday to Sunday).",
+   "glyph": "steps",
+   "name": "100K Week",
+   "tier": "silver",
+   "unlocked_at": null,
+   "xp": 250
+  },
+  {
+   "code": "steps_million",
+   "desc": "Log 1,000,000 steps in total.",
+   "glyph": "steps",
+   "name": "Million-Step March",
+   "tier": "gold",
+   "unlocked_at": null,
+   "xp": 500
   },
   {
    "code": "liberated_dunerra",
@@ -339,6 +420,7 @@
    "xp": 400
   }
  ],
+ "focus": "marathon",
  "heat": {
   "acute_km": 7.5,
   "chronic_km": 1.9,
@@ -358,7 +440,7 @@
    "name": "Dunerra",
    "phase": "foundation",
    "progress": 0.0,
-   "start": "2026-12-19",
+   "start": "2026-12-20",
    "status": "active"
   },
   {
@@ -422,13 +504,13 @@
    "boss": "Regent Vane",
    "code": "aurelia",
    "color": "#ffd95a",
-   "end": "2027-07-16",
+   "end": "2027-07-17",
    "lore": "The capital of the Dominion of Stillness. Regent Vane's Wall rises at kilometre 32 \u2014 42.195 kilometres stand between you and a free galaxy.",
    "missions": 3,
    "name": "Aurelia Prime",
    "phase": "race",
    "progress": 0.0,
-   "start": "2027-07-11",
+   "start": "2027-07-12",
    "status": "locked"
   }
  ],
@@ -438,7 +520,7 @@
   "name": "Scout",
   "next_name": "Pilot",
   "next_threshold": 1200,
-  "progress": 0.9875,
+  "progress": 0.9812,
   "threshold": 400
  },
  "ranks": [
@@ -486,56 +568,63 @@
  "recent_xp": [
   {
    "amount": 15,
-   "at": "2026-12-18T14:41:12Z",
+   "at": "2026-12-19T16:08:31Z",
    "label": "Mobility session",
    "reason": "session",
-   "ref": "63b50485-068f-4cdd-8e1c-8126ad426292"
+   "ref": "9ab61251-5460-44a8-9571-d5d1e2305d66"
   },
   {
    "amount": 13,
-   "at": "2026-12-18T13:01:12Z",
+   "at": "2026-12-19T14:28:31Z",
    "label": "1.3 km run",
    "reason": "run",
-   "ref": "b1451506-5ad9-4339-a4cc-cb9a82e78022"
+   "ref": "21a0b69f-e809-4294-b676-3c45388de279"
   },
   {
    "amount": 100,
-   "at": "2026-12-18T13:01:12Z",
+   "at": "2026-12-19T14:28:31Z",
    "label": "Holo-Cartographer",
    "reason": "achievement",
    "ref": "holo_cartographer"
   },
   {
    "amount": 10,
-   "at": "2026-12-18T12:00:00Z",
+   "at": "2026-12-19T12:00:00Z",
    "label": "Med-bay scan",
    "reason": "checkin",
-   "ref": "a605a3c1-b7c2-4663-b624-bf614d79e080"
+   "ref": "b094452b-65e2-41f5-b9a4-e0cd4359ef60"
+  },
+  {
+   "amount": 300,
+   "at": "2026-12-19T08:00:00Z",
+   "label": "Steady Descent",
+   "reason": "achievement",
+   "ref": "steady_descent"
   },
   {
    "amount": 62,
-   "at": "2026-12-16T13:01:12Z",
+   "at": "2026-12-17T14:28:31Z",
    "label": "6.2 km run",
    "reason": "run",
-   "ref": "244220d9-dc0f-4257-b163-4580521e947d"
+   "ref": "c49fabed-1e3a-4dc6-9b45-86284bef2346"
   },
   {
    "amount": 100,
-   "at": "2026-12-16T13:01:12Z",
+   "at": "2026-12-17T14:28:31Z",
    "label": "First Steps",
    "reason": "achievement",
    "ref": "first_steps"
   },
   {
    "amount": 200,
-   "at": "2026-12-16T13:01:12Z",
+   "at": "2026-12-17T14:28:31Z",
    "label": "Hyperspace Jump",
    "reason": "achievement",
    "ref": "hyperspace_jump"
   },
   {
    "amount": 150,
-   "at": "2026-12-16T13:01:12Z",
+   "at": "2026-12-17T14:28:31Z",
    "label": "5K Holo-Badge",
    "reason": "achievement",
    "ref": "holo_5k"
@@ -545,28 +634,21 @@
    "at": "2026-12-16T08:00:00Z",
    "label": "Weigh-in logged",
    "reason": "weigh_in",
-   "ref": "de111022-952e-4f53-bcea-ec2420260094"
+   "ref": "33de2513-f641-4aad-be4f-1b4890801342"
   },
   {
    "amount": 5,
    "at": "2026-12-15T08:00:00Z",
    "label": "Weigh-in logged",
    "reason": "weigh_in",
-   "ref": "66b73cf4-269e-49b9-ac28-c9b83b0e4364"
+   "ref": "290deb0c-e308-4609-a898-34ed9f8319d2"
   },
   {
    "amount": 5,
    "at": "2026-12-14T08:00:00Z",
    "label": "Weigh-in logged",
    "reason": "weigh_in",
-   "ref": "43d3d6de-cfd6-41ac-83c1-e308717523bb"
-  },
-  {
-   "amount": 300,
-   "at": "2026-12-13T08:00:00Z",
-   "label": "Steady Descent",
-   "reason": "achievement",
-   "ref": "steady_descent"
+   "ref": "5ce25512-3f67-4ecb-a263-0015dbbd24fb"
   }
  ],
  "streak": {
@@ -597,5 +679,5 @@
    "start": "2026-12-14"
   }
  ],
- "xp": 1190
+ "xp": 1185
 }

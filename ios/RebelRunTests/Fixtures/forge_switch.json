@@ -1,0 +1,1237 @@
+{
+ "block": {
+  "number": 1,
+  "rest_sec": 25,
+  "start": "2026-12-21",
+  "week": 1,
+  "weeks": 4,
+  "work_sec": 35
+ },
+ "coach": "brakka",
+ "counts": {
+  "sessions": 0,
+  "trials": 0
+ },
+ "focus": "bodyweight",
+ "has_plan": true,
+ "levels": [
+  {
+   "exercise": {
+    "code": "bw_squat",
+    "cue": "Sit back as if onto a chair, chest up, knees tracking over your toes.",
+    "name": "Bodyweight squat",
+    "per_side": false
+   },
+   "ladder": [
+    {
+     "code": "sit_to_stand",
+     "cue": "Sit down onto a chair and stand straight back up, hands off your knees.",
+     "jump": false,
+     "level": 1,
+     "name": "Sit-to-stand",
+     "per_side": false
+    },
+    {
+     "code": "bw_squat",
+     "cue": "Sit back as if onto a chair, chest up, knees tracking over your toes.",
+     "jump": false,
+     "level": 2,
+     "name": "Bodyweight squat",
+     "per_side": false
+    },
+    {
+     "code": "pause_squat",
+     "cue": "Squat down, hold for two seconds at the bottom, then drive up.",
+     "jump": false,
+     "level": 3,
+     "name": "Pause squat",
+     "per_side": false
+    },
+    {
+     "code": "split_squat",
+     "cue": "Staggered stance, lower straight down, front knee over the ankle.",
+     "jump": false,
+     "level": 4,
+     "name": "Split squat",
+     "per_side": true
+    },
+    {
+     "code": "bulgarian_split_squat",
+     "cue": "Back foot on a sofa or chair, lower slowly until the front thigh is level.",
+     "jump": false,
+     "level": 5,
+     "name": "Bulgarian split squat",
+     "per_side": true
+    },
+    {
+     "code": "tempo_bulgarian",
+     "cue": "Back foot on a chair, three seconds down, pause, drive up.",
+     "jump": false,
+     "level": 6,
+     "name": "Tempo Bulgarian split squat",
+     "per_side": true
+    }
+   ],
+   "level": 2,
+   "name": "Squat",
+   "pattern": "squat"
+  },
+  {
+   "exercise": {
+    "code": "reverse_lunge",
+    "cue": "Step back, lower the back knee gently, drive up through the front heel. Alternate legs.",
+    "name": "Reverse lunge",
+    "per_side": false
+   },
+   "ladder": [
+    {
+     "code": "supported_reverse_lunge",
+     "cue": "Hold a chair or wall, step back and lower gently, push back up. Alternate legs.",
+     "jump": false,
+     "level": 1,
+     "name": "Supported reverse lunge",
+     "per_side": false
+    },
+    {
+     "code": "reverse_lunge",
+     "cue": "Step back, lower the back knee gently, drive up through the front heel. Alternate legs.",
+     "jump": false,
+     "level": 2,
+     "name": "Reverse lunge",
+     "per_side": false
+    },
+    {
+     "code": "lateral_lunge",
+     "cue": "Step wide, sit back into one hip with the other leg straight. Alternate sides.",
+     "jump": false,
+     "level": 3,
+     "name": "Lateral lunge",
+     "per_side": false
+    },
+    {
+     "code": "step_up",
+     "cue": "Use a stair or sturdy step. Drive through the top foot, control the way down. Alternate legs.",
+     "jump": false,
+     "level": 4,
+     "name": "Step-up",
+     "per_side": false
+    },
+    {
+     "code": "deficit_reverse_lunge",
+     "cue": "Front foot on a low step, step back into a deeper lunge. Alternate legs.",
+     "jump": false,
+     "level": 5,
+     "name": "Deficit reverse lunge",
+     "per_side": false
+    },
+    {
+     "code": "step_up_knee_drive",
+     "cue": "Step up and drive the free knee to hip height, step down slowly. Alternate legs.",
+     "jump": false,
+     "level": 6,
+     "name": "Step-up with knee drive",
+     "per_side": false
+    }
+   ],
+   "level": 2,
+   "name": "Lunge",
+   "pattern": "lunge"
+  },
+  {
+   "exercise": {
+    "code": "bridge_march",
+    "cue": "Hold a bridge and lift one foot at a time without the hips dropping.",
+    "name": "Bridge march",
+    "per_side": false
+   },
+   "ladder": [
+    {
+     "code": "glute_bridge",
+     "cue": "Feet flat, squeeze your glutes to lift the hips, pause at the top.",
+     "jump": false,
+     "level": 1,
+     "name": "Glute bridge",
+     "per_side": false
+    },
+    {
+     "code": "bridge_march",
+     "cue": "Hold a bridge and lift one foot at a time without the hips dropping.",
+     "jump": false,
+     "level": 2,
+     "name": "Bridge march",
+     "per_side": false
+    },
+    {
+     "code": "single_leg_bridge",
+     "cue": "One foot down, other leg straight. Lift the hips without twisting.",
+     "jump": false,
+     "level": 3,
+     "name": "Single-leg bridge",
+     "per_side": true
+    },
+    {
+     "code": "hip_thrust",
+     "cue": "Shoulders on the sofa edge, feet flat, drive the hips up to a straight line.",
+     "jump": false,
+     "level": 4,
+     "name": "Hip thrust",
+     "per_side": false
+    },
+    {
+     "code": "single_leg_hip_thrust",
+     "cue": "Shoulders on the sofa, one foot down, drive up and pause at the top.",
+     "jump": false,
+     "level": 5,
+     "name": "Single-leg hip thrust",
+     "per_side": true
+    },
+    {
+     "code": "single_leg_rdl",
+     "cue": "Stand on one leg, hips back, reach toward the floor with a flat back, stand tall.",
+     "jump": false,
+     "level": 6,
+     "name": "Single-leg Romanian deadlift",
+     "per_side": true
+    }
+   ],
+   "level": 2,
+   "name": "Hips",
+   "pattern": "hinge"
+  },
+  {
+   "exercise": {
+    "code": "incline_pushup",
+    "cue": "Hands on a table or kitchen counter, body in one straight line.",
+    "name": "Incline push-up",
+    "per_side": false
+   },
+   "ladder": [
+    {
+     "code": "wall_pushup",
+     "cue": "Hands on a wall at shoulder height, body straight, chest to the wall.",
+     "jump": false,
+     "level": 1,
+     "name": "Wall push-up",
+     "per_side": false
+    },
+    {
+     "code": "incline_pushup",
+     "cue": "Hands on a table or kitchen counter, body in one straight line.",
+     "jump": false,
+     "level": 2,
+     "name": "Incline push-up",
+     "per_side": false
+    },
+    {
+     "code": "knee_pushup",
+     "cue": "On the floor from your knees, hips in line, chest to the floor.",
+     "jump": false,
+     "level": 3,
+     "name": "Knee push-up",
+     "per_side": false
+    },
+    {
+     "code": "pushup",
+     "cue": "Hands under the shoulders, body straight from head to heels, chest to the floor.",
+     "jump": false,
+     "level": 4,
+     "name": "Push-up",
+     "per_side": false
+    },
+    {
+     "code": "tempo_pushup",
+     "cue": "Three seconds down, a short pause, push up strong.",
+     "jump": false,
+     "level": 5,
+     "name": "Tempo push-up",
+     "per_side": false
+    },
+    {
+     "code": "decline_pushup",
+     "cue": "Feet on a chair or sofa, hands on the floor, body straight.",
+     "jump": false,
+     "level": 6,
+     "name": "Decline push-up",
+     "per_side": false
+    }
+   ],
+   "level": 2,
+   "name": "Push",
+   "pattern": "push"
+  },
+  {
+   "exercise": {
+    "code": "prone_pulldown",
+    "cue": "Face down, arms overhead, pull the elbows down to your ribs as if pulling a bar.",
+    "name": "Prone pulldown",
+    "per_side": false
+   },
+   "ladder": [
+    {
+     "code": "prone_yt",
+     "cue": "Lie face down, lift the arms into a Y, then a T, squeezing the shoulder blades.",
+     "jump": false,
+     "level": 1,
+     "name": "Prone Y-T raise",
+     "per_side": false
+    },
+    {
+     "code": "prone_pulldown",
+     "cue": "Face down, arms overhead, pull the elbows down to your ribs as if pulling a bar.",
+     "jump": false,
+     "level": 2,
+     "name": "Prone pulldown",
+     "per_side": false
+    },
+    {
+     "code": "reverse_snow_angel",
+     "cue": "Face down, chest slightly up, sweep the arms from hips to overhead and back.",
+     "jump": false,
+     "level": 3,
+     "name": "Reverse snow angel",
+     "per_side": false
+    },
+    {
+     "code": "doorframe_row",
+     "cue": "Hold both sides of a sturdy door frame, lean back, pull your chest to the frame.",
+     "jump": false,
+     "level": 4,
+     "name": "Doorframe row",
+     "per_side": false
+    },
+    {
+     "code": "single_arm_doorframe_row",
+     "cue": "One hand on a sturdy door frame, lean back and pull, keep the hips square.",
+     "jump": false,
+     "level": 5,
+     "name": "Single-arm doorframe row",
+     "per_side": true
+    },
+    {
+     "code": "table_row",
+     "cue": "Only under a sturdy table: lie beneath it, grip the edge, pull your chest up.",
+     "jump": false,
+     "level": 6,
+     "name": "Table row",
+     "per_side": false
+    }
+   ],
+   "level": 2,
+   "name": "Pull",
+   "pattern": "pull"
+  },
+  {
+   "exercise": {
+    "code": "kneeling_plank",
+    "cue": "Elbows under shoulders, knees down, body straight from head to knees.",
+    "name": "Kneeling plank",
+    "per_side": false
+   },
+   "ladder": [
+    {
+     "code": "dead_bug",
+     "cue": "Lower back pressed down, extend opposite arm and leg, breathe out.",
+     "jump": false,
+     "level": 1,
+     "name": "Dead bug",
+     "per_side": false
+    },
+    {
+     "code": "kneeling_plank",
+     "cue": "Elbows under shoulders, knees down, body straight from head to knees.",
+     "jump": false,
+     "level": 2,
+     "name": "Kneeling plank",
+     "per_side": false
+    },
+    {
+     "code": "plank",
+     "cue": "Elbows under shoulders, body in one line. Knees down if your form breaks.",
+     "jump": false,
+     "level": 3,
+     "name": "Plank",
+     "per_side": false
+    },
+    {
+     "code": "plank_shoulder_tap",
+     "cue": "High plank, feet wide, tap each shoulder without rocking the hips.",
+     "jump": false,
+     "level": 4,
+     "name": "Plank shoulder taps",
+     "per_side": false
+    },
+    {
+     "code": "bear_plank",
+     "cue": "On hands and toes, knees hovering an inch off the floor, back flat.",
+     "jump": false,
+     "level": 5,
+     "name": "Bear plank hold",
+     "per_side": false
+    },
+    {
+     "code": "hollow_hold",
+     "cue": "On your back, lower back glued down, arms and legs long and just off the floor.",
+     "jump": false,
+     "level": 6,
+     "name": "Hollow hold",
+     "per_side": false
+    }
+   ],
+   "level": 2,
+   "name": "Core",
+   "pattern": "core"
+  },
+  {
+   "exercise": {
+    "code": "knee_side_plank",
+    "cue": "Elbow under shoulder, knees bent and down, lift the hips.",
+    "name": "Knee side plank",
+    "per_side": true
+   },
+   "ladder": [
+    {
+     "code": "side_leg_raise",
+     "cue": "Lie on your side, lift the top leg slightly behind you, toes forward.",
+     "jump": false,
+     "level": 1,
+     "name": "Side-lying leg raise",
+     "per_side": true
+    },
+    {
+     "code": "knee_side_plank",
+     "cue": "Elbow under shoulder, knees bent and down, lift the hips.",
+     "jump": false,
+     "level": 2,
+     "name": "Knee side plank",
+     "per_side": true
+    },
+    {
+     "code": "side_plank",
+     "cue": "Elbow under shoulder, feet stacked, hips high.",
+     "jump": false,
+     "level": 3,
+     "name": "Side plank",
+     "per_side": true
+    },
+    {
+     "code": "side_plank_leg_lift",
+     "cue": "Hold a side plank and lift the top leg slowly.",
+     "jump": false,
+     "level": 4,
+     "name": "Side plank with leg lift",
+     "per_side": true
+    },
+    {
+     "code": "copenhagen_short",
+     "cue": "Side plank with the top knee resting on a chair, lift the bottom leg to meet it.",
+     "jump": false,
+     "level": 5,
+     "name": "Short Copenhagen plank",
+     "per_side": true
+    },
+    {
+     "code": "side_plank_reach",
+     "cue": "From a side plank, thread the top arm under your body and reach back up.",
+     "jump": false,
+     "level": 6,
+     "name": "Side plank reach-through",
+     "per_side": true
+    }
+   ],
+   "level": 2,
+   "name": "Side & hips",
+   "pattern": "side"
+  },
+  {
+   "exercise": {
+    "code": "slow_calf_raise",
+    "cue": "Rise for one second, lower for three. Hold a wall for balance.",
+    "name": "Slow calf raise",
+    "per_side": false
+   },
+   "ladder": [
+    {
+     "code": "supported_calf_raise",
+     "cue": "Hands on a wall, rise onto your toes and lower slowly.",
+     "jump": false,
+     "level": 1,
+     "name": "Supported calf raise",
+     "per_side": false
+    },
+    {
+     "code": "slow_calf_raise",
+     "cue": "Rise for one second, lower for three. Hold a wall for balance.",
+     "jump": false,
+     "level": 2,
+     "name": "Slow calf raise",
+     "per_side": false
+    },
+    {
+     "code": "single_leg_calf_raise",
+     "cue": "One foot at a time, full range, slow on the way down.",
+     "jump": false,
+     "level": 3,
+     "name": "Single-leg calf raise",
+     "per_side": true
+    },
+    {
+     "code": "single_leg_calf_pause",
+     "cue": "Pause for two seconds at the top of every rep.",
+     "jump": false,
+     "level": 4,
+     "name": "Single-leg calf raise with pause",
+     "per_side": true
+    },
+    {
+     "code": "step_calf_raise",
+     "cue": "Ball of one foot on a stair, heel sinks below the step, rise all the way up.",
+     "jump": false,
+     "level": 5,
+     "name": "Single-leg calf raise off a step",
+     "per_side": true
+    },
+    {
+     "code": "step_calf_slow",
+     "cue": "One foot on a stair edge, two-second pause at the top and the bottom.",
+     "jump": false,
+     "level": 6,
+     "name": "Slow calf raise off a step",
+     "per_side": true
+    }
+   ],
+   "level": 2,
+   "name": "Calves",
+   "pattern": "calf"
+  }
+ ],
+ "marathon": {
+  "can_switch_back": true,
+  "min_weeks": 8,
+  "race_date": "2027-07-17",
+  "weeks_to_race": 31
+ },
+ "next_session": {
+  "briefing": "Muscle is the engine that burns fuel even while you rest. Show up, do the rounds, go home stronger.",
+  "date": "2026-12-23",
+  "id": "a60cfc3c-e776-45af-b720-92638c24ad2f",
+  "instructions": "3-min warm-up \u00b7 rounds of 6 moves at 35 s on / 25 s off \u00b7 short cool-down. Moves: lunge, push, hips, pull, side & hips, core. Your exact exercises follow your current levels.",
+  "intensity": "strength",
+  "kind": "strength",
+  "phase": "forge",
+  "planet": "forge",
+  "routine": {
+   "block_week": 1,
+   "code": "forge_full_b",
+   "exercises": [
+    {
+     "code": "reverse_lunge",
+     "cue": "Step back, lower the back knee gently, drive up through the front heel. Alternate legs.",
+     "name": "Reverse lunge"
+    },
+    {
+     "code": "incline_pushup",
+     "cue": "Hands on a table or kitchen counter, body in one straight line.",
+     "name": "Incline push-up"
+    },
+    {
+     "code": "bridge_march",
+     "cue": "Hold a bridge and lift one foot at a time without the hips dropping.",
+     "name": "Bridge march"
+    },
+    {
+     "code": "prone_pulldown",
+     "cue": "Face down, arms overhead, pull the elbows down to your ribs as if pulling a bar.",
+     "name": "Prone pulldown"
+    },
+    {
+     "code": "knee_side_plank",
+     "cue": "Elbow under shoulder, knees bent and down, lift the hips.",
+     "name": "Knee side plank"
+    },
+    {
+     "code": "kneeling_plank",
+     "cue": "Elbows under shoulders, knees down, body straight from head to knees.",
+     "name": "Kneeling plank"
+    }
+   ],
+   "kind": "strength",
+   "leader": "brakka",
+   "level": 2,
+   "minutes": 27,
+   "moves": [
+    {
+     "code": "reverse_lunge",
+     "cue": "Step back, lower the back knee gently, drive up through the front heel. Alternate legs.",
+     "level": 2,
+     "name": "Reverse lunge",
+     "pattern": "lunge"
+    },
+    {
+     "code": "incline_pushup",
+     "cue": "Hands on a table or kitchen counter, body in one straight line.",
+     "level": 2,
+     "name": "Incline push-up",
+     "pattern": "push"
+    },
+    {
+     "code": "bridge_march",
+     "cue": "Hold a bridge and lift one foot at a time without the hips dropping.",
+     "level": 2,
+     "name": "Bridge march",
+     "pattern": "hinge"
+    },
+    {
+     "code": "prone_pulldown",
+     "cue": "Face down, arms overhead, pull the elbows down to your ribs as if pulling a bar.",
+     "level": 2,
+     "name": "Prone pulldown",
+     "pattern": "pull"
+    },
+    {
+     "code": "knee_side_plank",
+     "cue": "Elbow under shoulder, knees bent and down, lift the hips.",
+     "level": 2,
+     "name": "Knee side plank",
+     "pattern": "side"
+    },
+    {
+     "code": "kneeling_plank",
+     "cue": "Elbows under shoulders, knees down, body straight from head to knees.",
+     "level": 2,
+     "name": "Kneeling plank",
+     "pattern": "core"
+    }
+   ],
+   "name": "Forge: Full body B",
+   "program": "forge",
+   "rest_sec": 25,
+   "rounds": 3,
+   "short": "Full body B",
+   "summary": "Lunges, push, hips, pull, side and core: single-leg work and stability.",
+   "work_sec": 35
+  },
+  "run": null,
+  "status": "upcoming",
+  "structure": {
+   "block": 1,
+   "block_week": 1,
+   "routine": "forge_full_b",
+   "type": "forge"
+  },
+  "target_distance_km": null,
+  "target_duration_sec": 1800,
+  "title": "Forge: Full body B",
+  "week_index": 1,
+  "xp": 60
+ },
+ "next_trial": {
+  "briefing": "The monthly trial. Whatever the numbers say, they set next month's work at exactly the right level.",
+  "date": "2026-12-21",
+  "id": "2e333b2b-5c58-4ac2-8877-818411a9f408",
+  "instructions": "About 15 minutes: push-ups to form failure, squats for 60 s, a plank hold and a 3-minute step test with a pulse check. Your results set your levels for the next block.",
+  "intensity": "test",
+  "kind": "trial",
+  "phase": "forge",
+  "planet": "forge",
+  "run": null,
+  "status": "upcoming",
+  "structure": {
+   "baseline": true,
+   "block": 1,
+   "type": "trial"
+  },
+  "target_distance_km": null,
+  "target_duration_sec": 900,
+  "title": "Baseline Trial",
+  "week_index": 1,
+  "xp": 100
+ },
+ "options": {
+  "days": [
+   2,
+   3,
+   4,
+   5
+  ],
+  "max_weekly": 6,
+  "minutes": [
+   20,
+   30,
+   40
+  ],
+  "runs": [
+   0,
+   1,
+   2,
+   3
+  ]
+ },
+ "routines": [
+  {
+   "block_week": 1,
+   "code": "forge_full_a",
+   "exercises": [
+    {
+     "code": "bw_squat",
+     "cue": "Sit back as if onto a chair, chest up, knees tracking over your toes.",
+     "name": "Bodyweight squat"
+    },
+    {
+     "code": "incline_pushup",
+     "cue": "Hands on a table or kitchen counter, body in one straight line.",
+     "name": "Incline push-up"
+    },
+    {
+     "code": "bridge_march",
+     "cue": "Hold a bridge and lift one foot at a time without the hips dropping.",
+     "name": "Bridge march"
+    },
+    {
+     "code": "prone_pulldown",
+     "cue": "Face down, arms overhead, pull the elbows down to your ribs as if pulling a bar.",
+     "name": "Prone pulldown"
+    },
+    {
+     "code": "kneeling_plank",
+     "cue": "Elbows under shoulders, knees down, body straight from head to knees.",
+     "name": "Kneeling plank"
+    },
+    {
+     "code": "slow_calf_raise",
+     "cue": "Rise for one second, lower for three. Hold a wall for balance.",
+     "name": "Slow calf raise"
+    }
+   ],
+   "kind": "strength",
+   "leader": "brakka",
+   "level": 2,
+   "minutes": 32,
+   "moves": [
+    {
+     "code": "bw_squat",
+     "cue": "Sit back as if onto a chair, chest up, knees tracking over your toes.",
+     "level": 2,
+     "name": "Bodyweight squat",
+     "pattern": "squat"
+    },
+    {
+     "code": "incline_pushup",
+     "cue": "Hands on a table or kitchen counter, body in one straight line.",
+     "level": 2,
+     "name": "Incline push-up",
+     "pattern": "push"
+    },
+    {
+     "code": "bridge_march",
+     "cue": "Hold a bridge and lift one foot at a time without the hips dropping.",
+     "level": 2,
+     "name": "Bridge march",
+     "pattern": "hinge"
+    },
+    {
+     "code": "prone_pulldown",
+     "cue": "Face down, arms overhead, pull the elbows down to your ribs as if pulling a bar.",
+     "level": 2,
+     "name": "Prone pulldown",
+     "pattern": "pull"
+    },
+    {
+     "code": "kneeling_plank",
+     "cue": "Elbows under shoulders, knees down, body straight from head to knees.",
+     "level": 2,
+     "name": "Kneeling plank",
+     "pattern": "core"
+    },
+    {
+     "code": "slow_calf_raise",
+     "cue": "Rise for one second, lower for three. Hold a wall for balance.",
+     "level": 2,
+     "name": "Slow calf raise",
+     "pattern": "calf"
+    }
+   ],
+   "name": "Forge: Full body A",
+   "program": "forge",
+   "rest_sec": 25,
+   "rounds": 4,
+   "short": "Full body A",
+   "summary": "Squat, push, hips, pull, core and calves: the whole hull in one session.",
+   "work_sec": 35
+  },
+  {
+   "block_week": 1,
+   "code": "forge_full_b",
+   "exercises": [
+    {
+     "code": "reverse_lunge",
+     "cue": "Step back, lower the back knee gently, drive up through the front heel. Alternate legs.",
+     "name": "Reverse lunge"
+    },
+    {
+     "code": "incline_pushup",
+     "cue": "Hands on a table or kitchen counter, body in one straight line.",
+     "name": "Incline push-up"
+    },
+    {
+     "code": "bridge_march",
+     "cue": "Hold a bridge and lift one foot at a time without the hips dropping.",
+     "name": "Bridge march"
+    },
+    {
+     "code": "prone_pulldown",
+     "cue": "Face down, arms overhead, pull the elbows down to your ribs as if pulling a bar.",
+     "name": "Prone pulldown"
+    },
+    {
+     "code": "knee_side_plank",
+     "cue": "Elbow under shoulder, knees bent and down, lift the hips.",
+     "name": "Knee side plank"
+    },
+    {
+     "code": "kneeling_plank",
+     "cue": "Elbows under shoulders, knees down, body straight from head to knees.",
+     "name": "Kneeling plank"
+    }
+   ],
+   "kind": "strength",
+   "leader": "brakka",
+   "level": 2,
+   "minutes": 27,
+   "moves": [
+    {
+     "code": "reverse_lunge",
+     "cue": "Step back, lower the back knee gently, drive up through the front heel. Alternate legs.",
+     "level": 2,
+     "name": "Reverse lunge",
+     "pattern": "lunge"
+    },
+    {
+     "code": "incline_pushup",
+     "cue": "Hands on a table or kitchen counter, body in one straight line.",
+     "level": 2,
+     "name": "Incline push-up",
+     "pattern": "push"
+    },
+    {
+     "code": "bridge_march",
+     "cue": "Hold a bridge and lift one foot at a time without the hips dropping.",
+     "level": 2,
+     "name": "Bridge march",
+     "pattern": "hinge"
+    },
+    {
+     "code": "prone_pulldown",
+     "cue": "Face down, arms overhead, pull the elbows down to your ribs as if pulling a bar.",
+     "level": 2,
+     "name": "Prone pulldown",
+     "pattern": "pull"
+    },
+    {
+     "code": "knee_side_plank",
+     "cue": "Elbow under shoulder, knees bent and down, lift the hips.",
+     "level": 2,
+     "name": "Knee side plank",
+     "pattern": "side"
+    },
+    {
+     "code": "kneeling_plank",
+     "cue": "Elbows under shoulders, knees down, body straight from head to knees.",
+     "level": 2,
+     "name": "Kneeling plank",
+     "pattern": "core"
+    }
+   ],
+   "name": "Forge: Full body B",
+   "program": "forge",
+   "rest_sec": 25,
+   "rounds": 3,
+   "short": "Full body B",
+   "summary": "Lunges, push, hips, pull, side and core: single-leg work and stability.",
+   "work_sec": 35
+  },
+  {
+   "block_week": 1,
+   "code": "forge_upper",
+   "exercises": [
+    {
+     "code": "incline_pushup",
+     "cue": "Hands on a table or kitchen counter, body in one straight line.",
+     "name": "Incline push-up"
+    },
+    {
+     "code": "prone_pulldown",
+     "cue": "Face down, arms overhead, pull the elbows down to your ribs as if pulling a bar.",
+     "name": "Prone pulldown"
+    },
+    {
+     "code": "kneeling_plank",
+     "cue": "Elbows under shoulders, knees down, body straight from head to knees.",
+     "name": "Kneeling plank"
+    },
+    {
+     "code": "knee_side_plank",
+     "cue": "Elbow under shoulder, knees bent and down, lift the hips.",
+     "name": "Knee side plank"
+    },
+    {
+     "code": "wall_pushup",
+     "cue": "Hands on a wall at shoulder height, body straight, chest to the wall.",
+     "name": "Wall push-up"
+    },
+    {
+     "code": "prone_yt",
+     "cue": "Lie face down, lift the arms into a Y, then a T, squeezing the shoulder blades.",
+     "name": "Prone Y-T raise"
+    }
+   ],
+   "kind": "strength",
+   "leader": "brakka",
+   "level": 2,
+   "minutes": 27,
+   "moves": [
+    {
+     "code": "incline_pushup",
+     "cue": "Hands on a table or kitchen counter, body in one straight line.",
+     "level": 2,
+     "name": "Incline push-up",
+     "pattern": "push"
+    },
+    {
+     "code": "prone_pulldown",
+     "cue": "Face down, arms overhead, pull the elbows down to your ribs as if pulling a bar.",
+     "level": 2,
+     "name": "Prone pulldown",
+     "pattern": "pull"
+    },
+    {
+     "code": "kneeling_plank",
+     "cue": "Elbows under shoulders, knees down, body straight from head to knees.",
+     "level": 2,
+     "name": "Kneeling plank",
+     "pattern": "core"
+    },
+    {
+     "code": "knee_side_plank",
+     "cue": "Elbow under shoulder, knees bent and down, lift the hips.",
+     "level": 2,
+     "name": "Knee side plank",
+     "pattern": "side"
+    },
+    {
+     "code": "wall_pushup",
+     "cue": "Hands on a wall at shoulder height, body straight, chest to the wall.",
+     "level": 1,
+     "name": "Wall push-up",
+     "pattern": "push"
+    },
+    {
+     "code": "prone_yt",
+     "cue": "Lie face down, lift the arms into a Y, then a T, squeezing the shoulder blades.",
+     "level": 1,
+     "name": "Prone Y-T raise",
+     "pattern": "pull"
+    }
+   ],
+   "name": "Forge: Upper body & core",
+   "program": "forge",
+   "rest_sec": 25,
+   "rounds": 3,
+   "short": "Upper & core",
+   "summary": "Push and pull twice over, with core and side work in between.",
+   "work_sec": 35
+  },
+  {
+   "block_week": 1,
+   "code": "forge_lower",
+   "exercises": [
+    {
+     "code": "bw_squat",
+     "cue": "Sit back as if onto a chair, chest up, knees tracking over your toes.",
+     "name": "Bodyweight squat"
+    },
+    {
+     "code": "reverse_lunge",
+     "cue": "Step back, lower the back knee gently, drive up through the front heel. Alternate legs.",
+     "name": "Reverse lunge"
+    },
+    {
+     "code": "bridge_march",
+     "cue": "Hold a bridge and lift one foot at a time without the hips dropping.",
+     "name": "Bridge march"
+    },
+    {
+     "code": "slow_calf_raise",
+     "cue": "Rise for one second, lower for three. Hold a wall for balance.",
+     "name": "Slow calf raise"
+    },
+    {
+     "code": "knee_side_plank",
+     "cue": "Elbow under shoulder, knees bent and down, lift the hips.",
+     "name": "Knee side plank"
+    },
+    {
+     "code": "sit_to_stand",
+     "cue": "Sit down onto a chair and stand straight back up, hands off your knees.",
+     "name": "Sit-to-stand"
+    }
+   ],
+   "kind": "strength",
+   "leader": "brakka",
+   "level": 2,
+   "minutes": 27,
+   "moves": [
+    {
+     "code": "bw_squat",
+     "cue": "Sit back as if onto a chair, chest up, knees tracking over your toes.",
+     "level": 2,
+     "name": "Bodyweight squat",
+     "pattern": "squat"
+    },
+    {
+     "code": "reverse_lunge",
+     "cue": "Step back, lower the back knee gently, drive up through the front heel. Alternate legs.",
+     "level": 2,
+     "name": "Reverse lunge",
+     "pattern": "lunge"
+    },
+    {
+     "code": "bridge_march",
+     "cue": "Hold a bridge and lift one foot at a time without the hips dropping.",
+     "level": 2,
+     "name": "Bridge march",
+     "pattern": "hinge"
+    },
+    {
+     "code": "slow_calf_raise",
+     "cue": "Rise for one second, lower for three. Hold a wall for balance.",
+     "level": 2,
+     "name": "Slow calf raise",
+     "pattern": "calf"
+    },
+    {
+     "code": "knee_side_plank",
+     "cue": "Elbow under shoulder, knees bent and down, lift the hips.",
+     "level": 2,
+     "name": "Knee side plank",
+     "pattern": "side"
+    },
+    {
+     "code": "sit_to_stand",
+     "cue": "Sit down onto a chair and stand straight back up, hands off your knees.",
+     "level": 1,
+     "name": "Sit-to-stand",
+     "pattern": "squat"
+    }
+   ],
+   "name": "Forge: Lower body",
+   "program": "forge",
+   "rest_sec": 25,
+   "rounds": 3,
+   "short": "Lower body",
+   "summary": "Squats, lunges, hips, calves and side work for strong running legs.",
+   "work_sec": 35
+  },
+  {
+   "block_week": 1,
+   "code": "forge_core",
+   "exercises": [
+    {
+     "code": "kneeling_plank",
+     "cue": "Elbows under shoulders, knees down, body straight from head to knees.",
+     "name": "Kneeling plank"
+    },
+    {
+     "code": "knee_side_plank",
+     "cue": "Elbow under shoulder, knees bent and down, lift the hips.",
+     "name": "Knee side plank"
+    },
+    {
+     "code": "bridge_march",
+     "cue": "Hold a bridge and lift one foot at a time without the hips dropping.",
+     "name": "Bridge march"
+    },
+    {
+     "code": "prone_pulldown",
+     "cue": "Face down, arms overhead, pull the elbows down to your ribs as if pulling a bar.",
+     "name": "Prone pulldown"
+    },
+    {
+     "code": "dead_bug",
+     "cue": "Lower back pressed down, extend opposite arm and leg, breathe out.",
+     "name": "Dead bug"
+    },
+    {
+     "code": "side_leg_raise",
+     "cue": "Lie on your side, lift the top leg slightly behind you, toes forward.",
+     "name": "Side-lying leg raise"
+    }
+   ],
+   "kind": "strength",
+   "leader": "brakka",
+   "level": 2,
+   "minutes": 29,
+   "moves": [
+    {
+     "code": "kneeling_plank",
+     "cue": "Elbows under shoulders, knees down, body straight from head to knees.",
+     "level": 2,
+     "name": "Kneeling plank",
+     "pattern": "core"
+    },
+    {
+     "code": "knee_side_plank",
+     "cue": "Elbow under shoulder, knees bent and down, lift the hips.",
+     "level": 2,
+     "name": "Knee side plank",
+     "pattern": "side"
+    },
+    {
+     "code": "bridge_march",
+     "cue": "Hold a bridge and lift one foot at a time without the hips dropping.",
+     "level": 2,
+     "name": "Bridge march",
+     "pattern": "hinge"
+    },
+    {
+     "code": "prone_pulldown",
+     "cue": "Face down, arms overhead, pull the elbows down to your ribs as if pulling a bar.",
+     "level": 2,
+     "name": "Prone pulldown",
+     "pattern": "pull"
+    },
+    {
+     "code": "dead_bug",
+     "cue": "Lower back pressed down, extend opposite arm and leg, breathe out.",
+     "level": 1,
+     "name": "Dead bug",
+     "pattern": "core"
+    },
+    {
+     "code": "side_leg_raise",
+     "cue": "Lie on your side, lift the top leg slightly behind you, toes forward.",
+     "level": 1,
+     "name": "Side-lying leg raise",
+     "pattern": "side"
+    }
+   ],
+   "name": "Forge: Core & posture",
+   "program": "forge",
+   "rest_sec": 25,
+   "rounds": 3,
+   "short": "Core & posture",
+   "summary": "Core, sides, hips and upper back: the muscles that hold your posture together.",
+   "work_sec": 35
+  }
+ ],
+ "settings": {
+  "days": 3,
+  "jumps": false,
+  "minutes": 30,
+  "runs": 2
+ },
+ "station": {
+  "ally": "brakka",
+  "biome": "Hidden rebel foundry",
+  "boss": "The Monthly Trial",
+  "boss_code": "",
+  "code": "forge",
+  "color": "#ff9a52",
+  "lore": "A foundry carved into an asteroid where the Rebellion rebuilds its pilots. Forgemaster Brakka Vey trains recruits with nothing but their own bodyweight: steady sessions, honest trials, a little stronger every month.",
+  "name": "The Forge",
+  "phase": "forge"
+ },
+ "today": "2026-12-19",
+ "trial_protocol": {
+  "pushup_variants": [
+   {
+    "code": "wall",
+    "name": "Wall push-ups"
+   },
+   {
+    "code": "incline",
+    "name": "Incline push-ups"
+   },
+   {
+    "code": "knee",
+    "name": "Knee push-ups"
+   },
+   {
+    "code": "full",
+    "name": "Full push-ups"
+   }
+  ],
+  "step_test_bpm": 96,
+  "steps": [
+   {
+    "cue": "March in place, arm circles, hip circles and a few easy squats.",
+    "name": "Warm-up",
+    "seconds": 180,
+    "test": null,
+    "type": "warmup"
+   },
+   {
+    "cue": "Pick the hardest push-up you can do with good form and count clean reps until your form breaks.",
+    "name": "Push-up test",
+    "seconds": null,
+    "test": "pushups",
+    "type": "test"
+   },
+   {
+    "cue": "Shake out the arms and breathe.",
+    "name": "Rest",
+    "seconds": 90,
+    "test": null,
+    "type": "rest"
+   },
+   {
+    "cue": "As many full bodyweight squats as you can in 60 seconds. Thighs to about level, stand tall each rep.",
+    "name": "Squat test",
+    "seconds": 60,
+    "test": "squats",
+    "type": "test"
+   },
+   {
+    "cue": "Walk around, breathe.",
+    "name": "Rest",
+    "seconds": 90,
+    "test": null,
+    "type": "rest"
+   },
+   {
+    "cue": "Elbows under shoulders, body in one line. Hold for as long as your form stays perfect.",
+    "name": "Plank hold",
+    "seconds": null,
+    "test": "plank",
+    "type": "test"
+   },
+   {
+    "cue": "Stand up and get your step ready.",
+    "name": "Rest",
+    "seconds": 60,
+    "test": null,
+    "type": "rest"
+   },
+   {
+    "cue": "Step up and down on a stair to the beat: up, up, down, down. Keep going for three minutes.",
+    "name": "Step test",
+    "seconds": 180,
+    "test": "step",
+    "type": "test"
+   },
+   {
+    "cue": "Sit down straight away. Find your pulse at the wrist or neck and count the beats for 15 seconds.",
+    "name": "Recovery pulse",
+    "seconds": 15,
+    "test": "pulse",
+    "type": "test"
+   }
+  ]
+ },
+ "trials": [],
+ "week": {
+  "missions": [],
+  "sessions_done": 0,
+  "sessions_planned": 0,
+  "start": "2026-12-14"
+ }
+}

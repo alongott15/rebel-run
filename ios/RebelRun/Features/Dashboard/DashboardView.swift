@@ -41,7 +41,15 @@ struct DashboardView: View {
             .padding(.top, 4)
 
             if let plan = d.plan {
-                todayCard(d, plan: plan, units: units)
+                let forgeToday = d.todayMissions.filter { $0.isForge && $0.status != "skipped" }
+                ForEach(forgeToday) { m in
+                    ForgeMissionCard(mission: m,
+                                     routine: d.sessionSuggestion?.workoutId == m.id ? d.sessionSuggestion?.routine : nil,
+                                     today: d.today)
+                }
+                if forgeToday.isEmpty || d.todayMissions.contains(where: \.isRun) {
+                    todayCard(d, plan: plan, units: units)
+                }
             } else {
                 VStack(alignment: .leading, spacing: 10) {
                     Text("No flight plan").font(AppFont.display(20)).foregroundStyle(Theme.text)
@@ -57,9 +65,16 @@ struct DashboardView: View {
 
             MedBayCard(recovery: d.recovery) { showScan = true }
 
+            if d.isBodyweightFocus || d.steps != nil { StepsDashCard(card: d.steps, today: d.today) }
+
             if let bodyCard = d.body { BodyDashCard(card: bodyCard) }
 
-            if let suggestion = d.sessionSuggestion { SessionSuggestionCard(suggestion: suggestion) }
+            if let suggestion = d.sessionSuggestion,
+               !d.todayMissions.contains(where: { $0.isForge && $0.id == suggestion.workoutId }) {
+                SessionSuggestionCard(suggestion: suggestion)
+            }
+
+            if !d.isBodyweightFocus { ForgeTeaserCard() }
 
             rankCard(d.game)
 
@@ -81,8 +96,13 @@ struct DashboardView: View {
                         Image(systemName: "seal.fill").foregroundStyle(Theme.gold).font(.system(size: 16))
                         Text("\(d.game.credits.balance)").font(AppFont.display(28)).foregroundStyle(Theme.text)
                     }
-                    Button("Visit hangar") { app.selectedTab = .galaxy }
-                        .font(AppFont.body(12, .semibold))
+                    if app.bodyweightFocus {
+                        NavigationLink("Visit hangar") { GalaxyView() }
+                            .font(AppFont.body(12, .semibold))
+                    } else {
+                        Button("Visit hangar") { app.selectedTab = .galaxy }
+                            .font(AppFont.body(12, .semibold))
+                    }
                 }
                 .holo(padding: 14)
             }
@@ -90,11 +110,11 @@ struct DashboardView: View {
             HeatGauge(heat: d.game.heat, units: units).holo()
 
             if let plan = d.plan {
-                Button { app.selectedTab = .galaxy } label: {
+                Button { app.selectedTab = plan.planet.code == "forge" && app.bodyweightFocus ? .forge : .galaxy } label: {
                     HStack(spacing: 14) {
                         PlanetView(code: plan.planet.code, size: 64)
                         VStack(alignment: .leading, spacing: 4) {
-                            Kicker("Current world · \(Fmt.phaseName(plan.phase))")
+                            Kicker(plan.planet.code == "forge" ? "Bodyweight program · \(plan.planet.biome)" : "Current world · \(Fmt.phaseName(plan.phase))")
                             Text(plan.planet.name).font(AppFont.display(20)).foregroundStyle(Color(hex: plan.planet.color))
                             Text(plan.planet.lore).font(AppFont.body(13)).foregroundStyle(Theme.textDim).lineLimit(2)
                         }
@@ -120,12 +140,17 @@ struct DashboardView: View {
 
     @ViewBuilder
     private func todayCard(_ d: Dashboard, plan: DashPlan, units: Units) -> some View {
-        let today = d.todayMissions.first(where: \.isRun) ?? d.todayMissions.first
+        let bodyweight = d.isBodyweightFocus
+        let today = d.todayMissions.first(where: \.isRun) ?? d.todayMissions.first(where: { !$0.isForge })
         VStack(alignment: .leading, spacing: 12) {
             HStack {
-                Kicker(plan.daysToRace > 0 ? "\(plan.daysToRace) days to \(plan.raceName ?? "race day")" : "Race day", color: Theme.gold)
+                if bodyweight {
+                    Kicker("The Forge · bodyweight first", color: Color(hex: "#ff9a52"))
+                } else {
+                    Kicker(plan.daysToRace > 0 ? "\(plan.daysToRace) days to \(plan.raceName ?? "race day")" : "Race day", color: Theme.gold)
+                }
                 Spacer()
-                Chip(text: "Week \(plan.weekIndex + 1)/\(plan.weeks)", color: Theme.blade(app.blade))
+                if !bodyweight { Chip(text: "Week \(plan.weekIndex + 1)/\(plan.weeks)", color: Theme.blade(app.blade)) }
             }
             if let m = today {
                 NavigationLink { MissionDetailView(missionId: m.id, initial: m) } label: {
@@ -144,8 +169,12 @@ struct DashboardView: View {
                     Label("Mission complete", systemImage: "checkmark.seal.fill").font(AppFont.display(16)).foregroundStyle(Theme.ok)
                 }
             } else {
-                Text("Med-bay day").font(AppFont.display(24)).foregroundStyle(Theme.text)
-                Text("Rest is part of the plan. Your legs rebuild stronger today.").font(AppFont.body(15)).foregroundStyle(Theme.textDim)
+                Text(bodyweight ? "Rest day" : "Med-bay day").font(AppFont.display(24)).foregroundStyle(Theme.text)
+                Text(bodyweight
+                     ? "No session today. Muscles grow on rest days: get your steps in, stretch, hydrate, sleep."
+                     : "Rest is part of the plan. Your legs rebuild stronger today.")
+                    .font(AppFont.body(15)).foregroundStyle(Theme.textDim)
+                    .fixedSize(horizontal: false, vertical: true)
                 if let next = d.nextMission {
                     NavigationLink { MissionDetailView(missionId: next.id, initial: next) } label: {
                         MissionRow(mission: next, units: units, today: d.today).holo(padding: 12)
@@ -177,19 +206,34 @@ struct DashboardView: View {
     }
 
     private func weekCard(_ d: Dashboard, units: Units) -> some View {
-        VStack(alignment: .leading, spacing: 12) {
+        let bodyweight = d.isBodyweightFocus
+        let forgeDone = d.week.forgeDone ?? 0, forgePlanned = d.week.forgePlanned ?? 0
+        let runsDone = d.week.missions.filter { $0.isRun && $0.isDone }.count
+        return VStack(alignment: .leading, spacing: 12) {
             HStack {
                 Text("This week").font(AppFont.display(18)).foregroundStyle(Theme.text)
                 Spacer()
-                Text("\(Fmt.dist(d.week.kmDone, units)) / \(Fmt.dist(d.week.kmPlanned, units)) \(Fmt.unit(units))")
-                    .font(AppFont.display(15)).foregroundStyle(Theme.textDim).monospacedDigit()
+                if bodyweight {
+                    Text("\(forgeDone + runsDone)/\(forgePlanned + d.week.runMissions) missions")
+                        .font(AppFont.display(15)).foregroundStyle(Theme.textDim).monospacedDigit()
+                } else {
+                    Text("\(Fmt.dist(d.week.kmDone, units)) / \(Fmt.dist(d.week.kmPlanned, units)) \(Fmt.unit(units))")
+                        .font(AppFont.display(15)).foregroundStyle(Theme.textDim).monospacedDigit()
+                }
             }
-            BladeBar(value: d.week.kmPlanned > 0 ? d.week.kmDone / d.week.kmPlanned : 0)
+            if bodyweight {
+                let total = forgePlanned + d.week.runMissions
+                BladeBar(value: total > 0 ? Double(forgeDone + runsDone) / Double(total) : 0, color: Color(hex: "#ff9a52"))
+                Text("\(forgeDone) / \(forgePlanned) Forge · \(runsDone) / \(d.week.runMissions) runs")
+                    .font(AppFont.body(12)).foregroundStyle(Theme.textFaint)
+            } else {
+                BladeBar(value: d.week.kmPlanned > 0 ? d.week.kmDone / d.week.kmPlanned : 0)
+            }
             HStack(spacing: 6) {
                 ForEach(0..<7, id: \.self) { i in
                     let date = Fmt.addDays(d.week.start, i)
                     let ms = d.week.missions.filter { $0.date == date }
-                    let m = ms.first(where: \.isRun) ?? ms.first
+                    let m = ms.first(where: \.isForge) ?? ms.first(where: \.isRun) ?? ms.first
                     VStack(spacing: 6) {
                         Text(String(Fmt.dayNames[i].prefix(1))).font(AppFont.display(12, .semibold))
                             .foregroundStyle(date == d.today ? Theme.gold : Theme.textFaint)

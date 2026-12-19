@@ -8,19 +8,21 @@ final class AppTourUITests: XCTestCase {
 
     override func setUpWithError() throws {
         continueAfterFailure = false
-        let reachable: Bool = {
-            let sem = DispatchSemaphore(value: 0)
-            var ok = false
-            var req = URLRequest(url: URL(string: "http://localhost:5000/api/auth/config")!)
-            req.timeoutInterval = 3
-            URLSession.shared.dataTask(with: req) { _, resp, _ in
-                ok = (resp as? HTTPURLResponse)?.statusCode == 200
-                sem.signal()
-            }.resume()
-            _ = sem.wait(timeout: .now() + 5)
-            return ok
-        }()
-        try XCTSkipUnless(reachable, "No local Rebel Run server — skipping the UI tour")
+        // CI sets REBELRUN_TOUR=1 (via TEST_RUNNER_REBELRUN_TOUR): there the tour must run, never skip.
+        let required = ProcessInfo.processInfo.environment["REBELRUN_TOUR"] == "1"
+        var reachable = false
+        // A freshly booted simulator can be slow over its first requests, so keep trying for a while on CI.
+        for _ in 0..<(required ? 12 : 1) where !reachable {
+            reachable = Self.serverAnswers()
+            if !reachable && required { Thread.sleep(forTimeInterval: 2) }
+        }
+        guard reachable else {
+            if required {
+                throw NSError(domain: "AppTour", code: 1,
+                              userInfo: [NSLocalizedDescriptionKey: "No Rebel Run server answered at localhost:5000"])
+            }
+            throw XCTSkip("No local Rebel Run server — skipping the UI tour")
+        }
         app = XCUIApplication()
         addUIInterruptionMonitor(withDescription: "System alerts") { alert in
             for label in ["Allow While Using App", "Allow Once", "Allow", "OK", "Not Now", "Don’t Allow"] where alert.buttons[label].exists {
@@ -31,6 +33,19 @@ final class AppTourUITests: XCTestCase {
         }
         app.launchArguments += ["-uiTesting"]
         app.launch()
+    }
+
+    private static func serverAnswers() -> Bool {
+        let sem = DispatchSemaphore(value: 0)
+        var ok = false
+        var req = URLRequest(url: URL(string: "http://localhost:5000/api/auth/config")!)
+        req.timeoutInterval = 8
+        URLSession.shared.dataTask(with: req) { _, resp, _ in
+            ok = (resp as? HTTPURLResponse)?.statusCode == 200
+            sem.signal()
+        }.resume()
+        _ = sem.wait(timeout: .now() + 10)
+        return ok
     }
 
     private func snap(_ name: String) {

@@ -75,6 +75,8 @@ jobs:
 
       - name: Build & test (unit tests + UI tour)
         working-directory: ios
+        env:
+          TEST_RUNNER_REBELRUN_TOUR: "1"   # the tour must run here, not skip
         run: |
           set -o pipefail
           mkdir -p build

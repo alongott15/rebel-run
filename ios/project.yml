@@ -61,10 +61,11 @@ targets:
           - Exo2_700Bold.ttf
         NSLocationWhenInUseUsageDescription: Rebel Run uses your location to measure distance, pace and route while you run.
         NSLocationAlwaysAndWhenInUseUsageDescription: Rebel Run keeps tracking your run when the screen is locked, and only during a run.
-        NSHealthShareUsageDescription: Rebel Run can import runs you recorded with Apple Watch or other apps, body weight from smart scales if you turn on weight sync, and your daily step count if you turn on step sync.
-        NSHealthUpdateUsageDescription: Rebel Run saves your runs, distance and route to Apple Health, and the weigh-ins you log if you turn on weight sync.
+        NSHealthShareUsageDescription: Rebel Run can import runs you recorded with Apple Watch or other apps, body weight from smart scales if you turn on weight sync, your daily step count if you turn on step sync, and last night's sleep to suggest your med-bay sleep rating if you turn on sleep prefill.
+        NSHealthUpdateUsageDescription: Rebel Run saves your runs (with distance and route), your strength and mobility sessions and fitness trials to Apple Health, and the weigh-ins you log if you turn on weight sync.
         NSFaceIDUsageDescription: Use Face ID to unlock Rebel Run.
         NSSupportsLiveActivities: true
+        RebelRunAppGroup: group.$(REBELRUN_BUNDLE_ID)
         LSApplicationQueriesSchemes: [spotify]
         CFBundleURLTypes:
           - CFBundleURLName: run.rebel.callback
@@ -88,12 +89,14 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: $(REBELRUN_BUNDLE_ID).widgets
         PRODUCT_NAME: RebelRunWidgets
         SKIP_INSTALL: YES
+        CODE_SIGN_ENTITLEMENTS: RebelRunWidgets/RebelRunWidgets.entitlements
     info:
       path: RebelRunWidgets/Info.plist
       properties:
         CFBundleDisplayName: Rebel Run
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        RebelRunAppGroup: group.$(REBELRUN_BUNDLE_ID)
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
     dependencies:

@@ -214,6 +214,26 @@ final class AppTourUITests: XCTestCase {
         pause(1.5)
         snap("settings")
 
+        // Heat-aware run timing: pick a city (live geocoding on CI; carry on if the weather service is unreachable)
+        let timing = app.buttons["runTimingRow"]
+        for _ in 0..<6 where timing.exists && !timing.isHittable { app.swipeUp(); pause(0.5) }
+        if timing.exists && timing.isHittable {
+            timing.tap()
+            let search = app.textFields["citySearch"]
+            if search.waitForExistence(timeout: 10) {
+                type("Tel Aviv", into: search)
+                let option = app.buttons["cityOption"].firstMatch
+                if option.waitForExistence(timeout: 20) {
+                    pause(1)
+                    snap("run-timing-city")
+                    option.tap()
+                    pause(2)
+                } else {
+                    app.navigationBars.buttons.firstMatch.tap()
+                }
+            }
+        }
+
         // Weight journey: opt in from Settings
         let what = app.buttons["What is it?"]
         for _ in 0..<6 where !what.isHittable { app.swipeUp(); pause(0.5) }

@@ -49,6 +49,7 @@ struct Profile: Codable, Hashable {
     var bodyEnabled: Bool?
     var bodyDisplay: String?
     var trainingFocus: String?
+    var weatherCity: String?
     var isBodyweightFocus: Bool { trainingFocus == "bodyweight" }
 }
 
@@ -267,6 +268,8 @@ struct Dashboard: Codable, Hashable {
     var sessionSuggestion: SessionSuggestion?
     var focus: String?
     var steps: StepsCard?
+    var report: ReportTeaser?
+    var weather: WeatherCity?
     var isBodyweightFocus: Bool { focus == "bodyweight" }
 }
 
@@ -760,4 +763,123 @@ struct StepsCard: Codable, Hashable {
     var week: StepsWeek
     var streak: Streak
     var average7: Int?
+}
+
+
+// MARK: Weekly mission report
+
+struct ReportTeaser: Codable, Hashable { var start: String; var end: String; var headline: String; var speaker: String; var seen: Bool }
+
+struct ReportMissionBrief: Codable, Hashable {
+    var id: String; var date: String; var kind: String; var title: String; var targetDistanceKm: Double?; var weekday: String
+}
+
+struct WeeklyReport: Codable, Hashable {
+    struct Sector: Codable, Hashable { var score: Double?; var missions: Int; var cleared: Bool; var flawless: Bool }
+    struct Runs: Codable, Hashable {
+        var planned: Int; var completed: Int; var partial: Int; var missed: Int; var logged: Int
+        var km: Double; var kmPlanned: Double; var seconds: Int; var longestKm: Double
+    }
+    struct Forge: Codable, Hashable { var planned: Int; var done: Int; var missed: Int }
+    struct Trial: Codable, Hashable {
+        var date: String; var baseline: Bool; var pushupVariant: String; var pushups: Int; var squats: Int; var plankSec: Int
+    }
+    struct Sessions: Codable, Hashable { var strength: Int; var mobility: Int; var minutes: Int }
+    struct Steps: Codable, Hashable { var days: Int; var total: Int; var average: Int; var onGoal: Int; var goal: Int? }
+    struct Body: Codable, Hashable { var weighIns: Int; var direction: String?; var changeKg: Double? }
+    struct MedBay: Codable, Hashable { var checkins: Int; var readiness: Int?; var redDays: Int }
+    struct Badge: Codable, Hashable, Identifiable {
+        var code: String; var name: String; var desc: String; var tier: String; var glyph: String
+        var id: String { code }
+    }
+    struct NextWeek: Codable, Hashable {
+        var start: String; var missions: Int; var runs: Int; var kmPlanned: Double; var forge: Int; var trial: Bool
+        var first: ReportMissionBrief?; var key: ReportMissionBrief?
+    }
+
+    var start: String
+    var end: String
+    var complete: Bool
+    var prevStart: String?
+    var nextStart: String?
+    var focus: String
+    var speaker: String
+    var headline: String
+    var sector: Sector
+    var runs: Runs
+    var forge: Forge
+    var trials: [Trial]
+    var trialPlanned: Bool
+    var sessions: Sessions
+    var steps: Steps?
+    var body: Body?
+    var medbay: MedBay
+    var xp: Int
+    var badges: [Badge]
+    var missed: Int
+    var nextWeek: NextWeek
+    var seen: Bool
+    var lines: [String]
+}
+
+struct ReportResponse: Codable { var report: WeeklyReport?; var firstReportOn: String? }
+struct ReportSeen: Codable { var seen: String }
+
+// MARK: Heat-aware run timing
+
+struct WeatherCity: Codable, Hashable { var name: String }
+struct WeatherPlace: Codable, Hashable, Identifiable {
+    var name: String; var region: String; var label: String; var lat: Double; var lon: Double; var countryCode: String
+    var id: String { "\(lat),\(lon)" }
+}
+struct WeatherPlaces: Codable { var places: [WeatherPlace] }
+struct WeatherLocation: Codable, Hashable { var name: String; var lat: Double; var lon: Double }
+struct WeatherLocationResponse: Codable { var location: WeatherLocation? }
+struct WeatherHour: Codable, Hashable, Identifiable {
+    var hour: Int; var temp: Double; var feels: Double; var humidity: Int?; var uv: Double?
+    var id: Int { hour }
+}
+struct WeatherDay: Codable, Hashable { var date: String; var sunrise: String; var sunset: String; var hours: [WeatherHour] }
+struct WeatherWindow: Codable, Hashable {
+    var start: String; var end: String; var startHour: Int; var feelsMax: Double; var tempMax: Double; var uvMax: Double
+    var humidityMax: Int; var dark: Bool
+}
+struct WeatherAdvice: Codable, Hashable {
+    struct MissionRef: Codable, Hashable { var id: String; var title: String; var kind: String }
+    struct Peak: Codable, Hashable { var hour: Int; var feels: Double }
+    var date: String
+    var isToday: Bool
+    var mission: MissionRef?
+    var minutes: Int
+    var level: String
+    var window: WeatherWindow
+    var peak: Peak
+    var sunrise: String
+    var sunset: String
+    var tips: [String]
+}
+struct Attribution: Codable, Hashable { var name: String; var url: String }
+struct Weather: Codable, Hashable {
+    var location: WeatherLocation?
+    var timezone: String?
+    var now: String?
+    var days: [WeatherDay]
+    var advice: WeatherAdvice?
+    var attribution: Attribution
+}
+
+enum HeatBand {
+    /// Feels-like bands, matching the server: comfortable, warm, hot, dangerous.
+    static func level(_ feels: Double) -> String {
+        feels < 24 ? "ok" : feels < 28 ? "warm" : feels < 32 ? "hot" : "danger"
+    }
+
+    static func label(_ level: String) -> String {
+        switch level {
+        case "ok": return "Comfortable"
+        case "warm": return "Warm"
+        case "hot": return "Hot"
+        default: return "Dangerous heat"
+        }
+    }
 }

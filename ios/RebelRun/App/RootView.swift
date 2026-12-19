@@ -14,12 +14,14 @@ struct RootView: View {
             case .ready: MainTabs()
             }
             ToastOverlay(toast: app.toast)
+            if app.phase != .launching { WakingBanner().zIndex(5) }
             if lock.locked && (app.phase == .ready || app.phase == .onboarding) {
                 LockScreen().transition(.opacity).zIndex(10)
             }
         }
         .animation(.easeInOut(duration: 0.35), value: app.phase)
         .animation(.easeInOut(duration: 0.25), value: lock.locked)
+        .animation(.easeInOut(duration: 0.3), value: ServerWaking.shared.isWaking)
     }
 }
 

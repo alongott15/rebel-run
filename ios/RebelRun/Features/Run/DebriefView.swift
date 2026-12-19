@@ -5,6 +5,8 @@ struct DebriefView: View {
     var run: RunController
     var onSaved: (RunSaveResponse) -> Void
     var onDiscard: () -> Void
+    /// Saved on the iPhone because there was no signal; uploads later.
+    var onQueued: () -> Void = {}
 
     @Environment(AppModel.self) private var app
     @State private var distance = ""
@@ -116,22 +118,33 @@ struct DebriefView: View {
         if !trimmed.isEmpty { body["notes"] = trimmed }
         if let m = run.mission { body["workout_id"] = m.id }
         if !segments.isEmpty { body["segments"] = segments }
-        do {
-            let result: RunSaveResponse = try await app.api.postJSON("/runs", json: body)
+        func writeHealth() {
             if saveToHealth {
                 HealthKitManager.shared.saveEnabled = true
                 let end = t.snap.finishedAt ?? Date()
                 let locations = t.locations
+                let title = run.mission?.title
                 Task {
                     try? await HealthKitManager.shared.saveRun(start: start, end: end, distanceKm: km, locations: locations,
-                                                               missionTitle: run.mission?.title)
+                                                               missionTitle: title)
                 }
             } else {
                 HealthKitManager.shared.saveEnabled = false
             }
+        }
+        do {
+            let result: RunSaveResponse = try await app.api.postJSON("/runs", json: body)
+            writeHealth()
             TrackerStore.clear()
             UINotificationFeedbackGenerator().notificationOccurred(.success)
             onSaved(result)
+        } catch APIError.network {
+            // No signal: the run waits on the iPhone and uploads on the next launch (idempotent by client_id).
+            app.queueOffline(kind: "run", path: "/runs", json: body)
+            writeHealth()
+            TrackerStore.clear()
+            UINotificationFeedbackGenerator().notificationOccurred(.success)
+            onQueued()
         } catch {
             self.error = error.localizedDescription
         }

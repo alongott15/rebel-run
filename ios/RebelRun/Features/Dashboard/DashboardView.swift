@@ -40,6 +40,10 @@ struct DashboardView: View {
             }
             .padding(.top, 4)
 
+            ExpiryBanner()
+
+            if let report = d.report, !report.seen { ReportDashCard(teaser: report) }
+
             if let plan = d.plan {
                 let forgeToday = d.todayMissions.filter { $0.isForge && $0.status != "skipped" }
                 ForEach(forgeToday) { m in
@@ -61,6 +65,8 @@ struct DashboardView: View {
                 .holo(hud: true)
             }
 
+            if let city = d.weather?.name { RunTimingCard(city: city) }
+
             DroidBubble(text: Droid.message(d, name: user.displayName), skin: d.loadout.droid)
 
             MedBayCard(recovery: d.recovery) { showScan = true }
@@ -79,6 +85,8 @@ struct DashboardView: View {
             rankCard(d.game)
 
             weekCard(d, units: units)
+
+            if let report = d.report, report.seen { ReportDashCard(teaser: report) }
 
             HStack(spacing: 12) {
                 VStack(alignment: .leading, spacing: 6) {

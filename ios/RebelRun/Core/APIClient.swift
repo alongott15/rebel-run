@@ -190,9 +190,13 @@ final class APIClient {
         req.httpBody = body
         let data: Data
         let response: URLResponse
+        let watch = UUID()
+        await ServerWaking.shared.started(watch)
         do {
             (data, response) = try await session.data(for: req)
+            await ServerWaking.shared.finished(watch)
         } catch {
+            await ServerWaking.shared.finished(watch)
             throw APIError.network
         }
         guard let http = response as? HTTPURLResponse else { throw APIError.network }

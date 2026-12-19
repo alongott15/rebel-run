@@ -23,7 +23,7 @@ struct RunView: View {
                 case .live: live(run)
                 case .debrief:
                     NavigationStack {
-                        DebriefView(run: run) { result in finishSaved(result) } onDiscard: { discard() }
+                        DebriefView(run: run) { result in finishSaved(result) } onDiscard: { discard() } onQueued: { finishQueued() }
                             .toolbar(.hidden, for: .navigationBar)
                     }
                 }
@@ -324,6 +324,13 @@ struct RunView: View {
             try? await Task.sleep(for: .milliseconds(700))
             if result.reward != nil { app.reward = result } else { app.show(result.duplicate ? "Already in your logbook." : result.title) }
         }
+    }
+
+    private func finishQueued() {
+        run?.tracker.stopGPS()
+        UIApplication.shared.isIdleTimerDisabled = false
+        app.activeRun = nil
+        app.show("No signal. Run saved on this iPhone; it uploads when you're back in range.")
     }
 
     private func discard() {

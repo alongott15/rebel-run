@@ -99,10 +99,12 @@ final class AppModel {
         phase = me.profile.onboarded ? .ready : .onboarding
         if phase == .ready {
             await refreshDashboard()
+            await syncOutbox()
             await syncHealthWeight()
             await syncHealthSteps()
         }
         Notifications.shared.refreshIfEnabled(app: self)
+        await SignatureExpiry.reschedule()
     }
 
     func login(email: String, password: String) async throws {
@@ -132,6 +134,7 @@ final class AppModel {
         selectedTab = .base
         phase = .signedOut
         Notifications.shared.clearAll()
+        WidgetBridge.clear()
     }
 
     func forgetServer() {
@@ -158,6 +161,7 @@ final class AppModel {
             dashboard = d
             dashboardError = nil
             dataVersion += 1
+            WidgetBridge.update(d, units: units, blade: blade)
             if let u = user { pendingStory = Crew.nextStoryEvent(d, seen: u.profile.storySeen, name: u.displayName) }
         } catch {
             dashboardError = error
@@ -169,6 +173,25 @@ final class AppModel {
     func didChangeData() async {
         await refreshDashboard()
         await refreshUser()
+    }
+
+    // MARK: offline
+
+    /// Keeps a save that couldn't reach the server on this iPhone; it uploads on the next launch or foreground.
+    func queueOffline(kind: String, path: String, json: [String: Any]) {
+        guard let id = user?.id else { return }
+        Outbox.shared.enqueue(kind: kind, path: path, json: json, userId: id)
+    }
+
+    var offlineCount: Int { Outbox.shared.count(for: user?.id) }
+
+    func syncOutbox() async {
+        guard let id = user?.id, Outbox.shared.count(for: id) > 0 else { return }
+        let saved = await Outbox.shared.sync(api: api, userId: id)
+        if saved > 0 {
+            await didChangeData()
+            show("Synced \(saved) workout\(saved == 1 ? "" : "s") saved while offline")
+        }
     }
 
     /// Pulls new body-weight readings from Apple Health (smart scales etc.) when the pilot turned sync on.

@@ -2,7 +2,7 @@ import CoreLocation
 import Foundation
 import HealthKit
 
-/// Apple Health: save runs (with route) and import runs recorded elsewhere (e.g. Apple Watch).
+/// Apple Health: save runs (with route), guided sessions and trials, and import runs recorded elsewhere (e.g. Apple Watch).
 final class HealthKitManager {
     static let shared = HealthKitManager()
     private let store = HKHealthStore()
@@ -73,6 +73,30 @@ final class HealthKitManager {
             try await route.insertRouteData(Array(locations[chunk..<min(chunk + 500, locations.count)]))
         }
         _ = try await route.finishRoute(with: workout, metadata: nil)
+    }
+
+    /// Apple Health workout type for a guided session or trial.
+    static func activityType(kind: String) -> HKWorkoutActivityType {
+        switch kind {
+        case "mobility": return .flexibility
+        case "trial": return .functionalStrengthTraining
+        default: return .functionalStrengthTraining   // bodyweight strength and the Forge
+        }
+    }
+
+    /// Saves a guided strength / mobility session or a fitness trial as a workout (no route, no distance).
+    func saveSession(kind: String, title: String, start: Date, durationSec: Int) async throws {
+        try await requestAuthorization()
+        guard store.authorizationStatus(for: HKObjectType.workoutType()) == .sharingAuthorized else { throw HealthError.notAllowed }
+        let config = HKWorkoutConfiguration()
+        config.activityType = Self.activityType(kind: kind)
+        config.locationType = .indoor
+        let builder = HKWorkoutBuilder(healthStore: store, configuration: config, device: .local())
+        let end = start.addingTimeInterval(TimeInterval(max(60, durationSec)))
+        try await builder.beginCollection(at: start)
+        try await builder.addMetadata([HKMetadataKeyIndoorWorkout: true, "RebelRunSession": title])
+        try await builder.endCollection(at: end)
+        _ = try await builder.finishWorkout()
     }
 
     // MARK: import

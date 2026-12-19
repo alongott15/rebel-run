@@ -29,6 +29,7 @@ struct RebelRunApp: App {
                 app.warmUp()
                 if app.phase == .ready {
                     Task {
+                        await app.syncOutbox()
                         await app.syncHealthWeight()
                         await app.syncHealthSteps()
                     }

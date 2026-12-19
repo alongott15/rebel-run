@@ -60,6 +60,8 @@ struct MedBayScanSheet: View {
     @State private var pain = false
     @State private var note = ""
     @State private var error: String?
+    /// Last night's sleep from Apple Health, when the pilot turned on the prefill.
+    @State private var healthSleep: TimeInterval?
 
     private let scales: [(String, [String])] = [
         ("How did you sleep?", ["Terrible", "Poor", "OK", "Good", "Great"]),
@@ -73,6 +75,11 @@ struct MedBayScanSheet: View {
                 VStack(alignment: .leading, spacing: 18) {
                     Text("30 seconds. Honest answers keep you training.").font(AppFont.body(15)).foregroundStyle(Theme.textDim)
                     scale(0, $sleep, good: { $0 >= 4 })
+                    if let healthSleep {
+                        Label("Apple Health: \(MedBayScanSheet.sleepText(healthSleep)) asleep last night", systemImage: "bed.double.fill")
+                            .font(AppFont.body(13)).foregroundStyle(Theme.textDim)
+                            .accessibilityIdentifier("healthSleepHint")
+                    }
                     scale(1, $soreness, good: { $0 <= 2 })
                     scale(2, $energy, good: { $0 >= 4 })
                     Toggle(isOn: $pain) {
@@ -102,6 +109,7 @@ struct MedBayScanSheet: View {
                     sleep = t.sleep; soreness = t.soreness; energy = t.energy; pain = t.pain; note = t.note ?? ""
                 }
             }
+            .task { await prefillSleep() }
         }
         .presentationDetents([.large])
     }
@@ -117,6 +125,19 @@ struct MedBayScanSheet: View {
                 Text(scales[i].1[v - 1]).font(AppFont.body(12)).foregroundStyle(Theme.textFaint)
             }
         }
+    }
+
+    static func sleepText(_ seconds: TimeInterval) -> String {
+        let minutes = Int((seconds / 60).rounded())
+        return "\(minutes / 60) h \(String(format: "%02d", minutes % 60)) min"
+    }
+
+    /// Suggests the sleep rating from Apple Health; a rating already given today is never overwritten.
+    private func prefillSleep() async {
+        guard HealthSleep.shared.prefillEnabled, HealthKitManager.available,
+              let seconds = try? await HealthSleep.shared.lastNight() else { return }
+        healthSleep = seconds
+        if sleep == nil { sleep = HealthSleep.rating(hours: seconds / 3600) }
     }
 
     private func save() async {

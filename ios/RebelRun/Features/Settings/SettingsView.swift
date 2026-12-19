@@ -10,6 +10,8 @@ struct SettingsView: View {
     @State private var storyVoice = VoiceCrew.storyVoiceEnabled
     @State private var healthSave = HealthKitManager.shared.saveEnabled
     @State private var healthSteps = HealthSteps.shared.syncEnabled
+    @State private var healthSleep = HealthSleep.shared.prefillEnabled
+    @State private var expiryReminders = SignatureExpiry.remindersEnabled
     @State private var spotify: SpotifyStatus?
     @State private var recalibrate = false
     @State private var confirmLogout = false
@@ -22,11 +24,13 @@ struct SettingsView: View {
                 pilotSection(user)
                 trainingSection
                 TrainingFocusSection()
+                runTimingSection(user)
                 healthSection
                 WeightJourneySection()
                 radioSection
                 securitySection(user)
                 calendarSection(user)
+                installSection
                 dataSection
                 Section {
                     LabeledContent("Base", value: app.serverHost)
@@ -107,7 +111,7 @@ struct SettingsView: View {
     private var healthSection: some View {
         if HealthKitManager.available {
             Section {
-                Toggle("Save runs to Apple Health", isOn: $healthSave)
+                Toggle("Save workouts to Apple Health", isOn: $healthSave)
                     .onChange(of: healthSave) { _, on in
                         HealthKitManager.shared.saveEnabled = on
                         if on { Task { try? await HealthKitManager.shared.requestAuthorization() } }
@@ -115,8 +119,61 @@ struct SettingsView: View {
                 NavigationLink("Import runs from Apple Health") { HealthImportView() }
                 Toggle("Sync daily steps", isOn: $healthSteps)
                     .onChange(of: healthSteps) { _, on in Task { await setStepsSync(on) } }
+                Toggle("Prefill med-bay sleep", isOn: $healthSleep)
+                    .onChange(of: healthSleep) { _, on in Task { await setSleepPrefill(on) } }
+                    .accessibilityIdentifier("sleepPrefillToggle")
             } header: { Text("Apple Health") } footer: {
-                Text("Runs tracked in Rebel Run are saved as outdoor running workouts with their route. Imports bring in runs from Apple Watch and other apps. Step sync fills in your daily steps goal from iPhone and Apple Watch.")
+                Text("Runs are saved as outdoor running workouts with their route; Forge, strength and mobility sessions and fitness trials as strength or flexibility workouts. Imports bring in runs from Apple Watch and other apps. Step sync fills in your daily steps goal. Sleep prefill suggests the med-bay sleep rating from last night's sleep; only the 1–5 rating is sent.")
+            }
+        }
+    }
+
+    private func setSleepPrefill(_ on: Bool) async {
+        guard on != HealthSleep.shared.prefillEnabled else { return }
+        guard on else {
+            HealthSleep.shared.prefillEnabled = false
+            return
+        }
+        do {
+            try await HealthSleep.shared.requestAuthorization()
+            HealthSleep.shared.prefillEnabled = true
+        } catch {
+            healthSleep = false
+            app.handle(error)
+        }
+    }
+
+    private func runTimingSection(_ user: User) -> some View {
+        Section {
+            NavigationLink { CityPickerView() } label: {
+                LabeledContent("Run timing", value: user.profile.weatherCity ?? "Off")
+            }
+            .accessibilityIdentifier("runTimingRow")
+        } header: { Text("Weather") } footer: {
+            Text("Pick a city and the dashboard suggests the coolest window for your next run. Weather data by Open-Meteo.com.")
+        }
+    }
+
+    @ViewBuilder
+    private var installSection: some View {
+        let expiration = SignatureExpiry.expiration
+        let queued = app.offlineCount
+        if SignatureExpiry.isShortLived(expiration) || queued > 0 {
+            Section {
+                if let expiration, SignatureExpiry.isShortLived(expiration) {
+                    LabeledContent("App signature", value: SignatureExpiry.describe(expiration))
+                    Toggle("Remind me to re-install", isOn: $expiryReminders)
+                        .onChange(of: expiryReminders) { _, on in
+                            SignatureExpiry.remindersEnabled = on
+                            Task { await SignatureExpiry.reschedule(ask: on) }
+                        }
+                }
+                if queued > 0 {
+                    LabeledContent("Waiting to sync", value: "\(queued) workout\(queued == 1 ? "" : "s")")
+                    AsyncButton { await app.syncOutbox() } label: { Text("Sync now") }
+                }
+            } header: { Text("This iPhone") } footer: {
+                Text("Free sideloaded installs stop opening after 7 days. Reminders arrive a day and three hours before. Workouts saved without a connection upload automatically when you're back online.")
             }
         }
     }

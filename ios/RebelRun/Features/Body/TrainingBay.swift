@@ -687,13 +687,27 @@ private struct SessionPlayer: View {
         ]
         if let rpe { payload["rpe"] = rpe }
         if let workoutId { payload["workout_id"] = workoutId }
+        let duration = max(60, min(engine.elapsed, 3 * 3600))
         do {
             let r: SessionSaveResponse = try await app.api.postJSON("/sessions", json: payload)
             saved = r
+            saveToHealth(start: start, duration: duration)
             await app.didChangeData()
+        } catch APIError.network {
+            // No signal: keep it on the iPhone and upload it later (the server ignores repeats).
+            app.queueOffline(kind: "session", path: "/sessions", json: payload)
+            saveToHealth(start: start, duration: duration)
+            app.activeSession = nil
+            app.show("No signal. Session saved on this iPhone; it uploads when you're back in range.")
         } catch {
             self.error = error.localizedDescription
             app.handle(error, silent: true)
         }
+    }
+
+    private func saveToHealth(start: Date, duration: Int) {
+        guard HealthKitManager.shared.saveEnabled, HealthKitManager.available else { return }
+        let kind = engine.routine.kind, title = engine.routine.name
+        Task { try? await HealthKitManager.shared.saveSession(kind: kind, title: title, start: start, durationSec: duration) }
     }
 }

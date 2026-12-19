@@ -341,11 +341,24 @@ private struct TrialFlow: View {
             result = r
             stage = .done
             say(r.trial.baseline ? "Baseline set. Now we build." : "Trial logged. Let's see what moved.")
+            saveToHealth()
             await app.didChangeData()
+        } catch APIError.network {
+            app.queueOffline(kind: "trial", path: "/forge/trials", json: payload)
+            saveToHealth()
+            app.activeTrial = nil
+            app.show("No signal. Trial saved on this iPhone; your new levels arrive once it uploads.")
         } catch {
             errorText = error.localizedDescription
             app.handle(error, silent: true)
         }
+    }
+
+    private func saveToHealth() {
+        guard HealthKitManager.shared.saveEnabled, HealthKitManager.available else { return }
+        let start = startedAt
+        let seconds = max(60, Int(Date().timeIntervalSince(start)))
+        Task { try? await HealthKitManager.shared.saveSession(kind: "trial", title: "Fitness trial", start: start, durationSec: min(seconds, 3600)) }
     }
 
     // MARK: done

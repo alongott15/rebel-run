@@ -5,6 +5,7 @@ import WidgetKit
 @main
 struct RebelRunWidgetsBundle: WidgetBundle {
     var body: some Widget {
+        TodayWidget()
         RunLiveActivity()
     }
 }

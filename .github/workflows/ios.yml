@@ -153,11 +153,17 @@ jobs:
             2>&1 | tee build/device.log | grep -E "error:|\*\* BUILD" || true
           grep -q "\*\* BUILD SUCCEEDED \*\*" build/device.log
           APP=build/device/Build/Products/Release-iphoneos/RebelRun.app
-          # Placeholder (ad-hoc) signature that carries the entitlements, so AltStore/SideStore
-          # know to request Apple Health when they re-sign the app with your Apple ID.
-          codesign --force --sign - "$APP/PlugIns/RebelRunWidgets.appex"
-          codesign --force --sign - --entitlements RebelRun/RebelRun.entitlements "$APP"
+          # Placeholder (ad-hoc) signature that carries the entitlements, so AltStore/SideStore/Sideloadly
+          # know to request Apple Health and the widgets' App Group when they re-sign with your Apple ID.
+          BID=$(sed -n 's/^REBELRUN_BUNDLE_ID *= *//p' Signing.xcconfig | tr -d '[:space:]')
+          test -n "$BID"
+          sed "s/\$(REBELRUN_BUNDLE_ID)/$BID/g" RebelRun/RebelRun.entitlements > build/app.entitlements
+          sed "s/\$(REBELRUN_BUNDLE_ID)/$BID/g" RebelRunWidgets/RebelRunWidgets.entitlements > build/widgets.entitlements
+          if grep -q '\$(' build/app.entitlements build/widgets.entitlements; then echo "::error::Unexpanded build setting in entitlements"; exit 1; fi
+          codesign --force --sign - --entitlements build/widgets.entitlements "$APP/PlugIns/RebelRunWidgets.appex"
+          codesign --force --sign - --entitlements build/app.entitlements "$APP"
           codesign -d --entitlements - --xml "$APP" 2>/dev/null | plutil -p - || true
+          codesign -d --entitlements - --xml "$APP/PlugIns/RebelRunWidgets.appex" 2>/dev/null | plutil -p - || true
           mkdir -p build/ipa/Payload
           cp -R "$APP" build/ipa/Payload/
           (cd build/ipa && zip -qry ../RebelRun.ipa Payload)

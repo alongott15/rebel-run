@@ -9,6 +9,7 @@ from pydantic import BaseModel, ValidationError
 
 from ..models import Plan, PlannedWorkout, Profile, Run, User, iso
 from ..services import lore
+from ..services.forge import FORGE_STATION
 from ..services.gamification import workout_status
 from ..services.geo import decode_polyline, encode_polyline, simplify
 
@@ -68,6 +69,7 @@ def profile_dict(p: Profile) -> dict[str, Any]:
         "story_seen": p.story_seen or [],
         "body_enabled": bool(p.body_enabled),
         "body_display": p.body_display or "numbers",
+        "training_focus": p.training_focus or "marathon",
     }
 
 
@@ -124,7 +126,7 @@ def run_detail(r: Run) -> dict[str, Any]:
 
 
 def workout_dict(w: PlannedWorkout, today) -> dict[str, Any]:
-    planet = lore.PLANET_BY_PHASE.get(w.phase, lore.PLANETS[0])
+    planet = lore.PLANET_BY_PHASE.get(w.phase) or (FORGE_STATION if w.phase == "forge" else lore.PLANETS[0])
     run = w.run
     return {
         "id": w.id,

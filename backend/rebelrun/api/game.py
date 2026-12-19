@@ -9,7 +9,9 @@ from flask import Blueprint, jsonify
 from ..extensions import db
 from ..models import Run, TrainingSession
 from ..security.sessions import current_user, login_required
-from ..services import lore, routines
+from ..services import forge, lore, routines
+from ..services import steps as steps_svc
+from ..services.forge import FORGE_STATION
 from ..services.gamification import compute_state, monday_of, user_today, workout_status
 from ..services.hangar import credits, loadout
 from .body import body_state
@@ -56,7 +58,7 @@ def dashboard():
                 break
         current = next((w for w in plan.workouts if w.date >= week_start), None)
         phase = current.phase if current else "race"
-        planet = lore.PLANET_BY_PHASE[phase]
+        planet = lore.PLANET_BY_PHASE.get(phase) or FORGE_STATION
         # Mirrors the generator: late-week starts begin week 1 on the following Monday.
         week1 = monday_of(plan.start_date) + timedelta(days=7 if plan.start_date.weekday() >= 3 else 0)
         week_index = (week_start - week1).days // 7 + 1
@@ -73,6 +75,7 @@ def dashboard():
             "paces": plan.summary.get("paces"),
         }
 
+    forge_week = [m for m in week_missions if m["kind"] == "trial" or (m.get("structure") or {}).get("type") == "forge"]
     unlocked = [a for a in state["achievements"] if a["unlocked_at"]]
     unlocked.sort(key=lambda a: a["unlocked_at"], reverse=True)
     week_runs = [m for m in week_missions if m["kind"] in lore.RUN_KINDS]
@@ -90,7 +93,11 @@ def dashboard():
                 "km_planned": round(km_planned, 1),
                 "score": round(done_score / len(week_runs), 3) if week_runs else 0,
                 "run_missions": len(week_runs),
+                "forge_planned": sum(1 for m in forge_week if m["kind"] == "strength"),
+                "forge_done": sum(1 for m in forge_week if m["kind"] == "strength" and m["status"] == "done"),
             },
+            "focus": user.profile.training_focus or "marathon",
+            "steps": _steps_card(user, today),
             "game": {
                 "xp": state["xp"],
                 "rank": state["rank"],
@@ -122,15 +129,34 @@ def _body_card(user, today):
     }
 
 
+def _steps_card(user, today):
+    s = steps_svc.steps_state(user, today)
+    if s["goal"] is None and s["today"]["steps"] is None and not s["days"]:
+        return None
+    return {k: s[k] for k in ("goal", "auto", "today", "week", "streak", "average_7")}
+
+
 def _session_suggestion(user, today, today_missions):
     """A guided session that fits today: the planned strength mission, a cool-down after a run, or a rest-day reset."""
     done_today = db.session.scalars(
         db.select(TrainingSession).filter_by(user_id=user.id, local_date=today)
     ).all()
-    strength = next((m for m in today_missions if m["kind"] == "strength" and m["status"] not in ("done", "skipped")), None)
+    open_today = [m for m in today_missions if m["status"] not in ("done", "skipped")]
+    forge_m = next((m for m in open_today if (m.get("structure") or {}).get("type") == "forge"), None)
+    if forge_m is not None:
+        p = user.profile
+        st = forge_m["structure"]
+        routine = forge.describe(st.get("routine", "forge_full_a"), forge.levels_of(p.forge_levels),
+                                 minutes=p.forge_minutes, block_week=int(st.get("block_week", 1)),
+                                 jumps=bool(p.forge_jumps))
+        return {"routine": routine, "workout_id": forge_m["id"], "reason": "On today's plan"}
+    if any(m["kind"] == "trial" for m in open_today):
+        return None
+    strength = next((m for m in open_today if m["kind"] == "strength"), None)
     strength_count = db.session.scalar(
         db.select(db.func.count(TrainingSession.id))
-        .filter(TrainingSession.user_id == user.id, TrainingSession.kind == "strength")
+        .filter(TrainingSession.user_id == user.id, TrainingSession.kind == "strength",
+                TrainingSession.routine.not_like("forge_%"))
     ) or 0
     level = routines.recommended_level(strength_count)
     if strength is not None:

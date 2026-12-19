@@ -16,6 +16,7 @@ from typing import Any
 
 from ..models import CheckIn, PlannedWorkout, Profile, Run, TrainingSession
 from . import body as body_svc
+from .lore import NON_RUN_KINDS
 
 KCAL_PER_KG = 7700
 MAX_DEFICIT = 500           # kcal / day
@@ -90,9 +91,9 @@ def day_type(missions: list[PlannedWorkout], tomorrow: list[PlannedWorkout]) -> 
         if m is not None:
             return label, m
     if any(m.kind in BOSS_KINDS and m.status != "skipped" for m in tomorrow):
-        strength = next((m for m in active if m.kind == "strength"), None)
+        strength = next((m for m in active if m.kind in NON_RUN_KINDS), None)
         return "load", strength
-    m = next((m for m in active if m.kind == "strength"), None)
+    m = next((m for m in active if m.kind in NON_RUN_KINDS), None)
     return ("strength", m) if m else ("rest", None)
 
 
@@ -122,7 +123,7 @@ def fuel_plan(
         exercise += sum(r.distance_m / 1000 for r in runs) * trend_kg * 1.0
     else:
         for m in missions:
-            if m.status == "skipped" or m.kind == "strength":
+            if m.status == "skipped" or m.kind in NON_RUN_KINDS:
                 continue
             if m.target_distance_km and m.phase != "foundation":
                 exercise += m.target_distance_km * trend_kg * 1.0
@@ -134,7 +135,7 @@ def fuel_plan(
         exercise += sum(_kcal(MET.get(s.kind, 3.0), trend_kg, s.duration_sec) for s in sessions)
     else:
         for m in missions:
-            if m.kind == "strength" and m.status != "skipped":
+            if m.kind in NON_RUN_KINDS and m.status != "skipped":
                 exercise += _kcal(MET["strength"], trend_kg, m.target_duration_sec or 25 * 60)
 
     total = daily_life + exercise

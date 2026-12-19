@@ -169,14 +169,29 @@ def compute_state(user: User, today: date | None = None) -> dict[str, Any]:
     strength_done = 0
     mission_scores: dict[str, float] = {}
     mission_at: dict[str, datetime] = {}
+    done_at: dict[str, datetime] = {}
+    for s in user.training_sessions:
+        if s.workout_id:
+            done_at[s.workout_id] = min(done_at.get(s.workout_id, s.started_at), s.started_at)
+    for t in user.trials:
+        if t.workout_id:
+            done_at[t.workout_id] = min(done_at.get(t.workout_id, t.started_at), t.started_at)
     for w in workouts:
-        if w.kind == "strength":
-            if w.status == "done":
-                strength_done += 1
-                at = _end_of(w.date)
-                acc.xp(lore.MISSION_XP["strength"], "mission", w.title, at, w.id)
-                if strength_done >= 10:
-                    acc.unlock("droid_maintenance", at, w.id)
+        if w.kind in lore.NON_RUN_KINDS:
+            done = w.status == "done"
+            mission_scores[w.id] = 1.0 if done else 0.0
+            if not done:
+                continue
+            at = done_at.get(w.id, _end_of(w.date))
+            mission_at[w.id] = at
+            if w.kind == "trial":
+                continue  # trial XP comes from the trial itself
+            strength_done += 1
+            forge_mission = (w.structure or {}).get("type") == "forge"
+            xp = lore.FORGE_SESSION_XP if forge_mission else lore.MISSION_XP["strength"]
+            acc.xp(xp, "mission", w.title, at, w.id)
+            if strength_done >= 10:
+                acc.unlock("droid_maintenance", at, w.id)
             continue
         r = w.run
         if r is None:
@@ -223,13 +238,18 @@ def compute_state(user: User, today: date | None = None) -> dict[str, Any]:
             break
     _steady_descent(acc, entries)
 
-    strength_sessions = mobility_sessions = 0
+    strength_sessions = mobility_sessions = forge_sessions = 0
     xp_days: set[tuple[str, date]] = set()
     for s in sorted(user.training_sessions, key=lambda s: s.started_at):
         if s.kind == "strength":
             strength_sessions += 1
             if strength_sessions >= 12:
                 acc.unlock("reinforced_hull", s.started_at, s.id)
+            if s.routine.startswith("forge_"):
+                forge_sessions += 1
+                for n, code in ((1, "forge_first"), (25, "forge_25"), (75, "forge_75")):
+                    if forge_sessions >= n:
+                        acc.unlock(code, s.started_at, s.id)
         else:
             mobility_sessions += 1
             if mobility_sessions >= 10:
@@ -238,7 +258,12 @@ def compute_state(user: User, today: date | None = None) -> dict[str, Any]:
         if s.workout_id is None and (s.kind, s.local_date) not in xp_days:
             xp_days.add((s.kind, s.local_date))
             label = "Droid maintenance session" if s.kind == "strength" else "Mobility session"
+            if s.routine.startswith("forge_"):
+                label = "Forge session"
             acc.xp(lore.SESSION_XP.get(s.kind, 10), "session", label, s.started_at, s.id)
+
+    _trials(acc, user)
+    _steps(acc, user)
 
     fuelled = 0
     for r in runs:
@@ -251,7 +276,8 @@ def compute_state(user: User, today: date | None = None) -> dict[str, Any]:
     # ---- weeks, streaks
     by_week: dict[date, list[PlannedWorkout]] = defaultdict(list)
     for w in workouts:
-        if w.kind in lore.RUN_KINDS:
+        # Weeks count runs plus Forge sessions and trials (classic strength add-ons stay optional).
+        if w.kind in lore.RUN_KINDS or w.kind == "trial" or (w.structure or {}).get("type") == "forge":
             by_week[monday_of(w.date)].append(w)
     current_monday = monday_of(today)
     weeks_out: list[dict[str, Any]] = []
@@ -289,25 +315,44 @@ def compute_state(user: User, today: date | None = None) -> dict[str, Any]:
         )
 
     # ---- planets (phases)
+    # Liberation counts on every plan that recorded its phase targets (so switching to the Forge or
+    # starting a new plan never takes a liberated planet away); the map shows the active plan.
+    by_plan: dict[str, list[PlannedWorkout]] = defaultdict(list)
+    for w in workouts:
+        if w.kind in lore.RUN_KINDS:
+            by_plan[w.plan_id].append(w)
+    for plan_items in by_plan.values():
+        plan = plan_items[0].plan
+        targets = (plan.summary or {}).get("phase_targets")
+        if not plan.active and targets is None:
+            continue
+        for planet in lore.PLANETS[:-1]:
+            items = [w for w in plan_items if w.phase == planet["phase"]]
+            total = max(len(items), int((targets or {}).get(planet["phase"], 0)))
+            if not items or not total:
+                continue
+            if sum(mission_scores.get(w.id, 0.0) for w in items) / total < 0.75:
+                continue
+            # Unlocked when the running completion crossed 75%.
+            running = 0.0
+            crossed_at = None
+            for w in sorted(items, key=lambda x: mission_at.get(x.id, datetime.max)):
+                running += mission_scores.get(w.id, 0.0)
+                if running / total >= 0.75 and w.id in mission_at:
+                    crossed_at = mission_at[w.id]
+                    break
+            acc.unlock(f"liberated_{planet['code']}", crossed_at or _end_of(items[-1].date))
+
     active_plan_workouts = [w for w in workouts if w.plan.active]
+    active_targets = next(((w.plan.summary or {}).get("phase_targets") or {} for w in active_plan_workouts), {})
     planets_out = []
     for planet in lore.PLANETS:
         items = [w for w in active_plan_workouts if w.phase == planet["phase"] and w.kind in lore.RUN_KINDS]
-        total = len(items)
+        total = max(len(items), int(active_targets.get(planet["phase"], 0))) if items else 0
         done = sum(mission_scores.get(w.id, 0.0) for w in items)
         progress = done / total if total else 0.0
         if total:
             first, last = items[0].date, items[-1].date
-            if progress >= 0.75 and planet["phase"] != "race":
-                # Unlocked when the running completion crossed 75%.
-                running = 0.0
-                crossed_at = None
-                for w in sorted(items, key=lambda x: mission_at.get(x.id, datetime.max)):
-                    running += mission_scores.get(w.id, 0.0)
-                    if running / total >= 0.75 and w.id in mission_at:
-                        crossed_at = mission_at[w.id]
-                        break
-                acc.unlock(f"liberated_{planet['code']}", crossed_at or _end_of(last))
             if today > last:
                 status = "liberated" if progress >= 0.75 else "visited"
             elif today >= first:
@@ -357,6 +402,7 @@ def compute_state(user: User, today: date | None = None) -> dict[str, Any]:
 
     events_sorted = sorted(acc.events, key=lambda e: e["at"], reverse=True)
     return {
+        "focus": user.profile.training_focus if user.profile else "marathon",
         "xp": xp_total,
         "rank": {
             "index": idx, "name": lore.LEGEND_RANK if legend else rank_name, "base_name": rank_name,
@@ -378,6 +424,48 @@ def compute_state(user: User, today: date | None = None) -> dict[str, Any]:
         "recent_xp": [{**e, "at": iso(e["at"])} for e in events_sorted[:12]],
         "ranks": [{"threshold": t, "name": n} for t, n in lore.RANKS],
     }
+
+
+def _trials(acc: _Acc, user: User) -> None:
+    """Trial XP (at most one paid trial every three weeks) and trial badges."""
+    last_paid: date | None = None
+    for t in sorted(user.trials, key=lambda t: t.started_at):
+        if last_paid is None or (t.date - last_paid).days >= 21:
+            last_paid = t.date
+            acc.xp(lore.MISSION_XP["trial"], "trial", "Fitness trial", t.started_at, t.id)
+        acc.unlock("trial_first", t.started_at, t.id)
+        before, after = t.levels_before or {}, t.levels_after or {}
+        if not t.baseline and any(after.get(p, 0) > before.get(p, 99) for p in after):
+            acc.unlock("trial_level_up", t.started_at, t.id)
+        if after.get("push", 0) >= 4:
+            acc.unlock("floor_pilot", t.started_at, t.id)
+
+
+def _steps(acc: _Acc, user: User) -> None:
+    """5 XP per day on goal (5 days a week at most), plus streak and volume badges."""
+    rows = sorted(user.step_days, key=lambda r: r.date)
+    paid: dict[date, int] = defaultdict(int)
+    week_total: dict[date, int] = defaultdict(int)
+    total = 0
+    run = 0
+    prev_hit: date | None = None
+    for r in rows:
+        at = datetime.combine(r.date, time(21, 0))
+        monday = monday_of(r.date)
+        week_total[monday] += r.steps
+        total += r.steps
+        if week_total[monday] >= 100_000:
+            acc.unlock("steps_week_100k", at)
+        if total >= 1_000_000:
+            acc.unlock("steps_million", at)
+        if r.goal and r.steps >= r.goal:
+            if paid[monday] < lore.STEP_GOAL_XP_PER_WEEK:
+                paid[monday] += 1
+                acc.xp(lore.STEP_GOAL_XP, "steps", "Step goal reached", at, r.id)
+            run = run + 1 if prev_hit and (r.date - prev_hit).days == 1 else 1
+            prev_hit = r.date
+            if run >= 7:
+                acc.unlock("steps_streak_7", at)
 
 
 def _steady_descent(acc: _Acc, entries: list[Any]) -> None:

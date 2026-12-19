@@ -122,8 +122,12 @@ MISSION_XP = {
     "shakeout": 30,
     "race": 1000,
     "strength": 30,
+    "trial": 100,
 }
-RUN_KINDS = set(MISSION_XP) - {"strength"}
+# Not running: strength missions (classic and Forge sessions) and Forge fitness trials.
+NON_RUN_KINDS = {"strength", "trial"}
+RUN_KINDS = set(MISSION_XP) - NON_RUN_KINDS
+FORGE_SESSION_XP = 60
 QUALITY_KINDS = {"tempo", "intervals", "fartlek", "hills"}
 
 XP_PER_KM = 10
@@ -132,6 +136,8 @@ CHECKIN_XP = 10
 WEIGH_IN_XP = 5
 WEIGH_IN_XP_PER_WEEK = 3
 SESSION_XP = {"strength": 30, "mobility": 15}
+STEP_GOAL_XP = 5
+STEP_GOAL_XP_PER_WEEK = 5
 WEEK_CLEARED_XP = 150
 WEEK_FLAWLESS_XP = 250
 
@@ -169,6 +175,16 @@ ACHIEVEMENTS: list[dict] = [
     {"code": "fuelled_boss_3", "name": "Fuelled the Boss", "desc": "Fuel up properly for 3 completed boss fights.", "xp": 200, "tier": "silver", "glyph": "fuel"},
     {"code": "reinforced_hull", "name": "Reinforced Hull", "desc": "Complete 12 guided strength sessions.", "xp": 250, "tier": "silver", "glyph": "wrench"},
     {"code": "nimbara_calm", "name": "Nimbara Calm", "desc": "Complete 10 mobility sessions.", "xp": 200, "tier": "bronze", "glyph": "lotus"},
+    # The Forge: bodyweight program, fitness trials and daily steps
+    {"code": "forge_first", "name": "Into the Forge", "desc": "Complete your first Forge session.", "xp": 100, "tier": "bronze", "glyph": "anvil"},
+    {"code": "forge_25", "name": "Forge-Tempered", "desc": "Complete 25 Forge sessions.", "xp": 300, "tier": "silver", "glyph": "anvil"},
+    {"code": "forge_75", "name": "Durasteel", "desc": "Complete 75 Forge sessions.", "xp": 800, "tier": "gold", "glyph": "anvil"},
+    {"code": "trial_first", "name": "Baseline Logged", "desc": "Complete your first fitness trial.", "xp": 100, "tier": "bronze", "glyph": "gauge"},
+    {"code": "trial_level_up", "name": "Stronger Than Last Month", "desc": "Move up a level in any movement at a fitness trial.", "xp": 200, "tier": "silver", "glyph": "gauge"},
+    {"code": "floor_pilot", "name": "Floor Pilot", "desc": "Reach full push-ups (push level 4) at a fitness trial.", "xp": 250, "tier": "silver", "glyph": "bolt"},
+    {"code": "steps_streak_7", "name": "Long Patrol", "desc": "Hit your daily step goal 7 days in a row.", "xp": 150, "tier": "bronze", "glyph": "steps"},
+    {"code": "steps_week_100k", "name": "100K Week", "desc": "Walk 100,000 steps in one week (Monday to Sunday).", "xp": 250, "tier": "silver", "glyph": "steps"},
+    {"code": "steps_million", "name": "Million-Step March", "desc": "Log 1,000,000 steps in total.", "xp": 500, "tier": "gold", "glyph": "steps"},
 ]
 ACHIEVEMENT_BY_CODE = {a["code"]: a for a in ACHIEVEMENTS}
 for _planet in PLANETS[:-1]:
@@ -236,6 +252,15 @@ BRIEFINGS: dict[str, list[str]] = {
     "strength": [
         "Droid maintenance day. Strong hips and calves keep the hull together over 42 km.",
         "Recalibrate the chassis: a short strength routine that makes injuries far less likely.",
+    ],
+    "forge": [
+        "Forge day. Brakka has the furnace lit: steady reps, clean form, and stop a set early rather than let it get ugly.",
+        "Every rep is a hammer blow on the hull. Work at a pace you could hold for one more round.",
+        "Muscle is the engine that burns fuel even while you rest. Show up, do the rounds, go home stronger.",
+    ],
+    "trial": [
+        "Trial day. No heroics: honest reps with clean form. The Forge only needs to know where you stand.",
+        "The monthly trial. Whatever the numbers say, they set next month's work at exactly the right level.",
     ],
 }
 

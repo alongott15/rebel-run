@@ -27,6 +27,7 @@ from sqlalchemy import (
     event,
 )
 from sqlalchemy import false as sa_false
+from sqlalchemy import true as sa_true
 from sqlalchemy.engine import Engine
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -85,6 +86,8 @@ class User(db.Model):
     checkins: Mapped[list[CheckIn]] = relationship(cascade="all, delete-orphan", back_populates="user")
     body_entries: Mapped[list[BodyEntry]] = relationship(cascade="all, delete-orphan", back_populates="user")
     training_sessions: Mapped[list[TrainingSession]] = relationship(cascade="all, delete-orphan", back_populates="user")
+    trials: Mapped[list[FitnessTrial]] = relationship(cascade="all, delete-orphan", back_populates="user")
+    step_days: Mapped[list[StepDay]] = relationship(cascade="all, delete-orphan", back_populates="user")
 
 
 def _default_ship() -> dict[str, str]:
@@ -122,6 +125,19 @@ class Profile(db.Model):
     goal_weight_kg: Mapped[float | None] = mapped_column(Float)
     goal_rate_kg_week: Mapped[float | None] = mapped_column(Float)
     goal_set_on: Mapped[date | None] = mapped_column(Date)
+    # Training focus: the marathon plan, or the Forge (bodyweight first, a few easy runs).
+    training_focus: Mapped[str] = mapped_column(String(12), default="marathon", server_default="marathon")
+    forge_days: Mapped[int] = mapped_column(Integer, default=4, server_default="4")
+    forge_runs: Mapped[int] = mapped_column(Integer, default=2, server_default="2")
+    forge_minutes: Mapped[int] = mapped_column(Integer, default=30, server_default="30")
+    forge_jumps: Mapped[bool] = mapped_column(Boolean, default=True, server_default=sa_true())
+    forge_levels: Mapped[dict[str, int] | None] = mapped_column(JSON)
+    forge_start: Mapped[date | None] = mapped_column(Date)  # Monday the current Forge program began
+    # Daily steps goal (auto-adjusted weekly unless the pilot sets it by hand).
+    steps_goal: Mapped[int | None] = mapped_column(Integer)
+    steps_goal_auto: Mapped[bool] = mapped_column(Boolean, default=True, server_default=sa_true())
+    steps_goal_set_on: Mapped[date | None] = mapped_column(Date)  # last weekly review
+    steps_goal_started: Mapped[date | None] = mapped_column(Date)  # days from here on count toward the goal
 
     user: Mapped[User] = relationship(back_populates="profile")
 
@@ -373,3 +389,45 @@ class TrainingSession(db.Model):
 
     user: Mapped[User] = relationship(back_populates="training_sessions")
 
+
+
+class FitnessTrial(db.Model):
+    """A monthly Forge fitness trial: push-ups, 60-second squats, plank hold, step-test pulse."""
+
+    __tablename__ = "fitness_trials"
+    __table_args__ = (UniqueConstraint("user_id", "client_id", name="uq_fitness_trials_user_client"),)
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    client_id: Mapped[str] = mapped_column(String(64), default=new_id)
+    date: Mapped[date] = mapped_column(Date, index=True)
+    started_at: Mapped[datetime] = mapped_column(DateTime)
+    pushup_variant: Mapped[str] = mapped_column(String(8))  # wall | incline | knee | full
+    pushups: Mapped[int] = mapped_column(Integer)
+    squats: Mapped[int] = mapped_column(Integer)
+    plank_sec: Mapped[int] = mapped_column(Integer)
+    recovery_hr: Mapped[int | None] = mapped_column(Integer)  # beats per minute after the step test
+    baseline: Mapped[bool] = mapped_column(Boolean, default=False)
+    levels_before: Mapped[dict[str, int]] = mapped_column(JSON, default=dict)
+    levels_after: Mapped[dict[str, int]] = mapped_column(JSON, default=dict)
+    workout_id: Mapped[str | None] = mapped_column(ForeignKey("planned_workouts.id", ondelete="SET NULL"), index=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+
+    user: Mapped[User] = relationship(back_populates="trials")
+
+
+class StepDay(db.Model):
+    """Daily step count (from Apple Health or typed in), with the goal that applied that day."""
+
+    __tablename__ = "step_days"
+    __table_args__ = (UniqueConstraint("user_id", "date", name="uq_step_days_user_date"),)
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    date: Mapped[date] = mapped_column(Date, index=True)
+    steps: Mapped[int] = mapped_column(Integer)
+    goal: Mapped[int | None] = mapped_column(Integer)
+    source: Mapped[str] = mapped_column(String(8), default="manual")  # manual | health
+    updated_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow, onupdate=utcnow)
+
+    user: Mapped[User] = relationship(back_populates="step_days")

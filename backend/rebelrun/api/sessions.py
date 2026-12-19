@@ -10,15 +10,23 @@ from ..extensions import db, limiter
 from ..models import PlannedWorkout, TrainingSession, User, iso
 from ..schemas import SessionIn
 from ..security.sessions import current_user, login_required
-from ..services import routines
+from ..services import forge, routines
 from ..services.gamification import compute_state, diff_states, local_datetime
 from .common import ApiError, parse
 
 bp = Blueprint("sessions", __name__, url_prefix="/api/sessions")
 
 
+def routine_meta(code: str) -> dict[str, Any] | None:
+    if code in routines.ROUTINES:
+        return routines.ROUTINES[code]
+    if code in forge.ROUTINES:
+        return {**forge.ROUTINES[code], "kind": "strength"}
+    return None
+
+
 def session_dict(s: TrainingSession) -> dict[str, Any]:
-    r = routines.ROUTINES.get(s.routine, {})
+    r = routine_meta(s.routine) or {}
     return {
         "id": s.id,
         "kind": s.kind,
@@ -30,13 +38,15 @@ def session_dict(s: TrainingSession) -> dict[str, Any]:
         "duration_sec": s.duration_sec,
         "rpe": s.rpe,
         "workout_id": s.workout_id,
+        "program": "forge" if s.routine in forge.ROUTINES else "classic",
     }
 
 
 def strength_level(user: User) -> int:
     done = db.session.scalar(
         db.select(db.func.count(TrainingSession.id))
-        .filter(TrainingSession.user_id == user.id, TrainingSession.kind == "strength")
+        .filter(TrainingSession.user_id == user.id, TrainingSession.kind == "strength",
+                TrainingSession.routine.not_like("forge_%"))
     ) or 0
     return routines.recommended_level(done)
 
@@ -75,8 +85,13 @@ def list_sessions():
             .filter(TrainingSession.user_id == user.id).group_by(TrainingSession.kind)
         ).all()
     )
+    forge_count = db.session.scalar(
+        db.select(db.func.count(TrainingSession.id))
+        .filter(TrainingSession.user_id == user.id, TrainingSession.routine.like("forge_%"))
+    ) or 0
     return jsonify({"sessions": [session_dict(s) for s in rows],
-                    "counts": {"strength": counts.get("strength", 0), "mobility": counts.get("mobility", 0)},
+                    "counts": {"strength": counts.get("strength", 0), "mobility": counts.get("mobility", 0),
+                               "forge": forge_count},
                     "level": strength_level(user)})
 
 
@@ -86,9 +101,12 @@ def list_sessions():
 def add_session():
     user = current_user()
     body = parse(SessionIn)
-    r = routines.ROUTINES.get(body.routine)
+    r = routine_meta(body.routine)
     if r is None:
         raise ApiError(400, "unknown_routine", "Unknown session.")
+    is_forge = body.routine in forge.ROUTINES
+    if not is_forge and body.level > 3:
+        raise ApiError(400, "invalid_level", "Level must be 1, 2 or 3.")
     if body.client_id:
         existing = db.session.scalar(db.select(TrainingSession).filter_by(user_id=user.id, client_id=body.client_id))
         if existing is not None:
@@ -98,6 +116,8 @@ def add_session():
         workout = db.session.scalar(db.select(PlannedWorkout).filter_by(id=body.workout_id, user_id=user.id))
         if workout is None or workout.kind != "strength" or r["kind"] != "strength":
             raise ApiError(400, "invalid_workout", "That session can't complete this mission.")
+        if (workout.structure or {}).get("type") == "forge" and not is_forge:
+            raise ApiError(400, "invalid_workout", "Complete a Forge mission with a Forge session.")
     before = compute_state(user)
     s = TrainingSession(
         kind=r["kind"], routine=body.routine, level=body.level if r["kind"] == "strength" else 1,

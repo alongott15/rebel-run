@@ -13,10 +13,12 @@ from ..security import audit
 from ..security.passwords import verify_password
 from ..security.sessions import current_user, end_current_session, login_required
 from ..security.tokens import hash_token, random_token
+from ..services import steps as steps_svc
 from ..services.gamification import compute_state, user_today
 from ..services.hangar import BASE_BLADES, owns
 from .body import entry_dict, settings_dict
 from .common import ApiError, parse, plan_dict, profile_dict, run_detail, user_dict
+from .forge import levels, settings_payload, trial_dict
 from .sessions import session_dict
 
 bp = Blueprint("account", __name__, url_prefix="/api")
@@ -77,6 +79,17 @@ def export():
             "entries": [entry_dict(e) for e in sorted(user.body_entries, key=lambda e: e.date)],
         },
         "training_sessions": [session_dict(s) for s in sorted(user.training_sessions, key=lambda s: s.started_at)],
+        "forge": {
+            "focus": user.profile.training_focus,
+            "settings": settings_payload(user),
+            "levels": levels(user),
+            "trials": [trial_dict(t) for t in sorted(user.trials, key=lambda t: t.started_at)],
+        },
+        "steps": {
+            "goal": user.profile.steps_goal,
+            "auto": user.profile.steps_goal_auto,
+            "days": [steps_svc.day_dict(r) for r in sorted(user.step_days, key=lambda r: r.date)],
+        },
         # Spotify: which account is linked and your soundtracks — never the tokens.
         "spotify": (
             {"display_name": user.spotify.display_name, "soundtracks": user.spotify.settings}

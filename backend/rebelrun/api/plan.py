@@ -99,6 +99,7 @@ def create_plan():
     p.goal_time_sec = body.goal_time_sec
     p.recent_5k_sec = body.recent_5k_sec
     p.onboarded = True
+    p.training_focus = "marathon"
     db.session.commit()
     plan = active_plan(user)
     return jsonify(plan_dict(plan, today)), 201

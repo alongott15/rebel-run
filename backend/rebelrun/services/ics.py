@@ -10,7 +10,7 @@ from ..models import PlannedWorkout, utcnow
 
 KIND_EMOJI = {
     "runwalk": "🏜️", "easy": "🛰️", "strides": "🚀", "long": "👾", "tempo": "⚡", "intervals": "✴️",
-    "fartlek": "☄️", "hills": "⛰️", "shakeout": "🔧", "race": "🏆", "strength": "🛠️",
+    "fartlek": "☄️", "hills": "⛰️", "shakeout": "🔧", "race": "🏆", "strength": "🛠️", "trial": "🏅",
 }
 
 

@@ -19,7 +19,7 @@ from dataclasses import dataclass
 from datetime import date, timedelta
 from typing import Any
 
-from .lore import PLANET_BY_PHASE, STRENGTH_ROUTINE, briefing_for
+from .lore import PLANET_BY_PHASE, RUN_KINDS, STRENGTH_ROUTINE, briefing_for
 
 MIN_WEEKS = 8
 MAX_WEEKS = 52
@@ -595,6 +595,10 @@ def generate_plan(params: PlanParams) -> dict[str, Any]:
             phases.append({"phase": wk["phase"], "planet": wk["planet"], "start_week": wk["week"], "end_week": wk["week"]})
 
     training_weeks = [w for w in weekly if w["phase"] != "race"]
+    phase_targets: dict[str, int] = {}
+    for w in workouts:
+        if w["kind"] in RUN_KINDS:
+            phase_targets[w["phase"]] = phase_targets.get(w["phase"], 0) + 1
     summary = {
         "weeks": total_weeks,
         "start_date": params.start_date.isoformat(),
@@ -610,5 +614,9 @@ def generate_plan(params: PlanParams) -> dict[str, Any]:
         "warnings": warnings,
         "paces": paces,
         "goal_time_sec": params.goal_time_sec,
+        "focus": "marathon",
+        # Run missions per phase when the plan was made: planet progress keeps this denominator
+        # even after future missions are replaced (e.g. by the Forge), so it can't be gamed.
+        "phase_targets": phase_targets,
     }
     return {"summary": summary, "workouts": workouts}

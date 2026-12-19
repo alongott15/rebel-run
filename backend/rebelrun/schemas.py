@@ -335,7 +335,7 @@ class BodyImportIn(Strict):
 class SessionIn(Strict):
     client_id: str | None = Field(default=None, max_length=64)
     routine: str = Field(max_length=32)
-    level: int = Field(default=1, ge=1, le=3)
+    level: int = Field(default=1, ge=1, le=6)
     started_at: datetime
     duration_sec: int = Field(ge=60, le=3 * 3600)
     rpe: int | None = Field(default=None, ge=1, le=10)
@@ -353,3 +353,59 @@ class SessionIn(Strict):
     def _utc(cls, v: datetime) -> datetime:
         return _utc_past(v)
 
+
+
+class ForgeSettingsIn(Strict):
+    """Partial update of the training focus and the Forge program settings."""
+
+    focus: Literal["marathon", "bodyweight"] | None = None
+    days: int | None = Field(default=None, ge=2, le=5)
+    runs: int | None = Field(default=None, ge=0, le=3)
+    minutes: Literal[20, 30, 40] | None = None
+    jumps: bool | None = None
+
+
+class ForgeLevelIn(Strict):
+    pattern: Literal["squat", "lunge", "hinge", "push", "pull", "core", "side", "calf"]
+    level: int = Field(ge=1, le=6)
+
+
+class TrialIn(Strict):
+    client_id: str | None = Field(default=None, max_length=64)
+    started_at: datetime
+    pushup_variant: Literal["wall", "incline", "knee", "full"]
+    pushups: int = Field(ge=0, le=200)
+    squats: int = Field(ge=0, le=120)
+    plank_sec: int = Field(ge=0, le=1200)
+    recovery_hr: int | None = Field(default=None, ge=40, le=220)
+    workout_id: str | None = Field(default=None, max_length=64)
+
+    @field_validator("client_id", "workout_id")
+    @classmethod
+    def _ids(cls, v: str | None) -> str | None:
+        if v is not None and not UUID_RE.match(v):
+            raise ValueError("Invalid identifier.")
+        return v
+
+    @field_validator("started_at")
+    @classmethod
+    def _utc(cls, v: datetime) -> datetime:
+        return _utc_past(v)
+
+
+class StepsIn(Strict):
+    steps: int = Field(ge=0, le=150_000)
+
+
+class StepsImportItem(Strict):
+    date: Date
+    steps: int = Field(ge=0, le=150_000)
+
+
+class StepsImportIn(Strict):
+    days: list[StepsImportItem] = Field(min_length=1, max_length=62)
+
+
+class StepsSettingsIn(Strict):
+    auto: bool | None = None
+    goal: int | None = Field(default=None, ge=1000, le=30_000)

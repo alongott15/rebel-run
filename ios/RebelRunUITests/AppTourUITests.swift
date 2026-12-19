@@ -280,6 +280,7 @@ final class AppTourUITests: XCTestCase {
             pause(1)
         }
         let explore = app.buttons["exploreForge"]
+        for _ in 0..<4 { app.swipeDown(); pause(0.3) }   // from the top of Settings, then down to the focus section
         for _ in 0..<8 where !explore.isHittable { app.swipeUp(); pause(0.5) }
         tapWhenReady(explore)
         let switchFocus = app.buttons["switchToBodyweight"]

@@ -126,7 +126,7 @@ jobs:
           git commit -m "Update iOS app screenshots from the UI tour [skip ci]"
           git push origin "HEAD:${GITHUB_REF_NAME}" || echo "::warning::Could not push screenshots (branch moved on)"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: ios-screenshots
@@ -134,7 +134,7 @@ jobs:
           if-no-files-found: ignore
           retention-days: 14
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: ios-test-log
@@ -163,7 +163,7 @@ jobs:
           (cd build/ipa && zip -qry ../RebelRun.ipa Payload)
           ls -lh build/RebelRun.ipa
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: RebelRun-ipa
           path: ios/build/RebelRun.ipa

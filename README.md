@@ -28,6 +28,12 @@ rewards consistency rather than heroics.
     <td><img src="docs/screenshots/ios/23-galaxy-hangar.jpg" width="200" alt="Hangar"></td>
     <td><img src="docs/screenshots/ios/22-galaxy-crew.jpg" width="200" alt="Crew roster"></td>
   </tr>
+  <tr>
+    <td><img src="docs/screenshots/ios/34-forge-pitch.jpg" width="200" alt="The Forge: bodyweight first"></td>
+    <td><img src="docs/screenshots/ios/36-forge-program.jpg" width="200" alt="Forge program with block and trial"></td>
+    <td><img src="docs/screenshots/ios/41-trial-squats.jpg" width="200" alt="Fitness trial squat minute"></td>
+    <td><img src="docs/screenshots/ios/45-forge-session-player.jpg" width="200" alt="Guided Forge session"></td>
+  </tr>
 </table>
 
 **Web app** (installable PWA):

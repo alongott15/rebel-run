@@ -205,6 +205,12 @@ struct DashboardView: View {
         .holo()
     }
 
+    static func weekBreakdown(forgeDone: Int, forgePlanned: Int, runsDone: Int, runs: Int) -> String {
+        var parts = [forgePlanned > 0 ? "\(forgeDone) / \(forgePlanned) Forge sessions" : "No Forge sessions this week"]
+        if runs > 0 { parts.append("\(runsDone) / \(runs) run\(runs == 1 ? "" : "s")") }
+        return parts.joined(separator: " · ")
+    }
+
     private func weekCard(_ d: Dashboard, units: Units) -> some View {
         let bodyweight = d.isBodyweightFocus
         let forgeDone = d.week.forgeDone ?? 0, forgePlanned = d.week.forgePlanned ?? 0
@@ -224,7 +230,7 @@ struct DashboardView: View {
             if bodyweight {
                 let total = forgePlanned + d.week.runMissions
                 BladeBar(value: total > 0 ? Double(forgeDone + runsDone) / Double(total) : 0, color: Color(hex: "#ff9a52"))
-                Text("\(forgeDone) / \(forgePlanned) Forge · \(runsDone) / \(d.week.runMissions) runs")
+                Text(Self.weekBreakdown(forgeDone: forgeDone, forgePlanned: forgePlanned, runsDone: runsDone, runs: d.week.runMissions))
                     .font(AppFont.body(12)).foregroundStyle(Theme.textFaint)
             } else {
                 BladeBar(value: d.week.kmPlanned > 0 ? d.week.kmDone / d.week.kmPlanned : 0)

@@ -22,9 +22,15 @@ A native SwiftUI app for iOS 17+. It talks to the same Rebel Run server as the w
     <td><img src="../docs/screenshots/ios/29-training-bay.jpg" width="180" alt="Training bay"></td>
     <td><img src="../docs/screenshots/ios/31-session-player.jpg" width="180" alt="Guided session"></td>
   </tr>
+  <tr>
+    <td><img src="../docs/screenshots/ios/36-forge-program.jpg" width="180" alt="The Forge program"></td>
+    <td><img src="../docs/screenshots/ios/40-trial-pushups.jpg" width="180" alt="Fitness trial push-up counter"></td>
+    <td><img src="../docs/screenshots/ios/43-trial-levels.jpg" width="180" alt="Starting levels after the trial"></td>
+    <td><img src="../docs/screenshots/ios/46-forge-session-harder.jpg" width="180" alt="Forge session with easier and harder swaps"></td>
+  </tr>
 </table>
 
-All 33 screenshots in [docs/screenshots/ios](../docs/screenshots/ios) are taken by the UI tour on CI
+All 48 screenshots in [docs/screenshots/ios](../docs/screenshots/ios) are taken by the UI tour on CI
 (push a commit with `[screenshots]` in its message to refresh them).
 
 What the native app adds over the web app:

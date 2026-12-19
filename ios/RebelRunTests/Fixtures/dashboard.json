@@ -232,7 +232,7 @@
     "glyph": "map",
     "name": "Holo-Cartographer",
     "tier": "bronze",
-    "unlocked_at": "2026-12-19T14:28:31Z",
+    "unlocked_at": "2026-12-19T19:40:18Z",
     "xp": 100
    },
    {
@@ -250,7 +250,7 @@
     "glyph": "boot",
     "name": "First Steps",
     "tier": "bronze",
-    "unlocked_at": "2026-12-17T14:28:31Z",
+    "unlocked_at": "2026-12-17T19:40:18Z",
     "xp": 100
    },
    {
@@ -259,28 +259,28 @@
     "glyph": "warp",
     "name": "Hyperspace Jump",
     "tier": "silver",
-    "unlocked_at": "2026-12-17T14:28:31Z",
+    "unlocked_at": "2026-12-17T19:40:18Z",
     "xp": 200
    }
   ],
   "recent_xp": [
    {
     "amount": 15,
-    "at": "2026-12-19T16:08:31Z",
+    "at": "2026-12-19T21:20:18Z",
     "label": "Mobility session",
     "reason": "session",
-    "ref": "9ab61251-5460-44a8-9571-d5d1e2305d66"
+    "ref": "d2e73b3a-9e98-4a65-8e53-44ec6ba8532b"
    },
    {
     "amount": 13,
-    "at": "2026-12-19T14:28:31Z",
+    "at": "2026-12-19T19:40:18Z",
     "label": "1.3 km run",
     "reason": "run",
-    "ref": "21a0b69f-e809-4294-b676-3c45388de279"
+    "ref": "e18d1770-f4d9-4a23-aad4-803eea1a546a"
    },
    {
     "amount": 100,
-    "at": "2026-12-19T14:28:31Z",
+    "at": "2026-12-19T19:40:18Z",
     "label": "Holo-Cartographer",
     "reason": "achievement",
     "ref": "holo_cartographer"
@@ -290,7 +290,7 @@
     "at": "2026-12-19T12:00:00Z",
     "label": "Med-bay scan",
     "reason": "checkin",
-    "ref": "b094452b-65e2-41f5-b9a4-e0cd4359ef60"
+    "ref": "1c9acfbd-a3b3-4967-a48e-26704b792e10"
    },
    {
     "amount": 300,
@@ -301,10 +301,10 @@
    },
    {
     "amount": 62,
-    "at": "2026-12-17T14:28:31Z",
+    "at": "2026-12-17T19:40:18Z",
     "label": "6.2 km run",
     "reason": "run",
-    "ref": "c49fabed-1e3a-4dc6-9b45-86284bef2346"
+    "ref": "a1d032f0-b2b4-4781-82c8-bf568ab2d168"
    }
   ],
   "streak": {
@@ -339,7 +339,7 @@
  "next_mission": {
   "briefing": "Scouts move in bursts across the dunes. Run the intervals, walk to recover, and finish feeling like you could do more.",
   "date": "2026-12-20",
-  "id": "7f6c438a-ab33-490d-ba7b-e090524492f4",
+  "id": "0f4eb7c0-78fb-4538-be24-f5b524c9d410",
   "instructions": "5 min brisk walk warm-up \u00b7 6 \u00d7 (4 min run / 1 min walk) \u00b7 5 min walk cool-down. Run at an easy, conversational effort (RPE 3\u20134/10). This first flight calibrates your droid \u2014 note how it feels, no heroics.",
   "intensity": "easy",
   "kind": "runwalk",
@@ -372,7 +372,7 @@
  },
  "plan": {
   "days_to_race": 210,
-  "id": "49e358f5-b65f-45c2-9501-10f57e60ad20",
+  "id": "777c73bc-22a1-40fe-ad2d-263c2c1088e6",
   "paces": {
    "easy": [
     468,
@@ -440,10 +440,20 @@
    "soreness": 2
   }
  },
+ "report": {
+  "end": "2026-12-13",
+  "headline": "Quiet week",
+  "seen": false,
+  "speaker": "vela",
+  "start": "2026-12-07"
+ },
  "session_suggestion": null,
  "steps": null,
  "today": "2026-12-19",
  "today_missions": [],
+ "weather": {
+  "name": "Tel Aviv"
+ },
  "week": {
   "forge_done": 0,
   "forge_planned": 0,
@@ -453,7 +463,7 @@
    {
     "briefing": "Scouts move in bursts across the dunes. Run the intervals, walk to recover, and finish feeling like you could do more.",
     "date": "2026-12-20",
-    "id": "7f6c438a-ab33-490d-ba7b-e090524492f4",
+    "id": "0f4eb7c0-78fb-4538-be24-f5b524c9d410",
     "instructions": "5 min brisk walk warm-up \u00b7 6 \u00d7 (4 min run / 1 min walk) \u00b7 5 min walk cool-down. Run at an easy, conversational effort (RPE 3\u20134/10). This first flight calibrates your droid \u2014 note how it feels, no heroics.",
     "intensity": "easy",
     "kind": "runwalk",

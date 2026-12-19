@@ -90,6 +90,11 @@ def export():
             "auto": user.profile.steps_goal_auto,
             "days": [steps_svc.day_dict(r) for r in sorted(user.step_days, key=lambda r: r.date)],
         },
+        # Heat-aware run timing: the city you picked (coordinates rounded to about 1 km).
+        "weather_location": (
+            {"name": user.profile.weather_city, "lat": user.profile.weather_lat, "lon": user.profile.weather_lon}
+            if user.profile.weather_city else None
+        ),
         # Spotify: which account is linked and your soundtracks — never the tokens.
         "spotify": (
             {"display_name": user.spotify.display_name, "soundtracks": user.spotify.settings}

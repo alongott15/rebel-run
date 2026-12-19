@@ -34,6 +34,18 @@ nudges it awake as soon as you open it, and waits patiently when saving a run.
 
 Every push to `main` redeploys automatically; database migrations run on start-up.
 
+**If Render stops deploying new versions** (it can lose track of a repository after a rename), let
+GitHub tell it instead. CI then deploys `main` only after every check has passed:
+1. Render → **rebel-run** → **Settings** → **Deploy Hook** → copy the URL. Treat it like a password:
+   anyone who has it can trigger deploys.
+2. GitHub → your repository → **Settings** → **Secrets and variables** → **Actions** →
+   **New repository secret**. Name: `RENDER_DEPLOY_HOOK_URL`, value: the URL you copied.
+3. Optional: Render → **Settings** → **Auto-Deploy** → **Off**, so Render deploys once (from the hook)
+   instead of twice.
+
+Without the secret, the "Deploy main to Render" CI step is skipped with a notice. You can always
+deploy by hand: Render → **rebel-run** → **Manual Deploy** → **Deploy latest commit**.
+
 Good to know:
 - Free Render web services get 750 hours a month, enough for one app running all month.
 - Neon's free plan has 0.5 GB of storage, which is years of runs. Download a copy now and then from

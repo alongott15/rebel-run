@@ -513,7 +513,7 @@
  "next_session": {
   "briefing": "Muscle is the engine that burns fuel even while you rest. Show up, do the rounds, go home stronger.",
   "date": "2026-12-23",
-  "id": "a60cfc3c-e776-45af-b720-92638c24ad2f",
+  "id": "1cb4a620-aa10-4662-80bb-6462bb9fc044",
   "instructions": "3-min warm-up \u00b7 rounds of 6 moves at 35 s on / 25 s off \u00b7 short cool-down. Moves: lunge, push, hips, pull, side & hips, core. Your exact exercises follow your current levels.",
   "intensity": "strength",
   "kind": "strength",
@@ -627,7 +627,7 @@
  "next_trial": {
   "briefing": "The monthly trial. Whatever the numbers say, they set next month's work at exactly the right level.",
   "date": "2026-12-21",
-  "id": "2e333b2b-5c58-4ac2-8877-818411a9f408",
+  "id": "f67a7d76-9cd2-4207-875c-6d34644e5d84",
   "instructions": "About 15 minutes: push-ups to form failure, squats for 60 s, a plank hold and a 3-minute step test with a pulse check. Your results set your levels for the next block.",
   "intensity": "test",
   "kind": "trial",
@@ -1231,7 +1231,7 @@
   {
    "baseline": true,
    "date": "2026-12-19",
-   "id": "8746f143-11c7-4230-bb70-7825901203eb",
+   "id": "fc118881-d55c-4fa7-aeb4-0443d45c0b87",
    "levels_after": {
     "calf": 3,
     "core": 3,
@@ -1257,7 +1257,7 @@
    "pushups": 14,
    "recovery_hr": 112,
    "squats": 31,
-   "started_at": "2026-12-19T15:58:31Z",
+   "started_at": "2026-12-19T21:10:18Z",
    "workout_id": null
   }
  ],

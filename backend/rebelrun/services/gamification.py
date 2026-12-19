@@ -102,7 +102,8 @@ def _end_of(d: date) -> datetime:
     return datetime.combine(d, time(23, 59))
 
 
-def compute_state(user: User, today: date | None = None) -> dict[str, Any]:
+def compute_state(user: User, today: date | None = None, *, with_events: bool = False) -> dict[str, Any]:
+    """Everything the game derives from the pilot's history. `with_events` adds every XP event (for reports)."""
     today = today or user_today(user)
     runs: list[Run] = sorted(user.runs, key=lambda r: r.started_at)
     workouts: list[PlannedWorkout] = list(
@@ -401,7 +402,7 @@ def compute_state(user: User, today: date | None = None) -> dict[str, Any]:
         achievements.append({**a, "unlocked_at": iso(u["at"]) if u else None})
 
     events_sorted = sorted(acc.events, key=lambda e: e["at"], reverse=True)
-    return {
+    out = {
         "focus": user.profile.training_focus if user.profile else "marathon",
         "xp": xp_total,
         "rank": {
@@ -424,6 +425,10 @@ def compute_state(user: User, today: date | None = None) -> dict[str, Any]:
         "recent_xp": [{**e, "at": iso(e["at"])} for e in events_sorted[:12]],
         "ranks": [{"threshold": t, "name": n} for t, n in lore.RANKS],
     }
+    if with_events:
+        out["events"] = events_sorted
+        out["unlocked_at"] = {code: u["at"] for code, u in acc.unlocked.items()}
+    return out
 
 
 def _trials(acc: _Acc, user: User) -> None:

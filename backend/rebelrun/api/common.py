@@ -70,6 +70,7 @@ def profile_dict(p: Profile) -> dict[str, Any]:
         "body_enabled": bool(p.body_enabled),
         "body_display": p.body_display or "numbers",
         "training_focus": p.training_focus or "marathon",
+        "weather_city": p.weather_city,
     }
 
 

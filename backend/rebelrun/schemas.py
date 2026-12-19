@@ -409,3 +409,24 @@ class StepsImportIn(Strict):
 class StepsSettingsIn(Strict):
     auto: bool | None = None
     goal: int | None = Field(default=None, ge=1000, le=30_000)
+
+
+class ReportSeenIn(Strict):
+    start: Date
+
+
+PLACE_RE = re.compile(r"^[\w .,'()\-]{1,120}$", re.UNICODE)
+
+
+class WeatherLocationIn(Strict):
+    name: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=120)]
+    lat: float = Field(ge=-90, le=90)
+    lon: float = Field(ge=-180, le=180)
+
+    @field_validator("name")
+    @classmethod
+    def _place(cls, v: str) -> str:
+        v = " ".join(v.split())
+        if not PLACE_RE.match(v):
+            raise ValueError("Use a plain place name.")
+        return v

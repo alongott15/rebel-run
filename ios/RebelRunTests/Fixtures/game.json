@@ -6,7 +6,7 @@
    "glyph": "boot",
    "name": "First Steps",
    "tier": "bronze",
-   "unlocked_at": "2026-12-17T14:28:31Z",
+   "unlocked_at": "2026-12-17T19:40:18Z",
    "xp": 100
   },
   {
@@ -15,7 +15,7 @@
    "glyph": "map",
    "name": "Holo-Cartographer",
    "tier": "bronze",
-   "unlocked_at": "2026-12-19T14:28:31Z",
+   "unlocked_at": "2026-12-19T19:40:18Z",
    "xp": 100
   },
   {
@@ -42,7 +42,7 @@
    "glyph": "warp",
    "name": "Hyperspace Jump",
    "tier": "silver",
-   "unlocked_at": "2026-12-17T14:28:31Z",
+   "unlocked_at": "2026-12-17T19:40:18Z",
    "xp": 200
   },
   {
@@ -60,7 +60,7 @@
    "glyph": "5k",
    "name": "5K Holo-Badge",
    "tier": "bronze",
-   "unlocked_at": "2026-12-17T14:28:31Z",
+   "unlocked_at": "2026-12-17T19:40:18Z",
    "xp": 150
   },
   {
@@ -568,21 +568,21 @@
  "recent_xp": [
   {
    "amount": 15,
-   "at": "2026-12-19T16:08:31Z",
+   "at": "2026-12-19T21:20:18Z",
    "label": "Mobility session",
    "reason": "session",
-   "ref": "9ab61251-5460-44a8-9571-d5d1e2305d66"
+   "ref": "d2e73b3a-9e98-4a65-8e53-44ec6ba8532b"
   },
   {
    "amount": 13,
-   "at": "2026-12-19T14:28:31Z",
+   "at": "2026-12-19T19:40:18Z",
    "label": "1.3 km run",
    "reason": "run",
-   "ref": "21a0b69f-e809-4294-b676-3c45388de279"
+   "ref": "e18d1770-f4d9-4a23-aad4-803eea1a546a"
   },
   {
    "amount": 100,
-   "at": "2026-12-19T14:28:31Z",
+   "at": "2026-12-19T19:40:18Z",
    "label": "Holo-Cartographer",
    "reason": "achievement",
    "ref": "holo_cartographer"
@@ -592,7 +592,7 @@
    "at": "2026-12-19T12:00:00Z",
    "label": "Med-bay scan",
    "reason": "checkin",
-   "ref": "b094452b-65e2-41f5-b9a4-e0cd4359ef60"
+   "ref": "1c9acfbd-a3b3-4967-a48e-26704b792e10"
   },
   {
    "amount": 300,
@@ -603,28 +603,28 @@
   },
   {
    "amount": 62,
-   "at": "2026-12-17T14:28:31Z",
+   "at": "2026-12-17T19:40:18Z",
    "label": "6.2 km run",
    "reason": "run",
-   "ref": "c49fabed-1e3a-4dc6-9b45-86284bef2346"
+   "ref": "a1d032f0-b2b4-4781-82c8-bf568ab2d168"
   },
   {
    "amount": 100,
-   "at": "2026-12-17T14:28:31Z",
+   "at": "2026-12-17T19:40:18Z",
    "label": "First Steps",
    "reason": "achievement",
    "ref": "first_steps"
   },
   {
    "amount": 200,
-   "at": "2026-12-17T14:28:31Z",
+   "at": "2026-12-17T19:40:18Z",
    "label": "Hyperspace Jump",
    "reason": "achievement",
    "ref": "hyperspace_jump"
   },
   {
    "amount": 150,
-   "at": "2026-12-17T14:28:31Z",
+   "at": "2026-12-17T19:40:18Z",
    "label": "5K Holo-Badge",
    "reason": "achievement",
    "ref": "holo_5k"
@@ -634,21 +634,21 @@
    "at": "2026-12-16T08:00:00Z",
    "label": "Weigh-in logged",
    "reason": "weigh_in",
-   "ref": "33de2513-f641-4aad-be4f-1b4890801342"
+   "ref": "a0e172e7-831c-49af-9e2b-79fb69e065ce"
   },
   {
    "amount": 5,
    "at": "2026-12-15T08:00:00Z",
    "label": "Weigh-in logged",
    "reason": "weigh_in",
-   "ref": "290deb0c-e308-4609-a898-34ed9f8319d2"
+   "ref": "17370b6a-641d-49f1-9caa-3e5c9c5b16c9"
   },
   {
    "amount": 5,
    "at": "2026-12-14T08:00:00Z",
    "label": "Weigh-in logged",
    "reason": "weigh_in",
-   "ref": "5ce25512-3f67-4ecb-a263-0015dbbd24fb"
+   "ref": "87758ba9-eeb1-4da2-99d2-0897663a5427"
   }
  ],
  "streak": {

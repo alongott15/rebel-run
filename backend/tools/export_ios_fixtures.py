@@ -18,6 +18,9 @@ from conftest import ApiClient  # noqa: E402
 
 from rebelrun import create_app  # noqa: E402
 from rebelrun.extensions import db  # noqa: E402
+from rebelrun.models import User  # noqa: E402
+from rebelrun.services import weather as wx  # noqa: E402
+from test_report_weather import FakeOpenMeteo  # noqa: E402
 
 
 def main(out_dir: str) -> None:
@@ -34,6 +37,11 @@ def main(out_dir: str) -> None:
             return resp.json
 
         user = c.register(name="Fixture Pilot")
+        # Enlisted five weeks ago, so a weekly report exists.
+        pilot = db.session.scalar(db.select(User))
+        pilot.created_at = pilot.created_at - timedelta(days=35)
+        db.session.commit()
+        wx._get_json = FakeOpenMeteo()  # never call the real weather service from a fixture run
         (out / "user.json").write_text(json.dumps(user, indent=1, sort_keys=True) + "\n")
         save("auth_config", c.get("/api/auth/config"))
         race = (date.today() + timedelta(weeks=30)).isoformat()
@@ -73,7 +81,12 @@ def main(out_dir: str) -> None:
             "duration_sec": 900, "rpe": 3,
         }))
         save("training_sessions", c.get("/api/sessions"))
+        save("weather_places", c.get("/api/weather/places?q=Tel%20Aviv"))
+        save("weather_location", c.c.put("/api/weather/location", json={"name": "Tel Aviv", "lat": 32.08, "lon": 34.78},
+                                         headers={"X-CSRF-Token": c.csrf() or ""}))
+        save("weather", c.get("/api/weather"))
         save("dashboard", c.get("/api/dashboard"))
+        save("report", c.get("/api/report/week"))
         save("game", c.get("/api/game"))
         save("stats", c.get("/api/stats"))
         save("hangar", c.get("/api/hangar"))

@@ -1,0 +1,24 @@
+{
+ "attribution": {
+  "name": "Open-Meteo.com",
+  "url": "https://open-meteo.com/"
+ },
+ "places": [
+  {
+   "country_code": "IL",
+   "label": "Tel Aviv, Tel Aviv District, Israel",
+   "lat": 32.08,
+   "lon": 34.78,
+   "name": "Tel Aviv",
+   "region": "Tel Aviv District, Israel"
+  },
+  {
+   "country_code": "",
+   "label": "Tel Aviv Port, Israel",
+   "lat": 32.1,
+   "lon": 34.77,
+   "name": "Tel Aviv Port",
+   "region": "Israel"
+  }
+ ]
+}

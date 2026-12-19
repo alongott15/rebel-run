@@ -232,7 +232,7 @@
     "glyph": "gauge",
     "name": "Baseline Logged",
     "tier": "bronze",
-    "unlocked_at": "2026-12-19T15:58:31Z",
+    "unlocked_at": "2026-12-19T21:10:18Z",
     "xp": 100
    },
    {
@@ -241,7 +241,7 @@
     "glyph": "map",
     "name": "Holo-Cartographer",
     "tier": "bronze",
-    "unlocked_at": "2026-12-19T14:28:31Z",
+    "unlocked_at": "2026-12-19T19:40:18Z",
     "xp": 100
    },
    {
@@ -259,49 +259,49 @@
     "glyph": "boot",
     "name": "First Steps",
     "tier": "bronze",
-    "unlocked_at": "2026-12-17T14:28:31Z",
+    "unlocked_at": "2026-12-17T19:40:18Z",
     "xp": 100
    }
   ],
   "recent_xp": [
    {
-    "amount": 5,
-    "at": "2026-12-19T21:00:00Z",
-    "label": "Step goal reached",
-    "reason": "steps",
-    "ref": "23706d26-e23b-4ef0-887c-643b5b12fbd6"
-   },
-   {
     "amount": 15,
-    "at": "2026-12-19T16:08:31Z",
+    "at": "2026-12-19T21:20:18Z",
     "label": "Mobility session",
     "reason": "session",
-    "ref": "9ab61251-5460-44a8-9571-d5d1e2305d66"
+    "ref": "d2e73b3a-9e98-4a65-8e53-44ec6ba8532b"
    },
    {
     "amount": 100,
-    "at": "2026-12-19T15:58:31Z",
+    "at": "2026-12-19T21:10:18Z",
     "label": "Fitness trial",
     "reason": "trial",
-    "ref": "8746f143-11c7-4230-bb70-7825901203eb"
+    "ref": "fc118881-d55c-4fa7-aeb4-0443d45c0b87"
    },
    {
     "amount": 100,
-    "at": "2026-12-19T15:58:31Z",
+    "at": "2026-12-19T21:10:18Z",
     "label": "Baseline Logged",
     "reason": "achievement",
     "ref": "trial_first"
    },
    {
+    "amount": 5,
+    "at": "2026-12-19T21:00:00Z",
+    "label": "Step goal reached",
+    "reason": "steps",
+    "ref": "596d3e95-55f5-45fa-8f9e-6a839b5e2015"
+   },
+   {
     "amount": 13,
-    "at": "2026-12-19T14:28:31Z",
+    "at": "2026-12-19T19:40:18Z",
     "label": "1.3 km run",
     "reason": "run",
-    "ref": "21a0b69f-e809-4294-b676-3c45388de279"
+    "ref": "e18d1770-f4d9-4a23-aad4-803eea1a546a"
    },
    {
     "amount": 100,
-    "at": "2026-12-19T14:28:31Z",
+    "at": "2026-12-19T19:40:18Z",
     "label": "Holo-Cartographer",
     "reason": "achievement",
     "ref": "holo_cartographer"
@@ -340,7 +340,7 @@
  "next_mission": {
   "briefing": "Brakka wants your heart strong as well as your frame. Keep it conversational and come back hungry for the next session.",
   "date": "2026-12-19",
-  "id": "6303dd01-2d77-405f-bafa-c037fafb9159",
+  "id": "6d4d9fab-5c48-45a8-b5dc-b3720fcc8363",
   "instructions": "5 min brisk walk warm-up \u00b7 7 \u00d7 (4 min run / 1 min walk) \u00b7 5 min walk cool-down. Easy, conversational effort (RPE 3\u20134/10).",
   "intensity": "easy",
   "kind": "runwalk",
@@ -373,7 +373,7 @@
  },
  "plan": {
   "days_to_race": 210,
-  "id": "49e358f5-b65f-45c2-9501-10f57e60ad20",
+  "id": "777c73bc-22a1-40fe-ad2d-263c2c1088e6",
   "paces": {
    "easy": [
     468,
@@ -441,6 +441,13 @@
    "soreness": 2
   }
  },
+ "report": {
+  "end": "2026-12-13",
+  "headline": "Quiet week",
+  "seen": false,
+  "speaker": "brakka",
+  "start": "2026-12-07"
+ },
  "session_suggestion": null,
  "steps": {
   "auto": true,
@@ -469,7 +476,7 @@
   {
    "briefing": "Brakka wants your heart strong as well as your frame. Keep it conversational and come back hungry for the next session.",
    "date": "2026-12-19",
-   "id": "6303dd01-2d77-405f-bafa-c037fafb9159",
+   "id": "6d4d9fab-5c48-45a8-b5dc-b3720fcc8363",
    "instructions": "5 min brisk walk warm-up \u00b7 7 \u00d7 (4 min run / 1 min walk) \u00b7 5 min walk cool-down. Easy, conversational effort (RPE 3\u20134/10).",
    "intensity": "easy",
    "kind": "runwalk",
@@ -501,6 +508,9 @@
    "xp": 50
   }
  ],
+ "weather": {
+  "name": "Tel Aviv"
+ },
  "week": {
   "forge_done": 0,
   "forge_planned": 0,
@@ -510,7 +520,7 @@
    {
     "briefing": "Brakka wants your heart strong as well as your frame. Keep it conversational and come back hungry for the next session.",
     "date": "2026-12-19",
-    "id": "6303dd01-2d77-405f-bafa-c037fafb9159",
+    "id": "6d4d9fab-5c48-45a8-b5dc-b3720fcc8363",
     "instructions": "5 min brisk walk warm-up \u00b7 7 \u00d7 (4 min run / 1 min walk) \u00b7 5 min walk cool-down. Easy, conversational effort (RPE 3\u20134/10).",
     "intensity": "easy",
     "kind": "runwalk",
@@ -544,7 +554,7 @@
    {
     "briefing": "A patrol around the foundry perimeter. Easy legs, easy breathing: this run feeds the Forge, it doesn't compete with it.",
     "date": "2026-12-20",
-    "id": "c9c4cf30-a9c8-4645-8884-3ca23e80c71c",
+    "id": "90687297-eb55-45e9-a843-e06e0cbb9f3e",
     "instructions": "5 min brisk walk warm-up \u00b7 6 \u00d7 (4 min run / 1 min walk) \u00b7 5 min walk cool-down. Easy, conversational effort (RPE 3\u20134/10).",
     "intensity": "easy",
     "kind": "runwalk",

@@ -1,0 +1,81 @@
+{
+ "report": {
+  "badges": [],
+  "body": {
+   "change_kg": -0.3,
+   "direction": "down",
+   "weigh_ins": 7
+  },
+  "complete": true,
+  "end": "2026-12-13",
+  "focus": "marathon",
+  "forge": {
+   "done": 0,
+   "missed": 0,
+   "planned": 0
+  },
+  "headline": "Quiet week",
+  "lines": [
+   "A quiet week on the logbook.",
+   "Next week: 1 mission on the board."
+  ],
+  "medbay": {
+   "checkins": 0,
+   "readiness": null,
+   "red_days": 0
+  },
+  "missed": 0,
+  "next_start": null,
+  "next_week": {
+   "first": {
+    "date": "2026-12-20",
+    "id": "0f4eb7c0-78fb-4538-be24-f5b524c9d410",
+    "kind": "runwalk",
+    "target_distance_km": 4.7,
+    "title": "Calibration Flight",
+    "weekday": "Sunday"
+   },
+   "forge": 0,
+   "key": null,
+   "km_planned": 4.7,
+   "missions": 1,
+   "runs": 1,
+   "start": "2026-12-14",
+   "trial": false
+  },
+  "prev_start": "2026-11-30",
+  "runs": {
+   "completed": 0,
+   "km": 0.0,
+   "km_planned": 0,
+   "logged": 0,
+   "longest_km": 0.0,
+   "missed": 0,
+   "partial": 0,
+   "planned": 0,
+   "seconds": 0
+  },
+  "sector": {
+   "cleared": false,
+   "flawless": false,
+   "missions": 0,
+   "score": null
+  },
+  "seen": false,
+  "sessions": {
+   "minutes": 0,
+   "mobility": 0,
+   "strength": 0
+  },
+  "speaker": "vela",
+  "start": "2026-12-07",
+  "steps": null,
+  "strength_missions": {
+   "done": 0,
+   "planned": 0
+  },
+  "trial_planned": false,
+  "trials": [],
+  "xp": 15
+ }
+}

@@ -112,6 +112,11 @@ class Config:
     SPOTIFY_ACCOUNTS_BASE = os.environ.get("SPOTIFY_ACCOUNTS_BASE", "https://accounts.spotify.com")
     SPOTIFY_API_BASE = os.environ.get("SPOTIFY_API_BASE", "https://api.spotify.com/v1")
 
+    # Heat-aware run timing uses Open-Meteo (free, no key). WEATHER_ENABLED=false turns it off.
+    WEATHER_ENABLED = _bool("WEATHER_ENABLED", True)
+    WEATHER_API_BASE = os.environ.get("WEATHER_API_BASE", "https://api.open-meteo.com/v1")
+    GEOCODING_API_BASE = os.environ.get("GEOCODING_API_BASE", "https://geocoding-api.open-meteo.com/v1")
+
     # Native iOS app IDs allowed to use this domain's passkeys, e.g. "ABCDE12345.run.rebel.app"
     # (Team ID + bundle ID). Served at /.well-known/apple-app-site-association.
     APPLE_APP_IDS = [a.strip() for a in os.environ.get("APPLE_APP_IDS", "").split(",") if a.strip()]
@@ -135,6 +140,8 @@ class TestingConfig(Config):
     SPOTIFY_CLIENT_ID = "test-client-id"
     SPOTIFY_ACCOUNTS_BASE = "https://accounts.spotify.test"
     SPOTIFY_API_BASE = "https://api.spotify.test/v1"
+    WEATHER_API_BASE = "https://weather.test/v1"
+    GEOCODING_API_BASE = "https://geocoding.test/v1"
     SECRET_KEY = "test-secret-key-that-is-long-enough-1234567890"  # noqa: S105  # nosec B105
     # Set TEST_DATABASE_URL to run the suite against PostgreSQL (CI does).
     SQLALCHEMY_DATABASE_URI = database_url(os.environ.get("TEST_DATABASE_URL"), "sqlite://")
@@ -172,6 +179,9 @@ def validate_production(cfg: Config) -> None:
         problems.append("REGISTRATION_MODE must be first_user, invite, open or closed")
     if cfg.SPOTIFY_ACCOUNTS_BASE != "https://accounts.spotify.com" or cfg.SPOTIFY_API_BASE != "https://api.spotify.com/v1":
         problems.append("SPOTIFY_ACCOUNTS_BASE / SPOTIFY_API_BASE overrides are for local development only")
+    if (cfg.WEATHER_API_BASE != "https://api.open-meteo.com/v1"
+            or cfg.GEOCODING_API_BASE != "https://geocoding-api.open-meteo.com/v1"):
+        problems.append("WEATHER_API_BASE / GEOCODING_API_BASE overrides are for local development only")
     if cfg.REGISTRATION_MODE == "invite" and len(cfg.INVITE_CODE) < 12:
         problems.append("INVITE_CODE must be at least 12 characters when REGISTRATION_MODE=invite")
     if problems:

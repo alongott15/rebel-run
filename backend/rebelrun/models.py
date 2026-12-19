@@ -138,6 +138,12 @@ class Profile(db.Model):
     steps_goal_auto: Mapped[bool] = mapped_column(Boolean, default=True, server_default=sa_true())
     steps_goal_set_on: Mapped[date | None] = mapped_column(Date)  # last weekly review
     steps_goal_started: Mapped[date | None] = mapped_column(Date)  # days from here on count toward the goal
+    # Weekly mission report: Monday of the last report the pilot opened.
+    report_seen: Mapped[date | None] = mapped_column(Date)
+    # Heat-aware run timing: a city chosen by the pilot (coordinates rounded to ~1 km, never GPS).
+    weather_city: Mapped[str | None] = mapped_column(String(120))
+    weather_lat: Mapped[float | None] = mapped_column(Float)
+    weather_lon: Mapped[float | None] = mapped_column(Float)
 
     user: Mapped[User] = relationship(back_populates="profile")
 

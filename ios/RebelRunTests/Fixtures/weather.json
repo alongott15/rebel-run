@@ -1,0 +1,312 @@
+{
+ "advice": {
+  "date": "2026-12-20",
+  "is_today": false,
+  "level": "ok",
+  "minutes": 39,
+  "mission": {
+   "id": "0f4eb7c0-78fb-4538-be24-f5b524c9d410",
+   "kind": "runwalk",
+   "title": "Calibration Flight"
+  },
+  "peak": {
+   "feels": 34.0,
+   "hour": 14
+  },
+  "sunrise": "05:40",
+  "sunset": "16:45",
+  "tips": [
+   "Comfortable conditions in that window.",
+   "Avoid 14:00, when it feels like 34\u00b0C."
+  ],
+  "window": {
+   "dark": false,
+   "end": "07:00",
+   "feels_max": 20.8,
+   "humidity_max": 55,
+   "start": "06:00",
+   "start_hour": 6,
+   "temp_max": 19.8,
+   "uv_max": 1.0
+  }
+ },
+ "attribution": {
+  "name": "Open-Meteo.com",
+  "url": "https://open-meteo.com/"
+ },
+ "days": [
+  {
+   "date": "2026-12-19",
+   "hours": [
+    {
+     "feels": 18.0,
+     "hour": 5,
+     "humidity": 55,
+     "temp": 17.0,
+     "uv": 1.0
+    },
+    {
+     "feels": 20.8,
+     "hour": 6,
+     "humidity": 55,
+     "temp": 19.8,
+     "uv": 1.0
+    },
+    {
+     "feels": 23.5,
+     "hour": 7,
+     "humidity": 55,
+     "temp": 22.5,
+     "uv": 1.0
+    },
+    {
+     "feels": 26.0,
+     "hour": 8,
+     "humidity": 55,
+     "temp": 25.0,
+     "uv": 1.0
+    },
+    {
+     "feels": 28.3,
+     "hour": 9,
+     "humidity": 55,
+     "temp": 27.3,
+     "uv": 1.0
+    },
+    {
+     "feels": 30.3,
+     "hour": 10,
+     "humidity": 55,
+     "temp": 29.3,
+     "uv": 8.0
+    },
+    {
+     "feels": 31.9,
+     "hour": 11,
+     "humidity": 55,
+     "temp": 30.9,
+     "uv": 8.0
+    },
+    {
+     "feels": 33.0,
+     "hour": 12,
+     "humidity": 55,
+     "temp": 32.0,
+     "uv": 8.0
+    },
+    {
+     "feels": 33.8,
+     "hour": 13,
+     "humidity": 55,
+     "temp": 32.8,
+     "uv": 8.0
+    },
+    {
+     "feels": 34.0,
+     "hour": 14,
+     "humidity": 55,
+     "temp": 33.0,
+     "uv": 8.0
+    },
+    {
+     "feels": 33.8,
+     "hour": 15,
+     "humidity": 55,
+     "temp": 32.8,
+     "uv": 8.0
+    },
+    {
+     "feels": 33.0,
+     "hour": 16,
+     "humidity": 55,
+     "temp": 32.0,
+     "uv": 1.0
+    },
+    {
+     "feels": 31.9,
+     "hour": 17,
+     "humidity": 55,
+     "temp": 30.9,
+     "uv": 1.0
+    },
+    {
+     "feels": 30.3,
+     "hour": 18,
+     "humidity": 55,
+     "temp": 29.3,
+     "uv": 1.0
+    },
+    {
+     "feels": 28.3,
+     "hour": 19,
+     "humidity": 55,
+     "temp": 27.3,
+     "uv": 1.0
+    },
+    {
+     "feels": 26.0,
+     "hour": 20,
+     "humidity": 55,
+     "temp": 25.0,
+     "uv": 1.0
+    },
+    {
+     "feels": 23.5,
+     "hour": 21,
+     "humidity": 55,
+     "temp": 22.5,
+     "uv": 1.0
+    },
+    {
+     "feels": 20.8,
+     "hour": 22,
+     "humidity": 55,
+     "temp": 19.8,
+     "uv": 1.0
+    }
+   ],
+   "sunrise": "05:40",
+   "sunset": "16:45"
+  },
+  {
+   "date": "2026-12-20",
+   "hours": [
+    {
+     "feels": 18.0,
+     "hour": 5,
+     "humidity": 55,
+     "temp": 17.0,
+     "uv": 1.0
+    },
+    {
+     "feels": 20.8,
+     "hour": 6,
+     "humidity": 55,
+     "temp": 19.8,
+     "uv": 1.0
+    },
+    {
+     "feels": 23.5,
+     "hour": 7,
+     "humidity": 55,
+     "temp": 22.5,
+     "uv": 1.0
+    },
+    {
+     "feels": 26.0,
+     "hour": 8,
+     "humidity": 55,
+     "temp": 25.0,
+     "uv": 1.0
+    },
+    {
+     "feels": 28.3,
+     "hour": 9,
+     "humidity": 55,
+     "temp": 27.3,
+     "uv": 1.0
+    },
+    {
+     "feels": 30.3,
+     "hour": 10,
+     "humidity": 55,
+     "temp": 29.3,
+     "uv": 8.0
+    },
+    {
+     "feels": 31.9,
+     "hour": 11,
+     "humidity": 55,
+     "temp": 30.9,
+     "uv": 8.0
+    },
+    {
+     "feels": 33.0,
+     "hour": 12,
+     "humidity": 55,
+     "temp": 32.0,
+     "uv": 8.0
+    },
+    {
+     "feels": 33.8,
+     "hour": 13,
+     "humidity": 55,
+     "temp": 32.8,
+     "uv": 8.0
+    },
+    {
+     "feels": 34.0,
+     "hour": 14,
+     "humidity": 55,
+     "temp": 33.0,
+     "uv": 8.0
+    },
+    {
+     "feels": 33.8,
+     "hour": 15,
+     "humidity": 55,
+     "temp": 32.8,
+     "uv": 8.0
+    },
+    {
+     "feels": 33.0,
+     "hour": 16,
+     "humidity": 55,
+     "temp": 32.0,
+     "uv": 1.0
+    },
+    {
+     "feels": 31.9,
+     "hour": 17,
+     "humidity": 55,
+     "temp": 30.9,
+     "uv": 1.0
+    },
+    {
+     "feels": 30.3,
+     "hour": 18,
+     "humidity": 55,
+     "temp": 29.3,
+     "uv": 1.0
+    },
+    {
+     "feels": 28.3,
+     "hour": 19,
+     "humidity": 55,
+     "temp": 27.3,
+     "uv": 1.0
+    },
+    {
+     "feels": 26.0,
+     "hour": 20,
+     "humidity": 55,
+     "temp": 25.0,
+     "uv": 1.0
+    },
+    {
+     "feels": 23.5,
+     "hour": 21,
+     "humidity": 55,
+     "temp": 22.5,
+     "uv": 1.0
+    },
+    {
+     "feels": 20.8,
+     "hour": 22,
+     "humidity": 55,
+     "temp": 19.8,
+     "uv": 1.0
+    }
+   ],
+   "sunrise": "05:40",
+   "sunset": "16:45"
+  }
+ ],
+ "location": {
+  "lat": 32.08,
+  "lon": 34.78,
+  "name": "Tel Aviv"
+ },
+ "now": "2026-12-19T23:40",
+ "timezone": "Asia/Jerusalem"
+}

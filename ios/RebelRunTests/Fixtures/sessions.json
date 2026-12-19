@@ -1,11 +1,11 @@
 {
  "sessions": [
   {
-   "created_at": "2026-12-19T16:28:31Z",
+   "created_at": "2026-12-19T21:40:18Z",
    "current": true,
-   "id": "a62554c2-66c5-49d3-830d-01ddfd1695b9",
+   "id": "dce66323-d3d6-433f-b916-95200ce96d9e",
    "ip": "127.0.0.1",
-   "last_seen_at": "2026-12-19T16:28:31Z",
+   "last_seen_at": "2026-12-19T21:40:18Z",
    "method": "password",
    "user_agent": "Werkzeug/3.1.9"
   }

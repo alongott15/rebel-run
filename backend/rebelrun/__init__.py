@@ -76,13 +76,16 @@ def _register_blueprints(app: Flask) -> None:
         passkeys,
         plan,
         recovery,
+        report,
         runs,
         sessions,
         spotify,
         steps,
+        weather,
     )
 
-    for mod in (auth, passkeys, account, plan, runs, game, calendar, hangar, recovery, spotify, body, sessions, forge, steps):
+    for mod in (auth, passkeys, account, plan, runs, game, calendar, hangar, recovery, spotify, body, sessions, forge, steps,
+                report, weather):
         app.register_blueprint(mod.bp)
 
     @app.get("/api/health")

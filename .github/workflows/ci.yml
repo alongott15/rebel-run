@@ -130,3 +130,39 @@ jobs:
       - name: Compose file is valid
         run: docker compose config -q
 
+
+  render:
+    name: Deploy main to Render
+    runs-on: ubuntu-latest
+    needs: [backend, backend-postgres, frontend, docker]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    concurrency:
+      group: render-deploy
+      cancel-in-progress: false
+    steps:
+      - name: Call the Render deploy hook (only after every check passed)
+        env:
+          HOOK: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "::notice title=Render deploy skipped::Add the RENDER_DEPLOY_HOOK_URL repository secret to deploy main automatically (docs/DEPLOY.md)."
+            exit 0
+          fi
+          case "$HOOK" in
+            https://api.render.com/deploy/*) ;;
+            *) echo "::error::RENDER_DEPLOY_HOOK_URL must be a Render deploy hook (https://api.render.com/deploy/...)."; exit 1 ;;
+          esac
+          code=$(curl -sS -X POST --retry 3 --retry-delay 10 -o /dev/null -w "%{http_code}" "$HOOK")
+          echo "Render answered HTTP $code"
+          case "$code" in 2*) ;; *) exit 1 ;; esac
+      - name: Wait for the new version to answer
+        run: |
+          # Free Render services sleep when idle and builds take several minutes; this only reports.
+          for i in $(seq 1 30); do
+            if curl -fsS --max-time 20 https://rebel-run.onrender.com/api/health >/dev/null 2>&1; then
+              echo "The server answers (attempt $i). Render finishes the new build in the background."
+              exit 0
+            fi
+            sleep 20
+          done
+          echo "::warning::The server didn't answer within 10 minutes. Check the Render dashboard."

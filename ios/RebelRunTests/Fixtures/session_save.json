@@ -22,7 +22,7 @@
  },
  "session": {
   "duration_sec": 900,
-  "id": "9ab61251-5460-44a8-9571-d5d1e2305d66",
+  "id": "d2e73b3a-9e98-4a65-8e53-44ec6ba8532b",
   "kind": "mobility",
   "level": 1,
   "local_date": "2026-12-19",
@@ -30,7 +30,7 @@
   "routine": "nimbara_flow",
   "routine_name": "Nimbara flow",
   "rpe": 3,
-  "started_at": "2026-12-19T16:08:31Z",
+  "started_at": "2026-12-19T21:20:18Z",
   "workout_id": null
  }
 }

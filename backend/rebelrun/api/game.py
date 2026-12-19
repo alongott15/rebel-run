@@ -4,12 +4,13 @@ from __future__ import annotations
 
 from datetime import timedelta
 
-from flask import Blueprint, jsonify
+from flask import Blueprint, current_app, jsonify
 
 from ..extensions import db
 from ..models import Run, TrainingSession
 from ..security.sessions import current_user, login_required
 from ..services import forge, lore, routines
+from ..services import report as report_svc
 from ..services import steps as steps_svc
 from ..services.forge import FORGE_STATION
 from ..services.gamification import compute_state, monday_of, user_today, workout_status
@@ -116,6 +117,12 @@ def dashboard():
             "recovery": recovery_block(user, state["heat"]["level"]),
             "body": _body_card(user, today),
             "session_suggestion": _session_suggestion(user, today, today_missions),
+            "report": report_svc.teaser(user, state, report_svc.now_local(user)),
+            # Clients fetch /api/weather on their own so a slow weather service never delays the dashboard.
+            "weather": (
+                {"name": user.profile.weather_city}
+                if user.profile.weather_city and current_app.config["WEATHER_ENABLED"] else None
+            ),
         }
     )
 

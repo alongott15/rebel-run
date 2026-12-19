@@ -79,7 +79,8 @@ final class AppTourUITests: XCTestCase {
         tapWhenReady(app.buttons["Connect"])
 
         // Enlist
-        tapWhenReady(app.segmentedControls.buttons["Enlist"])
+        // A freshly booted simulator can take a while over its first request.
+        tapWhenReady(app.segmentedControls.buttons["Enlist"], timeout: 60)
         type("Alon", into: app.textFields["nameField"])
         type("pilot\(Int(Date().timeIntervalSince1970))@rebel.run", into: app.textFields["emailField"])
         type("nebula runner 42 kilometres", into: app.secureTextFields["passwordField"])

@@ -65,6 +65,14 @@ final class AppTourUITests: XCTestCase {
 
     private func pause(_ s: TimeInterval) { RunLoop.current.run(until: Date().addingTimeInterval(s)) }
 
+    /// Taps a button that closes its screen, again if the first tap landed during an animation.
+    private func tapUntilGone(_ e: XCUIElement) {
+        for _ in 0..<4 where e.exists {
+            if e.isHittable { e.tap() }
+            pause(1.5)
+        }
+    }
+
     /// Taps a field until it has keyboard focus, then types.
     private func type(_ text: String, into field: XCUIElement, file: StaticString = #filePath, line: UInt = #line) {
         XCTAssertTrue(field.waitForExistence(timeout: 10), "\(field) never appeared", file: file, line: line)
@@ -260,7 +268,7 @@ final class AppTourUITests: XCTestCase {
         XCTAssertTrue(app.buttons["Discard"].waitForExistence(timeout: 10))
         pause(1)
         snap("session-complete")
-        app.buttons["Discard"].tap()
+        tapUntilGone(app.buttons["Discard"])
 
         // The command deck now carries the weight card
         tapWhenReady(app.tabBars.buttons["Base"])
@@ -371,7 +379,7 @@ final class AppTourUITests: XCTestCase {
             tapWhenReady(app.buttons["End"])
             tapWhenReady(app.buttons["End session"])
             XCTAssertTrue(app.buttons["Discard"].waitForExistence(timeout: 10))
-            app.buttons["Discard"].tap()
+            tapUntilGone(app.buttons["Discard"])
         }
 
         // The command deck in bodyweight focus

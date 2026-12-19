@@ -136,10 +136,10 @@ country's App Store. If either one is missing for you, use Sideloadly.
 
 - The widgets and Live Activity are an app extension, so the app uses 2 of the free
   account's App IDs (10 per week).
-- **Widgets** read today's mission from an App Group shared with the app. Sideloadly and AltStore
-  normally register it for a free Apple ID (sometimes under a slightly different name, which the app
-  detects). If an installer doesn't, the widget says "This install can't share data with widgets"
-  and everything else works. Add it from the Home Screen (long-press → **Edit** → **Add Widget** →
+- **Widgets** read today's mission from an App Group shared with the app. Installers that support
+  App Groups register it with your Apple ID (sometimes under a slightly different name, which the app
+  detects from its provisioning profile). If an installer doesn't, the widget says "This install
+  can't share data with widgets" and everything else works. Add it from the Home Screen (long-press → **Edit** → **Add Widget** →
   Rebel Run) or the Lock Screen (long-press → **Customize** → Lock Screen → add widgets).
 - Apple Health needs the HealthKit capability. If your install route can't enable it for a free
   account, the app tells you, and everything else keeps working (GPX import still brings in watch

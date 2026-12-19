@@ -285,7 +285,7 @@ Production refuses to start with a weak secret, a non-HTTPS origin or insecure c
 
 - **Web app on iPhone:** iOS pauses web apps when the screen locks, so the PWA keeps the screen awake during runs. The **native app** has no such limit (background location, Live Activity).
 - **Apple Health** is native-app only (runs, workouts, steps, sleep and body weight); the web app uses GPX import as the bridge for runs.
-- **Widgets** need the installer to grant an App Group. Sideloadly and AltStore with a free Apple ID usually do; if not, the widget shows a short note instead of your mission and the app works as normal.
+- **Widgets** need the installer to grant an App Group (shared storage between the app and its widget). Whether a free-account install gets one depends on the tool; if it doesn't, the widget shows a short note instead of your mission and the app works as normal.
 - **Free Render servers sleep** after about 15 idle minutes. The first request then takes up to a minute; both apps show a "waking the server" notice meanwhile.
 - **The fuel plan is an estimate.** Energy needs vary by person; adjust by how training feels, and check with a doctor before combining a calorie deficit with marathon training.
 - **Passkeys in the native app** need a paid Apple Developer account (Associated Domains); password sign-in works with a free account.

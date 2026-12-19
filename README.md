@@ -72,14 +72,14 @@ rewards consistency rather than heroics.
 ### The game
 - **Ranks** from Cadet to Grandmaster — plus *Legend of the Long Run* when you finish.
 - **XP** for kilometres and completed missions, **weekly sector bonuses**, and **hyperlane streaks** (weeks in a row hitting ≥ 80% of missions — rest days never break a streak).
-- **37 achievements** (First Steps, Dawn Patrol, Comeback Pilot, Half the Galaxy, Through the Wall, Med-Bay Regular, Reinforced Hull, planet liberations…).
+- **46 achievements** (First Steps, Dawn Patrol, Comeback Pilot, Half the Galaxy, Through the Wall, Med-Bay Regular, Reinforced Hull, Stronger Than Last Month, Million-Step March, planet liberations…).
 - **BX-42**, your coaching droid, with context-aware messages.
 - **Reactor heat**: an acute:chronic workload gauge that warns when this week is far above your 4-week average.
 - **Anti-overtraining by design:** XP per km is capped at 125% of the planned distance, so running further than planned earns nothing extra.
 - Pick your **blade colour** (cyan, emerald, violet, amber, crimson), and it themes the whole UI. An opening crawl starts your campaign.
 
 ### Characters along the way
-- **14 original characters**, each with a holo-portrait, bio and their own voice: Commander Vela Tor, BX-42, Quartermaster Juno Pell (who runs the galley and your fuel plan), a **rebel ally** who coaches you through each planet's training phase (Sabo Renn, Kiri Vos, Ranger Tamsin Oak, Dax Ember, Baroness Seraphine Aerin) and a **Dominion boss** guarding its long runs (Sandlord Grusk, Frost Marshal Ysolde, Warden-9, Admiral Vorrhal, the Tempest Engine) — all the way to **Regent Vane** and his Wall at kilometre 32.
+- **15 original characters**, each with a holo-portrait, bio and their own voice: Commander Vela Tor, BX-42, Quartermaster Juno Pell (who runs the galley and your fuel plan), Forgemaster Brakka Vey (who runs the bodyweight program), a **rebel ally** who coaches you through each planet's training phase (Sabo Renn, Kiri Vos, Ranger Tamsin Oak, Dax Ember, Baroness Seraphine Aerin) and a **Dominion boss** guarding its long runs (Sandlord Grusk, Frost Marshal Ysolde, Warden-9, Admiral Vorrhal, the Tempest Engine) — all the way to **Regent Vane** and his Wall at kilometre 32.
 - **Story transmissions** when you arrive on a planet, liberate it, and finish the marathon, with intercepted Dominion replies.
 - **Boss encounters** on long-run missions, and a "boss defeated" moment when you complete one.
 - **Crew roster** that fills in as you reach new planets; allies deliver your daily tip.
@@ -115,6 +115,15 @@ Losing weight and training for a marathon pull against each other, so this is bu
 - **Apple Health** (iPhone app): reads body weight from smart scales and writes the weigh-ins you log.
 - Private like everything else: never in the calendar feed, included in data export and account deletion. Not medical advice.
 
+### The Forge: bodyweight first (optional)
+For when the goal is weight loss and all-round fitness more than race day. One switch in **Settings → Training focus** makes a full bodyweight program the main plan, run by a new ally, **Forgemaster Brakka Vey**:
+- **Bodyweight leads, running steps back.** 2–5 strength sessions a week (20, 30 or 40 minutes, no equipment), plus 0–3 easy runs, with at least one full rest day. The marathon plan pauses; past runs, XP and planets stay. Switch back while at least 8 weeks remain before race day, or pick a new race.
+- **Progressive in 4-week blocks.** Rounds of timed work get longer and rests shorter each week (35/25 s → 40/20 → 45/15), then week 4 eases off (30/30, one round fewer) and ends with a trial.
+- **Eight movement ladders** (squat, lunge, hinge, push, pull, core, side, calf), six rungs each, from wall push-ups to full push-ups and beyond. Every move in a session can go **easier or harder** mid-set, and the choice sticks for next time.
+- **Low-impact by default.** Jumping moves only exist at the top rung of a ladder, and only if you turn them on; otherwise level 6 has a quiet version too.
+- **Monthly fitness trial:** max push-ups (wall, incline, knee or full), squats in 60 seconds, a plank hold and an optional 3-minute step test to a 96 bpm metronome followed by a 15-second pulse count. The first trial sets your levels; later ones move each ladder at most one rung.
+- **Daily steps goal** that starts just above what you already walk and reviews itself weekly: +500 after five goal days, −500 after a rough week (4,000–12,000), or set your own. Streaks and 5 XP per goal day (five a week). The iPhone app syncs steps from **Apple Health**; the web app logs them by hand.
+
 ### Running
 - **Live GPS tracker:** accuracy, jitter and spike filtering; pause-aware segments; rolling and average pace.
 - **Interval coaching:** run/walk and workout timelines with voice cues and 3-2-1 beeps.
@@ -148,9 +157,11 @@ free on **Render + Neon**, or a small VPS with a one-paste setup.
 
 Tracks with the screen locked, shows your run on the Lock Screen and Dynamic Island,
 saves runs to Apple Health and imports Apple Watch runs.
-👉 **[ios/README.md](ios/README.md)**. It's free with your Apple ID: add the AltStore/SideStore source
-`https://github.com/alongott15/rebel-run/releases/latest/download/altstore-source.json` for one-tap
-installs and automatic updates, or build it from Xcode on a Mac. TestFlight works too ($99/year).
+👉 **[ios/README.md](ios/README.md)**. It's free with your Apple ID: download
+[`RebelRun.ipa`](https://github.com/alongott15/rebel-run/releases/latest/download/RebelRun.ipa) and install it
+with [Sideloadly](https://sideloadly.io) from a Mac or PC (works in every country), use the AltStore/SideStore
+source for automatic refreshes where those apps are available, or build it from Xcode on a Mac.
+TestFlight works too ($99/year).
 
 ### Web app (no install)
 

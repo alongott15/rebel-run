@@ -267,11 +267,11 @@ final class AppTourUITests: XCTestCase {
         tapWhenReady(app.buttons["Switch"].firstMatch)
 
         // Forgemaster Brakka's welcome
-        let ack = app.buttons["Acknowledge"]
-        if ack.waitForExistence(timeout: 15) {
+        let forgeAck = app.buttons["Acknowledge"]
+        if forgeAck.waitForExistence(timeout: 15) {
             pause(3)
             snap("transmission-forge")
-            ack.tap()
+            forgeAck.tap()
         }
         tapWhenReady(app.tabBars.buttons["Forge"])
         let startTrial = app.buttons["startTrial"].firstMatch

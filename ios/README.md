@@ -33,7 +33,7 @@ What the native app adds over the web app:
 |---|---|---|
 | GPS with the screen locked | ✗ (screen must stay on) | ✓ background location |
 | Lock Screen & Dynamic Island | ✗ | ✓ Live Activity: time, distance, pace, current interval |
-| Apple Health | GPX import only | ✓ saves runs with route · ✓ imports Apple Watch runs · ✓ body weight sync |
+| Apple Health | GPX import only | ✓ saves runs with route · ✓ imports Apple Watch runs · ✓ body weight · ✓ daily steps |
 | Voice crew over music | ✓ | ✓ ducks Spotify instead of pausing it |
 | Haptics on interval changes / splits | limited | ✓ |
 | Reminders | calendar feed | ✓ local notifications on mission days (+ calendar feed) |
@@ -42,7 +42,8 @@ What the native app adds over the web app:
 
 Everything else is here too: onboarding and plan builder, the opening crawl, story transmissions,
 command deck, med-bay check-ins, the weight-loss journey (weigh-ins, trend, goal, fuel plan),
-guided bodyweight strength and mobility sessions, missions (move/skip/restore), launch bay, debrief and rewards,
+the Forge bodyweight-first program (progressive blocks, movement ladders with easier/harder swaps,
+monthly fitness trials, daily steps goal), guided bodyweight strength and mobility sessions, missions (move/skip/restore), launch bay, debrief and rewards,
 logbook with charts and maps, GPX import/export, galaxy map, crew, hangar, badges, Spotify
 mission soundtracks, sessions, security log, data export and account deletion.
 
@@ -56,42 +57,33 @@ On first launch the app asks for the server address, e.g. `rebelrun.example.com`
 
 ## 2. Install the app on your iPhone (free)
 
-Both free routes use your normal Apple ID. Apple lets free accounts run self-installed apps for
-**7 days** at a time, and up to 3 such apps at once. Option A renews automatically; with option B
-you press ▶︎ again. Your plan, runs and progress live on your server, so a refresh loses nothing.
+All free routes use your normal Apple ID. Apple lets free accounts run self-installed apps for
+**7 days** at a time, and up to 3 such apps at once. Your plan, runs and progress live on your
+server, so renewing or updating the app loses nothing.
 
-### Option A — AltStore or SideStore (one tap installs and automatic updates)
-
-Every build that passes CI on `main` is published as a GitHub Release, together with an
-**AltStore source**: a feed that lets AltStore/SideStore install Rebel Run and offer updates.
+Every build that passes CI on `main` is published as a GitHub Release with `RebelRun.ipa`.
 To publish a fresh build by hand, open **Actions → iOS → Run workflow** on `main`.
 
-1. Install a sideloading store once (this first setup needs a Mac or Windows PC):
-   - **SideStore**: <https://sidestore.io>. Works in every country, and after setup it refreshes
-     apps without the computer.
-   - or **AltStore**: <https://altstore.io>. Its newer "AltStore PAL" is EU-only; elsewhere use
-     SideStore, or Sideloadly below.
-2. On your iPhone, open AltStore/SideStore → **Sources** → **+** and add:
-   ```
-   https://github.com/alongott15/rebel-run/releases/latest/download/altstore-source.json
-   ```
-3. Open **Rebel Run** in that source → **Free** / **Install**, and sign in with your Apple ID when asked.
-4. iPhone **Settings → General → VPN & Device Management** → trust your Apple ID (first time only),
-   and turn on **Settings → Privacy & Security → Developer Mode** if iOS asks.
+### Option A — Sideloadly (recommended, works in every country)
 
-New versions show up as updates in AltStore/SideStore.
+1. On your Mac or PC, install [Sideloadly](https://sideloadly.io). If macOS won't open it, go to
+   **System Settings → Privacy & Security** and click **Open Anyway**.
+2. Download the latest
+   [`RebelRun.ipa`](https://github.com/alongott15/rebel-run/releases/latest/download/RebelRun.ipa).
+3. Connect the iPhone with a cable that **carries data** (many charging-only cables don't), directly
+   to the computer. Unlock it and tap **Trust** on "Trust This Computer?". On a Mac, the iPhone should
+   now appear in Finder's sidebar; if it doesn't, Sideloadly can't see it either.
+4. In Sideloadly, choose your **iPhone** in the device menu, not the Mac. Macs with Apple chips can
+   run iPhone apps, so when no phone is detected Sideloadly quietly installs on the Mac instead.
+5. Drag `RebelRun.ipa` in, enter your Apple ID and press **Start**. Keep the iPhone unlocked until
+   it says **Done**.
+6. On the iPhone: **Settings → General → VPN & Device Management** → your Apple ID → **Trust**.
+7. Tap the Rebel Run icon. If iOS says **Developer Mode Required**, tap OK, then turn on
+   **Settings → Privacy & Security → Developer Mode** (at the very bottom; the switch only appears
+   after you try to open a sideloaded app), tap **Restart**, and choose **Turn On** after the restart.
 
-**Simplest anywhere: Sideloadly.** Download `RebelRun.ipa` from the
-[latest release](https://github.com/alongott15/rebel-run/releases/latest), open
-[Sideloadly](https://sideloadly.io) on your Mac or PC, connect the iPhone with a cable, drag the IPA
-in, enter your Apple ID and press **Start**. Repeat within 7 days to renew, using the same
-or a newer IPA.
-
-Notes:
-- The Lock Screen / Dynamic Island widget is an app extension, so the app uses 2 of the free
-  account's App IDs (10 per week).
-- Apple Health needs the HealthKit capability. If your sideloading store can't enable it for a free
-  account, the app tells you, and everything else keeps working (GPX import still brings in watch runs).
+**Every 7 days**, plug in and press **Start** again with the same or a newer IPA. **Updates** work
+the same way with the newest IPA.
 
 ### Option B — Mac + Xcode (free Apple ID, builds from source)
 
@@ -113,6 +105,30 @@ Notes:
 
 After 7 days the app stops opening: plug in and press ▶︎ again. Apple Health works with this route.
 
+### Option C — AltStore or SideStore (automatic refresh, where available)
+
+Each release also carries an **AltStore source**, a feed that lets AltStore/SideStore install Rebel Run
+and offer updates. These stores renew the 7-day signature for you, but aren't available everywhere:
+**AltStore PAL** is EU-only, and **SideStore** needs a helper VPN app (LocalDevVPN) that isn't in every
+country's App Store. If either one is missing for you, use Sideloadly.
+
+1. Install [SideStore](https://sidestore.io) or [AltStore](https://altstore.io) once (this first setup
+   needs a Mac or Windows PC).
+2. On your iPhone, open AltStore/SideStore → **Sources** → **+** and add:
+   ```
+   https://github.com/alongott15/rebel-run/releases/latest/download/altstore-source.json
+   ```
+3. Open **Rebel Run** in that source → **Free** / **Install**, and sign in with your Apple ID when asked.
+4. Trust your Apple ID and turn on Developer Mode as in steps 6–7 of option A.
+
+### Notes for every route
+
+- The Lock Screen / Dynamic Island widget is an app extension, so the app uses 2 of the free
+  account's App IDs (10 per week).
+- Apple Health needs the HealthKit capability. If your install route can't enable it for a free
+  account, the app tells you, and everything else keeps working (GPX import still brings in watch
+  runs, and steps can be logged by hand).
+
 ### Later: TestFlight (paid, no 7-day limit)
 
 With the Apple Developer Program ($99/year) the same project can go to TestFlight:
@@ -128,6 +144,8 @@ With the Apple Developer Program ($99/year) the same project can go to TestFligh
 4. Allow **Location → While Using the App** when you launch your first run. Tracking keeps going
    with the screen locked (you'll see the blue location pill). The app never tracks outside a run.
 5. Optional, in **Settings**: Apple Health, mission reminders, Face ID lock, Spotify, calendar feed.
+6. Weight loss more than race day? **Settings → Training focus → Explore the Forge** makes the
+   bodyweight program your main plan, with a few easy runs alongside.
 
 ## Passkeys (optional, paid account)
 

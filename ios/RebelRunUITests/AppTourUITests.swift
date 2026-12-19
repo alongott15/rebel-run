@@ -256,6 +256,13 @@ final class AppTourUITests: XCTestCase {
         // The Forge: make bodyweight training the main program
         tapWhenReady(app.tabBars.buttons["Settings"])
         pause(1)
+        // The Settings tab is still on the training bay from earlier: go back to its first page.
+        for _ in 0..<4 where !app.navigationBars["Settings"].exists {
+            let back = app.navigationBars.buttons.element(boundBy: 0)
+            guard back.exists else { break }
+            back.tap()
+            pause(1)
+        }
         let explore = app.buttons["exploreForge"]
         for _ in 0..<8 where !explore.isHittable { app.swipeUp(); pause(0.5) }
         tapWhenReady(explore)

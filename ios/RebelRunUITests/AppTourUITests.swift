@@ -389,7 +389,7 @@ final class AppTourUITests: XCTestCase {
         pause(1)
         for _ in 0..<3 { app.swipeDown(); pause(0.3) }
         let timing = app.buttons["runTimingRow"]
-        for _ in 0..<6 where timing.exists && !timing.isHittable { app.swipeUp(); pause(0.5) }
+        for _ in 0..<8 where !timing.isHittable { app.swipeUp(); pause(0.5) }   // list rows only exist once on screen
         guard timing.exists && timing.isHittable else { return }
         timing.tap()
         let search = app.textFields["citySearch"]

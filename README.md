@@ -34,6 +34,12 @@ rewards consistency rather than heroics.
     <td><img src="docs/screenshots/ios/41-trial-squats.jpg" width="200" alt="Fitness trial squat minute"></td>
     <td><img src="docs/screenshots/ios/45-forge-session-player.jpg" width="200" alt="Guided Forge session"></td>
   </tr>
+  <tr>
+    <td><img src="docs/screenshots/ios/50-dashboard-run-timing.jpg" width="200" alt="Heat-aware run timing on the dashboard"></td>
+    <td><img src="docs/screenshots/ios/49-run-timing-city.jpg" width="200" alt="Pick your city for run timing"></td>
+    <td><img src="docs/screenshots/ios/47-dashboard-forge.jpg" width="200" alt="Command deck in bodyweight focus"></td>
+    <td><img src="docs/screenshots/ios/38-forge-trials-steps.jpg" width="200" alt="Fitness trials and daily steps"></td>
+  </tr>
 </table>
 
 **Web app** (installable PWA):

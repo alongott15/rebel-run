@@ -388,3 +388,35 @@ code { font-size: .85em; padding: 1px 5px; border-radius: 5px; background: rgba(
 .steps-bars__col i { display: block; width: 100%; border-radius: 4px 4px 2px 2px; background: rgba(var(--blade-rgb), .45); }
 .steps-bars__col i.is-hit { background: var(--gold); }
 .steps-bars__goal { position: absolute; left: 0; right: 0; border-top: 1px dashed rgba(var(--gold-rgb), .7); pointer-events: none; }
+
+/* ---------- weekly report ---------- */
+.report-card, .report-link { color: inherit; text-decoration: none; }
+.report-card h3 { margin: 2px 0; }
+.report-link { padding: 12px 14px; gap: 10px; }
+.report-nav { gap: 8px; }
+.report-nav .btn[disabled] { opacity: .35; }
+.report.is-refreshing .report-transmission, .report.is-refreshing section { opacity: .6; transition: opacity .2s; }
+.report-transmission p { margin: 0; }
+
+/* ---------- heat-aware run timing ---------- */
+.heat-card h3 { margin: 0 0 2px; }
+.heat-strip { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 2px; }
+.heat-strip__cell {
+  display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 0 4px;
+  border-radius: 6px; border: 1px solid transparent; min-width: 0;
+}
+.heat-strip__cell b { font-size: .62rem; font-weight: 600; color: var(--text); }
+.heat-strip__cell i { font-style: normal; font-size: .58rem; color: var(--text-faint); min-height: .8em; }
+.heat-strip__cell.is-ok { background: rgba(77,255,160,.14); }
+.heat-strip__cell.is-warm { background: rgba(var(--gold-rgb), .2); }
+.heat-strip__cell.is-hot { background: rgba(255,154,82,.28); }
+.heat-strip__cell.is-danger { background: rgba(255,93,108,.34); }
+.heat-strip__cell.is-window { border-color: var(--blade); box-shadow: 0 0 8px rgba(var(--blade-rgb), .45); }
+.city-option { width: 100%; background: none; border: 0; border-bottom: 1px solid var(--line); color: inherit; text-align: left; font: inherit; cursor: pointer; }
+.city-option:disabled { opacity: .5; }
+
+/* ---------- waking server ---------- */
+.waking-banner { border-color: rgba(var(--gold-rgb), .45); }
+.waking-dot { width: 10px; height: 10px; flex: none; border-radius: 50%; background: var(--gold); box-shadow: 0 0 10px var(--gold); animation: waking 1.4s ease-in-out infinite; }
+@keyframes waking { 50% { opacity: .25; transform: scale(.7); } }
+@media (prefers-reduced-motion: reduce) { .waking-dot { animation: none; } }

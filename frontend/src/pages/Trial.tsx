@@ -1,7 +1,8 @@
 /** The monthly fitness trial: push-ups, 60-second squats, plank hold and a 3-minute step test. */
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router";
-import { errorMessage } from "../lib/api";
+import { errorMessage, NetworkError } from "../lib/api";
+import { enqueue } from "../lib/offline";
 import { beep, speak, unlockAudio } from "../lib/audio";
 import { CREW } from "../lib/crew";
 import { defaultVariant, useForge, useLogTrial } from "../lib/forge";
@@ -207,7 +208,7 @@ function Trial({ forge }: { forge: ForgeState }) {
   const protocol = forge.trial_protocol.steps;
   const baseline = forge.trials.length === 0;
   const [variant, setVariant] = useState<PushupVariant>(defaultVariant(pushLevel));
-  const [stage, setStage] = useState<"intro" | "test" | "review" | "done">("intro");
+  const [stage, setStage] = useState<"intro" | "test" | "review" | "done" | "queued">("intro");
   const [index, setIndex] = useState(0);
   const [results, setResults] = useState<Results>({ pushups: 0, squats: 0, plank: 0, beats: "", stepSkipped: false });
   const [result, setResult] = useState<TrialResult | null>(null);
@@ -233,18 +234,23 @@ function Trial({ forge }: { forge: ForgeState }) {
   const pulseOk = pulse == null || (pulse >= 40 && pulse <= 220);
 
   function save() {
-    log.mutate({
+    const body = {
       client_id: clientId.current, started_at: startedAt.current.toISOString(), pushup_variant: variant,
       pushups: results.pushups, squats: results.squats, plank_sec: results.plank, recovery_hr: pulse,
       ...(workoutId ? { workout_id: workoutId } : {}),
-    }, {
+    };
+    log.mutate(body, {
       onSuccess: (r) => {
         setResult(r);
         setStage("done");
         if (r.reward && (r.reward.xp_gained > 0 || r.reward.unlocked.length)) setShowReward(true);
         speak(r.trial.baseline ? "Baseline set. Now we build." : "Trial logged. Let's see what moved.", CREW.brakka.voice);
       },
-      onError: (e) => toast(errorMessage(e), "error"),
+      onError: (e) => {
+        if (e instanceof NetworkError) {
+          void enqueue("trial", body).then(() => setStage("queued"));
+        } else toast(errorMessage(e), "error");
+      },
     });
   }
 
@@ -332,6 +338,20 @@ function Trial({ forge }: { forge: ForgeState }) {
           <Icon name="check" /> {log.isPending ? "Saving…" : "Save trial"}
         </button>
         <button className="linkish small" onClick={() => nav(-1)}>Discard</button>
+      </main>
+    );
+  }
+
+  if (stage === "queued") {
+    return (
+      <main className="page">
+        <PageTitle kicker="Fitness trial" title="Saved on this device">
+          <p className="dim">
+            No signal right now. Your results are stored on this phone and upload as soon as you're back in range;
+            your new levels appear then.
+          </p>
+        </PageTitle>
+        <Link className="btn btn--primary btn--block" to="/forge"><Icon name="anvil" /> Back to the Forge</Link>
       </main>
     );
   }

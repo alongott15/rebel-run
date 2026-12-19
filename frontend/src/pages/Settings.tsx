@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, useSearchParams } from "react-router";
+import { Link, useLocation, useSearchParams } from "react-router";
 import { RadioSettings } from "../components/Music";
 import { useSpotifyStatus } from "../lib/spotify";
 import { useBody, useSaveBodySettings } from "../lib/body";
@@ -13,6 +13,7 @@ import { passkeysSupported } from "../lib/platform";
 import type { BladeColor } from "../lib/types";
 import { Icon } from "../components/Icon";
 import { Field, Modal, PageTitle, Segmented, useToast } from "../components/ui";
+import { CityPicker } from "../components/Weather";
 
 const BLADES: BladeColor[] = ["cyan", "emerald", "violet", "amber", "crimson", "solar", "nebula", "frost"];
 
@@ -63,6 +64,12 @@ export function Settings() {
     setParams({}, { replace: true });
     setTimeout(() => document.getElementById("radio")?.scrollIntoView({ block: "start", behavior: "smooth" }), 400);
   }, [params, setParams, toast, qc]);
+  const loc = useLocation();
+  useEffect(() => {
+    if (!loc.hash) return;
+    const t = setTimeout(() => document.getElementById(loc.hash.slice(1))?.scrollIntoView({ block: "start", behavior: "smooth" }), 300);
+    return () => clearTimeout(t);
+  }, [loc.hash]);
   const hangar = useHangar();
   const ownedBlades = new Set(hangar.data?.items.filter((i) => i.category === "blade" && i.owned).map((i) => i.value) ?? BLADES.slice(0, 5));
   const sessions = useSessions();
@@ -228,6 +235,8 @@ export function Settings() {
       </section>
 
       <BodySettingsSection />
+
+      <CityPicker current={p.weather_city ?? null} />
 
       <RadioSettings status={spotify.data} />
 

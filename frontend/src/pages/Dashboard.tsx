@@ -18,6 +18,8 @@ import { MedBayCard } from "../components/MedBay";
 import { BodyDashCard, SessionCard } from "../components/Body";
 import { ForgeMissionCard, ForgeTeaser, StepsCard } from "../components/Forge";
 import { isForgeMission } from "../lib/forge";
+import { ReportCard } from "../components/Report";
+import { HeatCard } from "../components/Weather";
 
 export function Dashboard() {
   const user = useUser();
@@ -68,6 +70,8 @@ export function Dashboard() {
         </div>
       </div>
 
+      {data.report && !data.report.seen && <ReportCard r={data.report} />}
+
       {forgeToday.map((m) => (
         <ForgeMissionCard key={m.id} m={m} today={data.today}
           routine={data.session_suggestion?.workout_id === m.id ? data.session_suggestion.routine : null} />
@@ -78,6 +82,7 @@ export function Dashboard() {
         <RestCard next={data.next_mission} units={units} today={data.today} bodyweight={bodyweight} />
       )}
       {strengthToday && <StrengthCard m={strengthToday} />}
+      {data.weather && <HeatCard city={data.weather.name} today={data.today} />}
 
       {(bodyweight || data.steps) && <StepsCard s={data.steps} today={data.today} />}
       <MedBayCard recovery={data.recovery} todayRun={runToday} />
@@ -85,6 +90,7 @@ export function Dashboard() {
       {data.session_suggestion && !forgeToday.some((m) => m.id === data.session_suggestion?.workout_id) && <SessionCard s={data.session_suggestion} />}
 
       <WeekPanel data={data} units={units} />
+      {data.report?.seen && <ReportCard r={data.report} />}
       {!bodyweight && <ForgeTeaser />}
 
       <section className="holo stack">

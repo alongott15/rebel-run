@@ -36,6 +36,24 @@ export function csrfToken(): string {
   return readCookie("__Host-rebelrun_csrf") ?? readCookie("rebelrun_csrf") ?? "";
 }
 
+/* Free servers sleep when idle; the first request can take most of a minute. Tell the pilot. */
+const SLOW_AFTER_MS = 4000;
+let slowCount = 0;
+const slowListeners = new Set<(waking: boolean) => void>();
+
+function setSlow(delta: 1 | -1) {
+  const before = slowCount > 0;
+  slowCount = Math.max(0, slowCount + delta);
+  if (before !== slowCount > 0) slowListeners.forEach((l) => l(slowCount > 0));
+}
+
+/** Subscribe to "a request has been waiting a while" (the server is probably waking up). */
+export function onServerWaking(listener: (waking: boolean) => void): () => void {
+  slowListeners.add(listener);
+  listener(slowCount > 0);
+  return () => slowListeners.delete(listener);
+}
+
 interface Options {
   method?: "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
   body?: unknown;
@@ -54,11 +72,16 @@ async function raw<T>(path: string, opts: Options): Promise<T> {
     body = JSON.stringify(opts.body);
   }
   let res: Response;
+  let slow = false;
+  const timer = setTimeout(() => { slow = true; setSlow(1); }, SLOW_AFTER_MS);
   try {
     res = await fetch(`/api${path}`, { method, headers, body, credentials: "same-origin", signal: opts.signal, cache: "no-store" });
   } catch (e) {
     if ((e as Error).name === "AbortError") throw e;
     throw new NetworkError();
+  } finally {
+    clearTimeout(timer);
+    if (slow) setSlow(-1);
   }
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {

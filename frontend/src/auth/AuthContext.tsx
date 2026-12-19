@@ -66,7 +66,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (!user) return;
     const flush = () =>
       syncOutbox().then((saved) => {
-        if (saved.length) ["dashboard", "plan", "game", "stats", "runs"].forEach((k) => qc.invalidateQueries({ queryKey: [k] }));
+        if (saved.length) {
+          ["dashboard", "plan", "game", "stats", "runs", "forge", "training-sessions", "report"].forEach((k) =>
+            qc.invalidateQueries({ queryKey: [k] }));
+        }
       });
     void flush();
     window.addEventListener("online", flush);

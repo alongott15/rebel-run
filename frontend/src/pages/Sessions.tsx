@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router";
-import { errorMessage } from "../lib/api";
+import { errorMessage, NetworkError } from "../lib/api";
+import { enqueue } from "../lib/offline";
 import { useLogSession, useRoutine, useRoutines, useTrainingSessions } from "../lib/body";
 import { swapSteps, useForge, useForgeRoutine, useSetLevel } from "../lib/forge";
 import { CREW } from "../lib/crew";
@@ -233,16 +234,21 @@ function Player({ routine, steps: initialSteps, workoutId, ladders, onLevel }: {
 
   async function save() {
     const duration = Math.max(60, Math.min(elapsed, 3 * 3600));
+    const body = {
+      client_id: clientId.current, routine: routine.code, level: routine.level ?? 1,
+      started_at: new Date(startedAt.current).toISOString(), duration_sec: duration, rpe,
+      ...(workoutId ? { workout_id: workoutId } : {}),
+    };
     try {
-      const r = await log.mutateAsync({
-        client_id: clientId.current, routine: routine.code, level: routine.level ?? 1,
-        started_at: new Date(startedAt.current).toISOString(), duration_sec: duration, rpe,
-        ...(workoutId ? { workout_id: workoutId } : {}),
-      });
+      const r = await log.mutateAsync(body);
       if (r.reward && (r.reward.xp_gained > 0 || r.reward.unlocked.length)) setReward(r.reward);
       else { toast("Session logged."); nav(-1); }
     } catch (e) {
-      toast(errorMessage(e), "error");
+      if (e instanceof NetworkError) {
+        await enqueue("session", body);
+        toast("Offline — session saved on this device. It syncs when you're back in range.");
+        nav(-1);
+      } else toast(errorMessage(e), "error");
     }
   }
 

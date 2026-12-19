@@ -17,7 +17,7 @@ export function Logbook() {
   const { data, isLoading, error, refetch } = useRuns();
   const [queued, setQueued] = useState<QueuedRun[]>([]);
   useEffect(() => {
-    void outbox().then(setQueued);
+    void outbox().then((items) => setQueued(items.filter((i) => (i.kind ?? "run") === "run")));
   }, [data]);
   const today = isoDate(new Date());
 

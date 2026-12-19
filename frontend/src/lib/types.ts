@@ -24,6 +24,7 @@ export interface Profile {
   body_enabled: boolean;
   body_display: "numbers" | "trend";
   training_focus: TrainingFocus;
+  weather_city?: string | null;
 }
 
 export type TrainingFocus = "marathon" | "bodyweight";
@@ -207,6 +208,8 @@ export interface Dashboard {
   recovery: Recovery;
   body: BodyCard | null;
   session_suggestion: SessionSuggestion | null;
+  report: ReportTeaser | null;
+  weather: { name: string } | null;
 }
 
 export interface Credits { earned: number; spent: number; balance: number }
@@ -399,3 +402,60 @@ export interface StepsState {
   total: number;
 }
 export type StepsCard = Pick<StepsState, "goal" | "auto" | "today" | "week" | "streak" | "average_7">;
+
+/* ------------------------------------------------------------------ weekly report */
+
+export interface ReportTeaser { start: string; end: string; headline: string; speaker: string; seen: boolean }
+
+export interface ReportMissionBrief {
+  id: string; date: string; kind: MissionKind; title: string; target_distance_km: number | null; weekday: string;
+}
+
+export interface WeeklyReport {
+  start: string; end: string; complete: boolean; prev_start: string | null; next_start: string | null;
+  focus: TrainingFocus; speaker: string; headline: string;
+  sector: { score: number | null; missions: number; cleared: boolean; flawless: boolean };
+  runs: {
+    planned: number; completed: number; partial: number; missed: number; logged: number;
+    km: number; km_planned: number; seconds: number; longest_km: number;
+  };
+  forge: { planned: number; done: number; missed: number };
+  strength_missions: { planned: number; done: number };
+  trials: { date: string; baseline: boolean; pushup_variant: string; pushups: number; squats: number; plank_sec: number }[];
+  trial_planned: boolean;
+  sessions: { strength: number; mobility: number; minutes: number };
+  steps: { days: number; total: number; average: number; on_goal: number; goal: number | null } | null;
+  body: { weigh_ins: number; direction: "down" | "up" | "flat" | null; change_kg: number | null } | null;
+  medbay: { checkins: number; readiness: number | null; red_days: number };
+  xp: number;
+  badges: Pick<Achievement, "code" | "name" | "desc" | "tier" | "glyph">[];
+  missed: number;
+  next_week: {
+    start: string; missions: number; runs: number; km_planned: number; forge: number; trial: boolean;
+    first: ReportMissionBrief | null; key: ReportMissionBrief | null;
+  };
+  seen: boolean;
+  lines: string[];
+}
+
+/* ------------------------------------------------------------------ heat-aware timing */
+
+export interface WeatherPlace { name: string; region: string; label: string; lat: number; lon: number; country_code: string }
+export interface WeatherLocation { name: string; lat: number; lon: number }
+export interface WeatherHour { hour: number; temp: number; feels: number; humidity: number | null; uv: number | null }
+export interface WeatherDay { date: string; sunrise: string; sunset: string; hours: WeatherHour[] }
+export type HeatLevel = "ok" | "warm" | "hot" | "danger";
+export interface WeatherAdvice {
+  date: string; is_today: boolean; mission: { id: string; title: string; kind: MissionKind } | null; minutes: number;
+  level: HeatLevel;
+  window: {
+    start: string; end: string; start_hour: number; feels_max: number; temp_max: number; uv_max: number;
+    humidity_max: number; dark: boolean;
+  };
+  peak: { hour: number; feels: number }; sunrise: string; sunset: string; tips: string[];
+}
+export interface Attribution { name: string; url: string }
+export interface Weather {
+  location: WeatherLocation | null; timezone?: string; now?: string; days: WeatherDay[];
+  advice: WeatherAdvice | null; attribution: Attribution;
+}

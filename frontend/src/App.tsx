@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Navigate, Outlet, Route, Routes, useLocation } from "react-router";
 import { useAuth } from "./auth/AuthContext";
 import { Starfield } from "./components/Starfield";
@@ -7,6 +7,7 @@ import { ErrorPanel, Loading, TabBar } from "./components/ui";
 import { Icon } from "./components/Icon";
 import { useUpdateProfile } from "./lib/queries";
 import { applyUpdate, useUpdateAvailable } from "./lib/sw";
+import { onServerWaking } from "./lib/api";
 import { Welcome } from "./pages/Welcome";
 import { Onboarding } from "./pages/Onboarding";
 import { Dashboard } from "./pages/Dashboard";
@@ -23,6 +24,7 @@ import { Body } from "./pages/Body";
 import { ForgeSessionPlayer, SessionPlayer, Sessions } from "./pages/Sessions";
 import { Forge } from "./pages/Forge";
 import { TrialPage } from "./pages/Trial";
+import { ReportPage } from "./pages/Report";
 
 function Shell() {
   return (
@@ -42,6 +44,18 @@ function UpdateBanner() {
       <Icon name="download" size={18} />
       <span className="grow">A new version of Rebel Run is ready.</span>
       <button className="btn btn--primary btn--sm" onClick={applyUpdate}>Update</button>
+    </div>
+  );
+}
+
+function WakingBanner() {
+  const [waking, setWaking] = useState(false);
+  useEffect(() => onServerWaking(setWaking), []);
+  if (!waking) return null;
+  return (
+    <div className="update-banner waking-banner" role="status" aria-live="polite">
+      <span className="waking-dot" aria-hidden="true" />
+      <span className="grow small">Waking up base… the free server naps when idle. This can take up to a minute.</span>
     </div>
   );
 }
@@ -86,6 +100,7 @@ export function App() {
             <Route path="/body" element={<Body />} />
             <Route path="/sessions" element={<Sessions />} />
             <Route path="/forge" element={<Forge />} />
+            <Route path="/report" element={<ReportPage />} />
           </Route>
           <Route path="/run" element={<RunTracker />} />
           <Route path="/sessions/:code" element={<SessionPlayer />} />
@@ -115,6 +130,7 @@ export function App() {
       <div className="nebula" aria-hidden="true" />
       <div className="app">
         <UpdateBanner />
+        <WakingBanner />
         {content}
       </div>
     </>

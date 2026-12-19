@@ -1,53 +1,64 @@
 /**
- * Offline support for runs.
- * - Outbox: runs that couldn't be uploaded are queued in IndexedDB and synced later
- *   (idempotent thanks to client_id).
+ * Offline support.
+ * - Outbox: runs, guided sessions and fitness trials that couldn't be uploaded are queued in
+ *   IndexedDB and synced later (idempotent thanks to client_id).
  * - Active run snapshot: iOS may reload a backgrounded web app; the tracker state is
  *   checkpointed so an interrupted run can be resumed.
  */
 import { createStore, del, get, set } from "idb-keyval";
 import { api, ApiError, NetworkError } from "./api";
-import type { RunSaveResponse } from "./types";
 
 const store = createStore("rebelrun", "kv");
 const OUTBOX = "outbox";
 const ACTIVE = "active-run";
 
-export interface QueuedRun { client_id: string; body: Record<string, unknown>; queued_at: string }
+export type OutboxKind = "run" | "session" | "trial";
+const PATHS: Record<OutboxKind, string> = { run: "/runs", session: "/sessions", trial: "/forge/trials" };
 
-export async function outbox(): Promise<QueuedRun[]> {
+/** Items queued before sessions and trials could be queued have no kind: they are runs. */
+export interface QueuedItem { client_id: string; kind?: OutboxKind; body: Record<string, unknown>; queued_at: string }
+export type QueuedRun = QueuedItem;
+
+export async function outbox(): Promise<QueuedItem[]> {
   try {
-    return (await get<QueuedRun[]>(OUTBOX, store)) ?? [];
+    return (await get<QueuedItem[]>(OUTBOX, store)) ?? [];
   } catch {
     return [];
   }
 }
 
-export async function enqueueRun(body: Record<string, unknown>): Promise<void> {
+export async function enqueue(kind: OutboxKind, body: Record<string, unknown>): Promise<void> {
   const items = await outbox();
   const id = String(body.client_id);
-  if (!items.some((i) => i.client_id === id)) items.push({ client_id: id, body, queued_at: new Date().toISOString() });
+  if (!items.some((i) => i.client_id === id && (i.kind ?? "run") === kind)) {
+    items.push({ client_id: id, kind, body, queued_at: new Date().toISOString() });
+  }
   await set(OUTBOX, items, store);
 }
 
+export const enqueueRun = (body: Record<string, unknown>) => enqueue("run", body);
+
 let syncing = false;
 
-/** Upload queued runs. Returns the responses of runs that were saved. */
-export async function syncOutbox(): Promise<RunSaveResponse[]> {
+/** Upload queued items in the order they were recorded. Returns the kinds that were saved. */
+export async function syncOutbox(): Promise<OutboxKind[]> {
   if (syncing || !navigator.onLine) return [];
   syncing = true;
-  const saved: RunSaveResponse[] = [];
+  const saved: OutboxKind[] = [];
   try {
     let items = await outbox();
     for (const item of [...items]) {
+      const kind = item.kind ?? "run";
+      const same = (i: QueuedItem) => i.client_id === item.client_id && (i.kind ?? "run") === kind;
       try {
-        saved.push(await api<RunSaveResponse>("/runs", { method: "POST", body: item.body }));
-        items = items.filter((i) => i.client_id !== item.client_id);
+        await api(PATHS[kind], { method: "POST", body: item.body });
+        saved.push(kind);
+        items = items.filter((i) => !same(i));
       } catch (e) {
         if (e instanceof NetworkError) break;
         if (e instanceof ApiError && e.status === 401) break;
         if (e instanceof ApiError && e.status >= 400 && e.status < 500 && e.status !== 429) {
-          items = items.filter((i) => i.client_id !== item.client_id); // invalid forever: drop
+          items = items.filter((i) => !same(i)); // invalid forever: drop
         } else break;
       }
     }

@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { NavLink, useNavigate } from "react-router";
 import { Icon } from "./Icon";
+import { useAuth } from "../auth/AuthContext";
 import { KIND_LABEL, missionTarget, relativeDay, DAY_NAMES, weekdayIndex, parseDate } from "../lib/format";
 import { KindIcon } from "./Icon";
 import type { Mission, Units } from "../lib/types";
@@ -97,10 +98,15 @@ export function PageTitle({ kicker, title, children }: { kicker?: string; title:
 }
 
 export function TabBar() {
-  const tabs = [
+  const { user } = useAuth();
+  // Bodyweight first: the Forge takes the centre slot; runs still launch from their mission cards.
+  const center = user?.profile.training_focus === "bodyweight"
+    ? { to: "/forge", icon: "anvil", label: "Forge", launch: true }
+    : { to: "/run", icon: "launch", label: "Launch", launch: true };
+  const tabs: { to: string; icon: string; label: string; end?: boolean; launch?: boolean }[] = [
     { to: "/", icon: "base", label: "Base", end: true },
     { to: "/missions", icon: "missions", label: "Missions" },
-    { to: "/run", icon: "launch", label: "Launch", launch: true },
+    center,
     { to: "/logbook", icon: "log", label: "Logbook" },
     { to: "/galaxy", icon: "galaxy", label: "Galaxy" },
   ];

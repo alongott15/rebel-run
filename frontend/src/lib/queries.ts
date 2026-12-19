@@ -26,7 +26,7 @@ export function useInvalidateGame() {
   const qc = useQueryClient();
   return () =>
     Promise.all(
-      [keys.dashboard, keys.plan, keys.game, keys.stats, keys.runs, keys.hangar, keys.checkins].map((k) =>
+      [keys.dashboard, keys.plan, keys.game, keys.stats, keys.runs, keys.hangar, keys.checkins, ["forge"]].map((k) =>
         qc.invalidateQueries({ queryKey: k })),
     ).then(() => qc.invalidateQueries({ queryKey: ["mission"] }));
 }

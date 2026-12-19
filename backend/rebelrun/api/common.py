@@ -143,7 +143,7 @@ def workout_dict(w: PlannedWorkout, today) -> dict[str, Any]:
         "target_duration_sec": w.target_duration_sec,
         "structure": w.structure,
         "status": workout_status(w, today),
-        "xp": lore.MISSION_XP.get(w.kind, 50),
+        "xp": lore.FORGE_SESSION_XP if (w.structure or {}).get("type") == "forge" else lore.MISSION_XP.get(w.kind, 50),
         "run": (
             {"id": run.id, "distance_km": round(run.distance_m / 1000, 2), "duration_sec": run.duration_sec}
             if run else None

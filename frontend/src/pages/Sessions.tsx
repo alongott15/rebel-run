@@ -2,13 +2,15 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router";
 import { errorMessage } from "../lib/api";
 import { useLogSession, useRoutine, useRoutines, useTrainingSessions } from "../lib/body";
+import { swapSteps, useForge, useForgeRoutine, useSetLevel } from "../lib/forge";
 import { CREW } from "../lib/crew";
 import { beep, speak, unlockAudio } from "../lib/audio";
 import { acquireWakeLock, releaseWakeLock } from "../lib/wakelock";
 import { clock, shortDate, uuid } from "../lib/format";
-import type { Reward, RoutineInfo, RoutineStep } from "../lib/types";
+import type { LadderRung, Pattern, Reward, RoutineInfo, RoutineStep } from "../lib/types";
 import { RewardModal } from "../components/Cinematics";
 import { Icon } from "../components/Icon";
+import { LevelPips } from "../components/Forge";
 import { Portrait } from "../components/Portrait";
 import { ErrorPanel, Loading, PageTitle, TopBar, useToast } from "../components/ui";
 
@@ -100,11 +102,48 @@ export function SessionPlayer() {
   return <Player routine={q.data.routine} steps={q.data.steps} workoutId={workoutId} />;
 }
 
-function Player({ routine, steps, workoutId }: { routine: RoutineInfo; steps: RoutineStep[]; workoutId: string | null }) {
+type Ladders = Partial<Record<Pattern, LadderRung[]>>;
+
+/** A Forge session: same guided player, plus easier/harder swaps that stick for next time. */
+export function ForgeSessionPlayer() {
+  const { code = "" } = useParams();
+  const [params] = useSearchParams();
+  const workoutId = params.get("workout");
+  const q = useForgeRoutine(code, workoutId);
+  const forge = useForge();
+  const setLevel = useSetLevel();
+  const bases = useRef<Partial<Record<Pattern, number>>>({});
+  const ladders = useMemo<Ladders>(() => {
+    const out: Ladders = {};
+    for (const lv of forge.data?.levels ?? []) {
+      out[lv.pattern] = lv.ladder;
+      bases.current[lv.pattern] ??= lv.level;
+    }
+    return out;
+  }, [forge.data]);
+  if (q.isLoading || forge.isLoading) return <Loading />;
+  if (q.error || !q.data) return <ErrorPanel message={errorMessage(q.error)} onRetry={() => q.refetch()} />;
+  const onLevel = (pattern: Pattern, delta: number) => {
+    const base = bases.current[pattern];
+    if (base == null) return;
+    const level = Math.min(6, Math.max(1, base + delta));
+    if (level === base) return;
+    bases.current[pattern] = level;
+    setLevel.mutate({ pattern, level });
+  };
+  return <Player routine={q.data.routine} steps={q.data.steps} workoutId={workoutId} ladders={ladders} onLevel={onLevel} />;
+}
+
+function Player({ routine, steps: initialSteps, workoutId, ladders, onLevel }: {
+  routine: RoutineInfo; steps: RoutineStep[]; workoutId: string | null;
+  ladders?: Ladders; onLevel?: (pattern: Pattern, delta: number) => void;
+}) {
   const nav = useNavigate();
   const toast = useToast();
   const log = useLogSession();
+  const forge = routine.program === "forge";
   const leader = CREW[routine.leader] ?? CREW.bx42;
+  const [steps, setSteps] = useState(initialSteps);
   const total = useMemo(() => steps.reduce((n, s) => n + s.seconds, 0), [steps]);
   const [stage, setStage] = useState<"ready" | "running" | "paused" | "done">("ready");
   const [index, setIndex] = useState(0);
@@ -148,14 +187,14 @@ function Player({ routine, steps, workoutId }: { routine: RoutineInfo; steps: Ro
         const i = indexRef.current;
         if (i + 1 >= steps.length) {
           finish();
-          speak(`Session complete. ${routine.kind === "strength" ? "Hull reinforced." : "Nicely done."}`, leader.voice);
+          speak(`Session complete. ${forge ? "That's another one forged." : routine.kind === "strength" ? "Hull reinforced." : "Nicely done."}`, leader.voice);
         } else {
           enterStep(i + 1);
         }
       }
     }, 250);
     return () => window.clearInterval(t);
-  }, [stage, steps.length, enterStep, finish, routine.kind, leader.voice]);
+  }, [stage, steps.length, enterStep, finish, routine.kind, leader.voice, forge]);
 
   useEffect(() => {
     if (stage === "running") void acquireWakeLock();
@@ -181,6 +220,15 @@ function Player({ routine, steps, workoutId }: { routine: RoutineInfo; steps: Ro
     if (index + 1 >= steps.length) finish();
     else enterStep(index + 1);
   }
+  function swap(delta: 1 | -1) {
+    const cur = steps[index];
+    const ladder = cur?.pattern ? ladders?.[cur.pattern] : undefined;
+    if (!cur || cur.type !== "work" || !cur.pattern || !ladder) return;
+    const next = swapSteps(steps, index, cur.pattern, delta, ladder);
+    setSteps(next);
+    speak(`${delta < 0 ? "Easier" : "Harder"}: ${next[index].name}.`, leader.voice);
+    onLevel?.(cur.pattern, delta);
+  }
   const elapsed = stage === "ready" ? 0 : Math.round(((endedAt ?? Date.now()) - startedAt.current) / 1000);
 
   async function save() {
@@ -201,6 +249,39 @@ function Player({ routine, steps, workoutId }: { routine: RoutineInfo; steps: Ro
   const step = steps[index];
   const next = steps[index + 1];
   const doneSec = steps.slice(0, index).reduce((n, s) => n + s.seconds, 0) + (step ? step.seconds - left : 0);
+
+  if (stage === "ready" && forge) {
+    return (
+      <main className="page">
+        <TopBar back />
+        <PageTitle kicker={`The Forge · block week ${routine.block_week ?? 1} of 4`} title={routine.name}>
+          <p className="dim">{routine.summary}</p>
+        </PageTitle>
+        <div className="grid-3">
+          <section className="holo holo--flat stat"><span className="stat__value">{Math.round(total / 60)}<small>min</small></span><span className="stat__label">total</span></section>
+          <section className="holo holo--flat stat"><span className="stat__value">{routine.rounds}</span><span className="stat__label">rounds</span></section>
+          <section className="holo holo--flat stat"><span className="stat__value">{routine.work_sec}/{routine.rest_sec}</span><span className="stat__label">sec on / off</span></section>
+        </div>
+        <section className="holo stack">
+          <span className="label">Each round</span>
+          <ol className="move-list">
+            {(routine.moves ?? []).map((mv, i) => (
+              <li key={`${mv.pattern}-${i}`} className="row row--between">
+                <span className="grow"><b>{mv.name}</b><span className="tiny dim" style={{ display: "block" }}>{mv.cue}</span></span>
+                <LevelPips level={mv.level} />
+              </li>
+            ))}
+          </ol>
+          <p className="small dim">Three-minute warm-up first, a short stretch at the end. Too easy or too hard? Tap <b>Easier</b> or <b>Harder</b> during a move; the change sticks for your next session.</p>
+        </section>
+        <section className="holo row" style={{ alignItems: "flex-start" }}>
+          <Portrait c={leader} size={52} />
+          <p className="grow small">{leader.name} calls each move. Keep the phone where you can hear it; the screen stays awake. Low-impact by default; stop if anything hurts sharply.</p>
+        </section>
+        <button className="btn btn--primary btn--block" onClick={start}><Icon name="play" /> Begin</button>
+      </main>
+    );
+  }
 
   if (stage === "ready") {
     return (
@@ -227,7 +308,7 @@ function Player({ routine, steps, workoutId }: { routine: RoutineInfo; steps: Ro
     return (
       <main className="page">
         <PageTitle kicker="Session complete" title={routine.name}>
-          <p className="dim">{clock(elapsed)} · {routine.kind === "strength" ? "hull reinforced" : "systems loosened"}.</p>
+          <p className="dim">{clock(elapsed)} · {forge ? "forged" : routine.kind === "strength" ? "hull reinforced" : "systems loosened"}.</p>
         </PageTitle>
         <div className="field">
           <span>How hard did it feel? (optional)</span>
@@ -247,17 +328,20 @@ function Player({ routine, steps, workoutId }: { routine: RoutineInfo; steps: Ro
     );
   }
 
-  const work = step.type === "work" || step.type === "hold";
   const frac = step.seconds ? 1 - left / step.seconds : 1;
+  const STEP_LABEL: Record<RoutineStep["type"], string> = {
+    rest: "Rest", transition: "Get ready", work: "Work", hold: "Hold", warmup: "Warm-up", cooldown: "Cool-down",
+  };
+  const canSwap = forge && step.type === "work" && !!step.pattern && !!ladders?.[step.pattern];
   return (
     <main className="page session-player">
       <div className="row row--between">
-        <span className="label">{routine.name}{step.rounds > 1 ? ` · round ${step.round}/${step.rounds}` : ""}</span>
+        <span className="label">{routine.name}{step.rounds > 1 && step.round > 0 && step.type !== "cooldown" ? ` · round ${step.round}/${step.rounds}` : ""}</span>
         <button className="linkish small" onClick={finish}>End</button>
       </div>
       <div className="session-progress" aria-hidden><i style={{ width: `${Math.min(100, (doneSec / total) * 100)}%` }} /></div>
       <section className={`holo holo--hud stack center session-step session-step--${step.type}`}>
-        <span className="label">{step.type === "rest" ? "Rest" : step.type === "transition" ? "Get ready" : work ? (step.type === "hold" ? "Hold" : "Work") : ""}</span>
+        <span className="label">{STEP_LABEL[step.type]}{forge && step.type === "work" && step.level ? ` · level ${step.level}` : ""}</span>
         <h1>{step.type === "transition" ? step.name.replace("Next: ", "") : step.name}{step.side ? <span className="dim"> · {step.side}</span> : null}</h1>
         <svg className="session-ring" viewBox="0 0 120 120" role="img" aria-label={`${left} seconds left`}>
           <circle cx="60" cy="60" r="52" className="session-ring__bg" />
@@ -265,7 +349,20 @@ function Player({ routine, steps, workoutId }: { routine: RoutineInfo; steps: Ro
           <text x="60" y="70" textAnchor="middle" className="session-ring__text">{left}</text>
         </svg>
         <p className="small">{step.cue}</p>
+        {canSwap && <LevelPips level={step.level ?? 1} />}
       </section>
+      {canSwap && (
+        <div className="grid-2">
+          <button className="btn btn--ghost btn--sm" disabled={!step.easier} onClick={() => swap(-1)}
+            aria-label={step.easier ? `Easier: ${step.easier.name}` : "Already the easiest version"}>
+            <Icon name="minus" size={16} /> Easier
+          </button>
+          <button className="btn btn--ghost btn--sm" disabled={!step.harder} onClick={() => swap(1)}
+            aria-label={step.harder ? `Harder: ${step.harder.name}` : "Already the hardest version"}>
+            <Icon name="plus" size={16} /> Harder
+          </button>
+        </div>
+      )}
       {next && <p className="small dim center">Next: {next.type === "rest" ? "rest" : next.name.replace("Next: ", "")}{next.side ? ` (${next.side})` : ""}</p>}
       <div className="grid-2">
         {stage === "running"

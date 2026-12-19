@@ -211,6 +211,22 @@ export function Settings() {
         <Link to="/plan/edit" className="btn btn--ghost btn--block"><Icon name="edit" size={18} /> Recalibrate plan</Link>
       </section>
 
+      <section className="holo stack" id="focus">
+        <span className="label">Training focus</span>
+        <div className="row">
+          <Icon name={p.training_focus === "bodyweight" ? "anvil" : "k_long"} className="blade-text" />
+          <div className="grow">
+            <b>{p.training_focus === "bodyweight" ? "Bodyweight first" : "Marathon"}</b>
+            <p className="small dim">
+              {p.training_focus === "bodyweight"
+                ? "Forge strength sessions lead your plan, with a few easy runs, monthly trials and a daily steps goal."
+                : "Your marathon build leads the plan. The Forge turns the plan into a full bodyweight program for weight loss and strength."}
+            </p>
+          </div>
+        </div>
+        <Link to="/forge" className="btn btn--ghost btn--block"><Icon name="anvil" size={18} /> {p.training_focus === "bodyweight" ? "Program settings" : "Explore the Forge"}</Link>
+      </section>
+
       <BodySettingsSection />
 
       <RadioSettings status={spotify.data} />

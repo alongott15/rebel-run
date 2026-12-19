@@ -9,6 +9,7 @@ import { Modal } from "./ui";
 
 const PLANET_NAME: Record<string, string> = {
   dunerra: "Dunerra", glacivar: "Glacivar", verdalis: "Verdalis", pyrrhos: "Pyrrhos", nimbara: "Nimbara", aurelia: "Aurelia Prime",
+  forge: "The Forge",
 };
 
 function useTypewriter(text: string, speedMs = 22) {

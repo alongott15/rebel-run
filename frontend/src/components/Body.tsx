@@ -125,13 +125,14 @@ export function BodyDashCard({ body }: { body: BodyCard }) {
 
 export function SessionCard({ s }: { s: SessionSuggestion }) {
   const leader = CREW[s.routine.leader] ?? CREW.bx42;
+  const forge = s.routine.program === "forge";
   const qs = new URLSearchParams();
-  if (s.routine.level) qs.set("level", String(s.routine.level));
+  if (s.routine.level && !forge) qs.set("level", String(s.routine.level));
   if (s.workout_id) qs.set("workout", s.workout_id);
   return (
     <section className="holo stack">
       <div className="row row--between">
-        <span className="label">{s.routine.kind === "strength" ? "Droid maintenance" : "Mobility"} · {s.reason}</span>
+        <span className="label">{forge ? "The Forge" : s.routine.kind === "strength" ? "Droid maintenance" : "Mobility"} · {s.reason}</span>
         <span className="small dim">{s.routine.minutes} min{s.routine.level ? ` · level ${s.routine.level}` : ""}</span>
       </div>
       <div className="row" style={{ alignItems: "flex-start" }}>
@@ -141,7 +142,7 @@ export function SessionCard({ s }: { s: SessionSuggestion }) {
           <p className="small dim">{s.routine.summary}</p>
         </div>
       </div>
-      <Link to={`/sessions/${s.routine.code}?${qs}`} className="btn btn--primary btn--block"><Icon name="play" size={18} /> Start guided session</Link>
+      <Link to={`${forge ? "/forge/session" : "/sessions"}/${s.routine.code}?${qs}`} className="btn btn--primary btn--block"><Icon name="play" size={18} /> Start guided session</Link>
     </section>
   );
 }

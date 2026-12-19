@@ -84,6 +84,15 @@ const PLANET_DETAIL: Record<string, (c: string) => ReactNode> = {
       <rect x="40" y="38" width="10" height="14" rx="2" fill="rgba(255,255,255,.6)" />
     </>
   ),
+  forge: () => (
+    <>
+      <circle cx="30" cy="30" r="8" fill="rgba(20,10,5,.45)" />
+      <circle cx="60" cy="58" r="11" fill="rgba(20,10,5,.4)" />
+      <circle cx="34" cy="66" r="5" fill="rgba(20,10,5,.4)" />
+      <path d="M14 48l14-6 10 8 14-10 12 4 14-6M40 22l6 10-4 8" stroke="#ffd27a" strokeWidth="2.2" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="45" cy="45" r="36" fill="rgba(80,20,0,.12)" />
+    </>
+  ),
   aurelia: () => (
     <>
       {Array.from({ length: 26 }, (_, i) => (
@@ -134,6 +143,9 @@ const GLYPH_PATH: Record<string, string> = {
   lotus: "M12 20c-4 0-7-3-8-6 3 0 6 1 8 4 2-3 5-4 8-4-1 3-4 6-8 6ZM12 18c-2-3-2-7 0-11 2 4 2 8 0 11Z",
   orbit: "M12 12m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0M3.5 12a8.5 3.8 0 1 0 17 0a8.5 3.8 0 1 0-17 0",
   planet: "M12 12m-5 0a5 5 0 1 0 10 0a5 5 0 1 0-10 0M3 15.5c2 1.5 16-5.5 18-7.5",
+  anvil: "M3.5 7.5h13.5c0 2.7-2 4.5-4.7 4.5H12v3h3v3.5H7V15h3v-3H8.2C5.5 12 3.5 10.2 3.5 7.5ZM17 7.5h3.5",
+  gauge: "M4 16a8 8 0 0 1 16 0M12 16l4.5-5M7 16h.01M17 16h.01",
+  steps: "M8 3.5c1.6 0 2.5 1.9 2.5 4.3S9.4 12.5 8 12.5 5.5 10.2 5.5 7.8 6.4 3.5 8 3.5ZM16 7.5c1.6 0 2.5 1.9 2.5 4.3s-1.1 4.7-2.5 4.7-2.5-2.3-2.5-4.7.9-4.3 2.5-4.3Z",
 };
 const GLYPH_ICON: Record<string, string> = {
   boot: "k_runwalk", map: "route", sunrise: "sun", warp: "k_strides", shield: "shield", star: "star",

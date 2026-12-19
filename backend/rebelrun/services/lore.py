@@ -258,6 +258,11 @@ BRIEFINGS: dict[str, list[str]] = {
         "Every rep is a hammer blow on the hull. Work at a pace you could hold for one more round.",
         "Muscle is the engine that burns fuel even while you rest. Show up, do the rounds, go home stronger.",
     ],
+    "forge_run": [
+        "A patrol around the foundry perimeter. Easy legs, easy breathing: this run feeds the Forge, it doesn't compete with it.",
+        "Brakka wants your heart strong as well as your frame. Keep it conversational and come back hungry for the next session.",
+        "Out through the cargo tunnels and back. Walk breaks are part of the orders, not a failure of them.",
+    ],
     "trial": [
         "Trial day. No heroics: honest reps with clean form. The Forge only needs to know where you stand.",
         "The monthly trial. Whatever the numbers say, they set next month's work at exactly the right level.",

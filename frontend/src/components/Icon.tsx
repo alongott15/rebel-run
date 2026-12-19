@@ -60,6 +60,10 @@ const PATHS: Record<string, string> = {
   k_shakeout: "M12 4v4M12 16v4M4 12h4M16 12h4M12 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0",
   k_race: "M5 21V4M5 4.5h12l-2.5 4 2.5 4H5",
   k_strength: "M4 9.5v5M7 7.5v9M17 7.5v9M20 9.5v5M7 12h10",
+  k_trial: "M4 16a8 8 0 0 1 16 0M12 16l4.5-5M7 16h.01M17 16h.01M12 8v.01",
+  anvil: "M3.5 7.5h13.5c0 2.7-2 4.5-4.7 4.5H12v3h3v3.5H7V15h3v-3H8.2C5.5 12 3.5 10.2 3.5 7.5ZM17 7.5h3.5",
+  steps: "M8 3.5c1.6 0 2.5 1.9 2.5 4.3S9.4 12.5 8 12.5 5.5 10.2 5.5 7.8 6.4 3.5 8 3.5ZM6 14.5h4V16a2 2 0 0 1-4 0ZM16 7.5c1.6 0 2.5 1.9 2.5 4.3s-1.1 4.7-2.5 4.7-2.5-2.3-2.5-4.7.9-4.3 2.5-4.3ZM14 18.5h4V20a2 2 0 0 1-4 0Z",
+  minus: "M5 12h14",
 };
 
 export type IconName = keyof typeof PATHS;

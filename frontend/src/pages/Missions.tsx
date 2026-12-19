@@ -4,6 +4,7 @@ import { useUser } from "../auth/AuthContext";
 import { ApiError, errorMessage } from "../lib/api";
 import { dist, distLabel, isoDate, longDate, shortDate } from "../lib/format";
 import { usePlan } from "../lib/queries";
+import { isForgeMission } from "../lib/forge";
 import type { Mission } from "../lib/types";
 import { Planet } from "../components/Art";
 import { Icon } from "../components/Icon";
@@ -16,6 +17,7 @@ const PLANET: Record<string, { name: string; color: string }> = {
   pyrrhos: { name: "Pyrrhos", color: "#ff7a45" },
   nimbara: { name: "Nimbara", color: "#e7b8ff" },
   aurelia: { name: "Aurelia Prime", color: "#ffd95a" },
+  forge: { name: "The Forge", color: "#ff9a52" },
 };
 
 export function Missions() {
@@ -58,17 +60,23 @@ export function Missions() {
 
   return (
     <main className="page">
-      <PageTitle kicker="Flight plan" title={plan.params.race_name || "The Marathon"}>
-        <p className="dim small">{longDate(plan.race_date)} · {plan.weeks} weeks</p>
-      </PageTitle>
+      {plan.summary.focus === "bodyweight" ? (
+        <PageTitle kicker="Flight plan · bodyweight first" title="The Forge program">
+          <p className="dim small">Strength sessions, easy runs and monthly trials. Race date kept: {longDate(plan.race_date)}.</p>
+        </PageTitle>
+      ) : (
+        <PageTitle kicker="Flight plan" title={plan.params.race_name || "The Marathon"}>
+          <p className="dim small">{longDate(plan.race_date)} · {plan.weeks} weeks</p>
+        </PageTitle>
+      )}
       <div className="row">
         <Link to="/plan/edit" className="btn btn--ghost btn--sm"><Icon name="edit" size={16} /> Recalibrate</Link>
         <Link to="/log" className="btn btn--ghost btn--sm"><Icon name="plus" size={16} /> Log a run</Link>
       </div>
 
       <div className="phase-strip" role="list">
-        {plan.summary.phases.map((ph) => (
-          <div key={ph.phase} className="phase-strip__item" role="listitem">
+        {plan.summary.phases.map((ph, i) => (
+          <div key={`${ph.phase}-${i}`} className="phase-strip__item" role="listitem">
             <Planet code={ph.planet} color={PLANET[ph.planet].color} size={38} />
             <span className="tiny">{PLANET[ph.planet].name}</span>
             <span className="tiny faint">{ph.phase === "race" ? "Race" : `W${ph.start_week}–${ph.end_week}`}</span>
@@ -78,8 +86,11 @@ export function Missions() {
 
       {weeks.map(([wk, missions]) => {
         const info = weekly.get(wk);
-        const runs = missions.filter((m) => m.kind !== "strength");
-        const done = runs.filter((m) => m.status === "completed" || m.status === "partial").length;
+        const runs = missions.filter((m) => m.kind !== "strength" && m.kind !== "trial");
+        const forgeMs = missions.filter(isForgeMission);
+        const done = runs.filter((m) => m.status === "completed" || m.status === "partial").length
+          + forgeMs.filter((m) => m.status === "done").length;
+        const km = runs.reduce((s, m) => s + (m.target_distance_km ?? 0), 0);
         const planet = PLANET[missions[0].planet] ?? PLANET.dunerra;
         const isCurrent = wk === currentWeek;
         const past = missions.every((m) => m.date < today);
@@ -94,10 +105,14 @@ export function Missions() {
                   {isCurrent && <span className="chip chip--blade">Now</span>}
                 </div>
                 <span className="small dim">
-                  {planet.name} · {shortDate(missions[0].date)} · {dist(runs.reduce((s, m) => s + (m.target_distance_km ?? 0), 0), units, 0)} {distLabel(units)}
+                  {planet.name} · {shortDate(missions[0].date)}
+                  {forgeMs.length ? ` · ${forgeMs.length} Forge` : ""}
+                  {km > 0 || (!forgeMs.length && plan.summary.focus !== "bodyweight")
+                    ? ` · ${dist(km, units, 0)} ${distLabel(units)}`
+                    : runs.length ? ` · ${runs.length} run${runs.length === 1 ? "" : "s"}` : ""}
                 </span>
               </div>
-              <span className="num small dim">{done}/{runs.length}</span>
+              <span className="num small dim">{done}/{runs.length + forgeMs.length}</span>
               <Icon name="chevronDown" size={18} className="faint week-card__chev" />
             </summary>
             <div className="stack stack--sm" style={{ marginTop: 12 }}>

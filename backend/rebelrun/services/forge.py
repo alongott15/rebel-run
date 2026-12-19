@@ -447,7 +447,7 @@ def _run(day: date, ability: str, block: int, longer: bool) -> dict[str, Any]:
         sec = 40 * 60 if longer else 30 * 60
         return _workout(day, "easy", "Long Patrol" if longer else "Foundry Patrol",
                         f"{sec // 60} min easy running. Conversational effort (RPE 3–4/10); walk breaks are fine.",
-                        intensity="easy", sec=sec, structure={"zone": "easy"})
+                        intensity="easy", sec=sec, structure={"zone": "easy"}, briefing_kind="forge_run")
     run, walk, reps = FOUNDATION_STEPS[min(start + block - 1, len(FOUNDATION_STEPS) - 1)]
     if longer and walk:
         reps += 1
@@ -464,7 +464,7 @@ def _run(day: date, ability: str, block: int, longer: bool) -> dict[str, Any]:
         "segments": [{"kind": "run", "sec": run}] + ([{"kind": "walk", "sec": walk}] if walk else []),
     }
     return _workout(day, "runwalk", "Long Patrol" if longer else "Foundry Patrol", instr,
-                    intensity="easy", sec=600 + main_sec, structure=structure)
+                    intensity="easy", sec=600 + main_sec, structure=structure, briefing_kind="forge_run")
 
 
 def run_days(session_days: list[int], runs: int, long_day: int | None = None) -> list[int]:

@@ -23,7 +23,10 @@ export interface Profile {
   story_seen: string[];
   body_enabled: boolean;
   body_display: "numbers" | "trend";
+  training_focus: TrainingFocus;
 }
+
+export type TrainingFocus = "marathon" | "bodyweight";
 
 export interface User {
   id: string;
@@ -37,14 +40,19 @@ export interface User {
 }
 
 export type MissionKind =
-  | "runwalk" | "easy" | "strides" | "long" | "tempo" | "intervals" | "fartlek" | "hills" | "shakeout" | "race" | "strength";
+  | "runwalk" | "easy" | "strides" | "long" | "tempo" | "intervals" | "fartlek" | "hills" | "shakeout" | "race" | "strength"
+  | "trial";
 
 export type MissionStatus =
   | "completed" | "partial" | "attempted" | "done" | "skipped" | "missed" | "today" | "upcoming";
 
 export interface Segment { kind: string; sec: number }
 export interface Structure {
-  type?: "intervals" | "tempo";
+  type?: "intervals" | "tempo" | "forge" | "trial";
+  routine?: string;
+  block?: number;
+  block_week?: number;
+  baseline?: boolean;
   zone?: string;
   warmup_sec?: number;
   cooldown_sec?: number;
@@ -100,6 +108,7 @@ export interface PlanSummary {
   phases: PhaseSpan[];
   weekly: WeekSummary[];
   warnings: string[];
+  focus?: TrainingFocus;
   paces: Paces | null;
   goal_time_sec: number | null;
 }
@@ -182,7 +191,12 @@ export interface Dashboard {
   };
   today_missions: Mission[];
   next_mission: Mission | null;
-  week: { start: string; missions: Mission[]; km_done: number; km_planned: number; score: number; run_missions: number };
+  week: {
+    start: string; missions: Mission[]; km_done: number; km_planned: number; score: number; run_missions: number;
+    forge_planned: number; forge_done: number;
+  };
+  focus: TrainingFocus;
+  steps: StepsCard | null;
   game: {
     xp: number; rank: Rank; legend: boolean; streak: { current: number; best: number }; heat: Heat;
     totals: GameState["totals"]; recent_unlocks: Achievement[]; recent_xp: XpEvent[];
@@ -310,13 +324,78 @@ export type BodyCard = Pick<BodyState, "settings" | "latest" | "trend_kg" | "wee
 export interface RoutineInfo {
   code: string; kind: "strength" | "mobility"; name: string; summary: string; leader: string;
   level: number | null; minutes: number; exercises: { code: string; name: string; cue: string }[];
+  program?: "forge";
+  short?: string;
+  rounds?: number;
+  work_sec?: number;
+  rest_sec?: number;
+  block_week?: number;
+  moves?: { pattern: Pattern; level: number; code: string; name: string; cue: string }[];
 }
+export interface StepVariant { level: number; exercise: string; name: string; cue: string; per_side: boolean }
 export interface RoutineStep {
-  type: "work" | "rest" | "hold" | "transition"; exercise: string; name: string; cue: string;
+  type: "work" | "rest" | "hold" | "transition" | "warmup" | "cooldown"; exercise: string; name: string; cue: string;
   seconds: number; side: "left" | "right" | null; round: number; rounds: number;
+  pattern?: Pattern; level?: number; offset?: number; easier?: StepVariant | null; harder?: StepVariant | null;
 }
 export interface SessionSuggestion { routine: RoutineInfo; workout_id: string | null; reason: string }
 export interface TrainingSessionInfo {
   id: string; kind: "strength" | "mobility"; routine: string; routine_name: string; level: number;
   started_at: string; local_date: string; duration_sec: number; rpe: number | null; workout_id: string | null;
+  program?: "forge" | "classic";
 }
+
+/* ------------------------------------------------------------------ the Forge */
+
+export type Pattern = "squat" | "lunge" | "hinge" | "push" | "pull" | "core" | "side" | "calf";
+export interface LadderRung { code: string; name: string; cue: string; per_side: boolean; jump: boolean; level: number }
+export interface ForgeLevel {
+  pattern: Pattern; name: string; level: number;
+  exercise: { code: string; name: string; cue: string; per_side: boolean };
+  ladder: LadderRung[];
+}
+export interface ForgeSettings { days: number; runs: number; minutes: 20 | 30 | 40; jumps: boolean }
+export interface TrialRecord {
+  id: string; date: string; started_at: string; pushup_variant: PushupVariant; pushups: number; squats: number;
+  plank_sec: number; recovery_hr: number | null; baseline: boolean;
+  levels_before: Partial<Record<Pattern, number>>; levels_after: Partial<Record<Pattern, number>>; workout_id: string | null;
+}
+export type PushupVariant = "wall" | "incline" | "knee" | "full";
+export interface TrialProtocolStep { type: "warmup" | "test" | "rest"; test: "pushups" | "squats" | "plank" | "step" | "pulse" | null; name: string; seconds: number | null; cue: string }
+export interface ForgeState {
+  today: string;
+  focus: TrainingFocus;
+  coach: string;
+  station: { code: string; name: string; biome: string; color: string; lore: string };
+  has_plan: boolean;
+  settings: ForgeSettings;
+  options: { days: number[]; runs: number[]; minutes: number[]; max_weekly: number };
+  marathon: { race_date: string | null; weeks_to_race: number; can_switch_back: boolean; min_weeks: number };
+  block: null | { number: number; week: number; weeks: number; start: string; work_sec: number; rest_sec: number };
+  levels: ForgeLevel[];
+  next_session: (Mission & { routine: RoutineInfo }) | null;
+  next_trial: Mission | null;
+  week: { start: string; missions: Mission[]; sessions_planned: number; sessions_done: number };
+  routines: RoutineInfo[];
+  trials: TrialRecord[];
+  counts: { sessions: number; trials: number };
+  trial_protocol: { steps: TrialProtocolStep[]; step_test_bpm: number; pushup_variants: { code: PushupVariant; name: string }[] };
+}
+export interface TrialResult {
+  trial: TrialRecord; levels: ForgeLevel[]; reward: Reward | null; duplicate: boolean;
+  changes: { pattern: Pattern; name: string; before: number; after: number; exercise: string }[];
+}
+
+/* ------------------------------------------------------------------ daily steps */
+
+export interface StepDay { date: string; steps: number; goal: number | null; hit: boolean; source: "manual" | "health" }
+export interface StepsState {
+  goal: number | null; auto: boolean; next_review: string | null; limits: { min: number; max: number };
+  today: { date: string; steps: number | null; goal: number | null; hit: boolean; source: "manual" | "health" | null };
+  days: StepDay[];
+  week: { start: string; total: number; hits: number; days_logged: number };
+  average_7: number | null;
+  streak: { current: number; best: number };
+  total: number;
+}
+export type StepsCard = Pick<StepsState, "goal" | "auto" | "today" | "week" | "streak" | "average_7">;

@@ -5,6 +5,7 @@ import { errorMessage } from "../lib/api";
 import { addDays, clock, dist, distLabel, isoDate, KIND_LABEL, longDate, missionTarget, pace, paceLabel } from "../lib/format";
 import { buildTimeline } from "../lib/intervals";
 import { useMission, usePatchMission, usePlan } from "../lib/queries";
+import { forgeSessionLink, isForgeMission } from "../lib/forge";
 import type { Mission, Paces, Units } from "../lib/types";
 import { Planet } from "../components/Art";
 import { Icon, KindIcon } from "../components/Icon";
@@ -13,9 +14,11 @@ import { BossCard } from "../components/Story";
 
 const PLANET_COLOR: Record<string, string> = {
   dunerra: "#f2b25c", glacivar: "#8fdcff", verdalis: "#6be08a", pyrrhos: "#ff7a45", nimbara: "#e7b8ff", aurelia: "#ffd95a",
+  forge: "#ff9a52",
 };
 const PLANET_NAME: Record<string, string> = {
   dunerra: "Dunerra", glacivar: "Glacivar", verdalis: "Verdalis", pyrrhos: "Pyrrhos", nimbara: "Nimbara", aurelia: "Aurelia Prime",
+  forge: "The Forge",
 };
 
 function paceFor(zone: string | undefined, paces: Paces | null | undefined, units: Units): string | null {
@@ -68,7 +71,9 @@ export function MissionDetail() {
   if (isLoading) return <Loading />;
   if (error || !m) return <main className="page"><TopBar back="/missions" /><ErrorPanel message={errorMessage(error)} onRetry={() => refetch()} /></main>;
 
-  const isRun = m.kind !== "strength";
+  const isRun = m.kind !== "strength" && m.kind !== "trial";
+  const forge = isForgeMission(m);
+  const trial = m.kind === "trial";
   const done = ["completed", "partial", "done"].includes(m.status);
   const zoneText = paceFor(m.structure?.zone, plan.data?.summary.paces, units);
   const act = (body: { status?: "planned" | "skipped" | "done"; date?: string }, msg: string) =>
@@ -84,7 +89,7 @@ export function MissionDetail() {
       <section className="mission-hero" style={{ ["--planet" as string]: PLANET_COLOR[m.planet] }}>
         <Planet code={m.planet} color={PLANET_COLOR[m.planet]} size={72} glow />
         <div className="stack stack--sm grow">
-          <span className="label">{m.week_index ? `Week ${m.week_index}` : "Launch prep"} · {PLANET_NAME[m.planet]}</span>
+          <span className="label">{m.structure?.block ? `Block ${m.structure.block} · week ${m.structure.block_week}` : m.week_index ? `Week ${m.week_index}` : "Launch prep"} · {PLANET_NAME[m.planet]}</span>
           <h1>{m.title}</h1>
           <span className="small dim">{longDate(m.date)}</span>
         </div>
@@ -139,16 +144,33 @@ export function MissionDetail() {
       {m.status === "skipped" && (
         <button className="btn btn--ghost btn--block" onClick={() => act({ status: "planned" }, "Mission restored.")}>Restore mission</button>
       )}
-      {!isRun && !done && m.status !== "skipped" && (
+      {forge && !done && m.status !== "skipped" && (
+        <div className="stack">
+          <Link className="btn btn--primary btn--block" to={trial ? `/forge/trial?workout=${m.id}` : forgeSessionLink(m)}>
+            <Icon name="play" /> {trial ? "Start the fitness trial" : "Start Forge session"}
+          </Link>
+          <div className="grid-2">
+            <Link className="btn btn--ghost" to="/forge"><Icon name="anvil" size={18} /> The Forge</Link>
+            {m.date >= today ? (
+              <button className="btn btn--ghost" onClick={() => { setNewDate(m.date); setMoving(true); }}><Icon name="move" size={18} /> Move</button>
+            ) : <span />}
+          </div>
+          <button className="linkish small" onClick={() => act({ status: "skipped" }, trial ? "Trial skipped. Your levels stay as they are." : "Session skipped. No penalty — hit the next one.")}>
+            Skip this {trial ? "trial" : "session"}
+          </button>
+        </div>
+      )}
+      {!isRun && !forge && !done && m.status !== "skipped" && (
         <Link className="btn btn--primary btn--block" to={`/sessions/strength_a?workout=${m.id}`}>
           <Icon name="play" /> Start guided session (bodyweight)
         </Link>
       )}
-      {!isRun && (
-        <button className="btn btn--block btn--ghost" onClick={() => act({ status: done ? "planned" : "done" }, done ? "Marked as not done." : "Droid maintenance complete!")}>
+      {!isRun && !trial && m.status !== "skipped" && (
+        <button className="btn btn--block btn--ghost" onClick={() => act({ status: done ? "planned" : "done" }, done ? "Marked as not done." : forge ? "Forge session complete!" : "Droid maintenance complete!")}>
           <Icon name={done ? "x" : "check"} /> {done ? "Mark as not done" : "Already done it? Mark complete"}
         </button>
       )}
+      {trial && done && <Link className="btn btn--ghost btn--block" to="/forge#trials"><Icon name="k_trial" size={18} /> See your trial results</Link>}
 
       <Modal open={moving} onClose={() => setMoving(false)} label="Move mission">
         <div className="stack">

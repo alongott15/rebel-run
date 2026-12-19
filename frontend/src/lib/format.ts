@@ -99,10 +99,11 @@ export const KIND_LABEL: Record<MissionKind, string> = {
   shakeout: "Shakeout",
   race: "Race day",
   strength: "Strength",
+  trial: "Fitness trial",
 };
 
 export function missionTarget(m: { target_distance_km: number | null; target_duration_sec: number | null; phase: string; kind: string }, units: Units): string {
-  if (m.kind === "strength") return m.target_duration_sec ? humanDuration(m.target_duration_sec) : "";
+  if (m.kind === "strength" || m.kind === "trial") return m.target_duration_sec ? humanDuration(m.target_duration_sec) : "";
   if (m.phase === "foundation" && m.target_duration_sec) {
     return `${humanDuration(m.target_duration_sec)}${m.target_distance_km ? ` · ≈${distShort(m.target_distance_km, units)} ${distLabel(units)}` : ""}`;
   }

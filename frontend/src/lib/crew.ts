@@ -147,6 +147,16 @@ export const CREW: Record<string, Character> = {
     km: ["Remember to drink, courier. The galley can't refill you mid-dune."],
     target: ["Done. Now come and eat something proper."],
   },
+  brakka: {
+    code: "brakka", name: "Forgemaster Brakka Vey", role: "Forgemaster of the Rebellion", faction: "rebel", planet: "forge",
+    bio: "Hammered starship hulls in the asteroid foundries for thirty years before the Rebellion asked her to rebuild its pilots instead. No machines, no weights: just your own body, good form and showing up.",
+    quote: "Clean reps. Every one of them counts.",
+    look: { kind: "human", skin: "#8a5a3c", hair: "#d8d2c8", hairStyle: "crop", headgear: "bandana", scar: true, outfit: "#4a3b33", accent: "#ff9a52" },
+    voice: { pitch: 0.82, rate: 0.96, prefer: ["Moira", "Karen", "Tessa", "en-GB", "en-IE"] },
+    arrive: "Welcome to the Forge, {name}. Out here we rebuild pilots the old way: your own bodyweight, clean form and showing up. A few sessions a week, a trial every month, and you'll be a little stronger each time. Grab some floor.",
+    start: ["Furnace is lit, {name}. Clean reps, steady breathing. Let's work."],
+    target: ["Session done. That's another hammer blow on the hull."],
+  },
   grusk: {
     code: "grusk", name: "Sandlord Grusk", role: "Dominion tax baron", faction: "dominion", planet: "dunerra",
     bio: "Rides a dune leviathan and taxes every drop of water on Dunerra. Can't stand anyone who moves faster than his beast.",
@@ -269,7 +279,11 @@ export function nextStoryEvent(d: Dashboard, seen: string[], name: string): Stor
     }
   }
   const planet = d.plan?.planet.code;
-  if (planet && !has(`arrive_${planet}`)) {
+  if (planet === "forge") {
+    if (has("arrive_forge")) return null;
+    return { code: "arrive_forge", speaker: CREW.brakka, kicker: "Incoming transmission · The Forge", text: fill(CREW.brakka.arrive ?? "", name) };
+  }
+  if (planet && PLANET_CAST[planet] && !has(`arrive_${planet}`)) {
     const cast = PLANET_CAST[planet];
     const ally = CREW[cast.ally];
     return {
@@ -283,6 +297,7 @@ export function nextStoryEvent(d: Dashboard, seen: string[], name: string): Stor
 /** Characters the pilot has met, given which planets they've reached. */
 export function metCharacters(reachedPlanets: Set<string>, seen: string[]): Set<string> {
   const met = new Set(["bx42", "vela", "vane", "juno"]);
+  if (seen.includes("arrive_forge")) met.add("brakka");
   for (const [planet, cast] of Object.entries(PLANET_CAST)) {
     if (reachedPlanets.has(planet) || seen.includes(`arrive_${planet}`)) {
       met.add(cast.ally);

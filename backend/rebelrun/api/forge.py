@@ -99,6 +99,7 @@ def forge_state(user: User) -> dict[str, Any]:
     weeks_to_race = (monday_of(plan.race_date) - monday_of(today)).days // 7 + 1 if plan else 0
     block = forge.block_position(p.forge_start, today) if p.forge_start else None
     return {
+        "today": today.isoformat(),
         "focus": focus,
         "coach": forge.FORGE_COACH,
         "station": forge.FORGE_STATION,

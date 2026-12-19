@@ -16,6 +16,8 @@ import { ErrorPanel, Loading, useToast } from "../components/ui";
 import { AllyTip, BossCard, Transmission } from "../components/Story";
 import { MedBayCard } from "../components/MedBay";
 import { BodyDashCard, SessionCard } from "../components/Body";
+import { ForgeMissionCard, ForgeTeaser, StepsCard } from "../components/Forge";
+import { isForgeMission } from "../lib/forge";
 
 export function Dashboard() {
   const user = useUser();
@@ -26,8 +28,10 @@ export function Dashboard() {
   if (error || !data) return <main className="page"><ErrorPanel message={errorMessage(error)} onRetry={() => refetch()} /></main>;
   const units = user.profile.units;
   const g = data.game;
-  const runToday = data.today_missions.find((m) => m.kind !== "strength");
-  const strengthToday = data.today_missions.find((m) => m.kind === "strength");
+  const bodyweight = data.focus === "bodyweight";
+  const runToday = data.today_missions.find((m) => m.kind !== "strength" && m.kind !== "trial");
+  const forgeToday = data.today_missions.filter(isForgeMission);
+  const strengthToday = data.today_missions.find((m) => m.kind === "strength" && !isForgeMission(m));
   // Story transmissions wait until the opening crawl has been seen.
   const story = user.profile.intro_seen
     ? nextStoryEvent(data, [...user.profile.story_seen, ...acked], user.display_name)
@@ -64,18 +68,24 @@ export function Dashboard() {
         </div>
       </div>
 
+      {forgeToday.map((m) => (
+        <ForgeMissionCard key={m.id} m={m} today={data.today}
+          routine={data.session_suggestion?.workout_id === m.id ? data.session_suggestion.routine : null} />
+      ))}
       {runToday ? (
         <TodayCard m={runToday} units={units} planetColor={data.plan?.planet.color} />
-      ) : (
-        <RestCard next={data.next_mission} units={units} today={data.today} />
+      ) : !forgeToday.length && (
+        <RestCard next={data.next_mission} units={units} today={data.today} bodyweight={bodyweight} />
       )}
       {strengthToday && <StrengthCard m={strengthToday} />}
 
+      {(bodyweight || data.steps) && <StepsCard s={data.steps} today={data.today} />}
       <MedBayCard recovery={data.recovery} todayRun={runToday} />
       {data.body && <BodyDashCard body={data.body} />}
-      {data.session_suggestion && <SessionCard s={data.session_suggestion} />}
+      {data.session_suggestion && !forgeToday.some((m) => m.id === data.session_suggestion?.workout_id) && <SessionCard s={data.session_suggestion} />}
 
       <WeekPanel data={data} units={units} />
+      {!bodyweight && <ForgeTeaser />}
 
       <section className="holo stack">
         <div className="row row--between">
@@ -142,10 +152,10 @@ export function Dashboard() {
       )}
 
       {data.plan && (
-        <Link to="/galaxy" className="holo row planet-teaser">
+        <Link to={data.plan.planet.code === "forge" ? "/forge" : "/galaxy"} className="holo row planet-teaser">
           <Planet code={data.plan.planet.code} color={data.plan.planet.color} size={56} glow />
           <div className="grow">
-            <span className="label">{data.plan.week_index ? `Week ${data.plan.week_index} of ${data.plan.weeks}` : "Launch prep"} · {data.plan.planet.biome}</span>
+            <span className="label">{data.plan.planet.code === "forge" ? "Bodyweight program" : data.plan.week_index ? `Week ${data.plan.week_index} of ${data.plan.weeks}` : "Launch prep"} · {data.plan.planet.biome}</span>
             <h3>{data.plan.planet.name}</h3>
             <p className="small dim clamp-2">{data.plan.planet.lore}</p>
           </div>
@@ -192,12 +202,16 @@ function TodayCard({ m, units, planetColor }: { m: Mission; units: Units; planet
   );
 }
 
-function RestCard({ next, units, today }: { next: Mission | null; units: Units; today: string }) {
+function RestCard({ next, units, today, bodyweight }: { next: Mission | null; units: Units; today: string; bodyweight: boolean }) {
   return (
     <section className="holo holo--hud stack">
       <span className="label">Today</span>
       <h2>Med-bay day</h2>
-      <p className="small dim">No running mission today. Recovery is where fitness is built — walk, stretch, hydrate, sleep.</p>
+      <p className="small dim">
+        {bodyweight
+          ? "No session today. Muscles grow on rest days: get your steps in, stretch, hydrate, sleep."
+          : "No running mission today. Recovery is where fitness is built — walk, stretch, hydrate, sleep."}
+      </p>
       {next && (
         <Link to={`/missions/${next.id}`} className="mission-row">
           <div className="mission-row__icon blade-text"><KindIcon kind={next.kind} /></div>
@@ -241,27 +255,30 @@ function StrengthCard({ m }: { m: Mission }) {
 
 function WeekPanel({ data, units }: { data: DashboardData; units: Units }) {
   const w = data.week;
+  const bodyweight = data.focus === "bodyweight";
   const byDay = DAY_NAMES.map((_, i) => {
     const date = addDays(w.start, i);
-    return { date, missions: w.missions.filter((m) => m.date === date && m.kind !== "strength") };
+    return { date, missions: w.missions.filter((m) => m.date === date && (m.kind !== "strength" || (bodyweight && isForgeMission(m)))) };
   });
-  const done = w.missions.filter((m) => m.kind !== "strength" && (m.status === "completed" || m.status === "partial")).length;
+  const runsDone = w.missions.filter((m) => m.kind !== "strength" && m.kind !== "trial" && (m.status === "completed" || m.status === "partial")).length;
+  const done = runsDone + (bodyweight ? w.forge_done : 0);
+  const total = w.run_missions + (bodyweight ? w.forge_planned : 0);
   return (
     <section className="holo stack">
       <div className="row row--between">
         <span className="label">This week's sector</span>
-        <span className="small dim num">{done}/{w.run_missions} missions</span>
+        <span className="small dim num">{done}/{total} missions</span>
       </div>
       <BladeBar value={w.score} label="Weekly mission progress" />
       <div className="week-dots">
         {byDay.map((d, i) => {
-          const m = d.missions[0];
+          const m = d.missions.find((x) => isForgeMission(x)) ?? d.missions[0];
           const status = m ? m.status : "rest";
           const isToday = d.date === data.today;
           return (
             <Link key={d.date} to={m ? `/missions/${m.id}` : "/missions"} className={`week-dot${isToday ? " is-today" : ""}`} aria-label={`${DAY_NAMES[i]}: ${m ? `${m.title}, ${status}` : "rest"}`}>
               <div className={`pip ${status}`}>
-                {m ? (status === "completed" || status === "partial" ? <Icon name="check" size={16} /> : <KindIcon kind={m.kind} size={16} />) : <span className="faint">·</span>}
+                {m ? (status === "completed" || status === "partial" || status === "done" ? <Icon name="check" size={16} /> : <KindIcon kind={m.kind} size={16} />) : <span className="faint">·</span>}
               </div>
               <span>{DAY_NAMES[i].slice(0, 2)}</span>
             </Link>
@@ -269,7 +286,9 @@ function WeekPanel({ data, units }: { data: DashboardData; units: Units }) {
         })}
       </div>
       <div className="row row--between small dim">
-        <span><b className="num" style={{ color: "var(--text)" }}>{dist(w.km_done, units)}</b> / {dist(w.km_planned, units)} {distLabel(units)}</span>
+        {w.km_planned > 0 || !bodyweight
+          ? <span><b className="num" style={{ color: "var(--text)" }}>{dist(w.km_done, units)}</b> / {dist(w.km_planned, units)} {distLabel(units)}</span>
+          : <span><b className="num" style={{ color: "var(--text)" }}>{w.forge_done}</b> / {w.forge_planned} Forge · <b className="num" style={{ color: "var(--text)" }}>{runsDone}</b> / {w.run_missions} runs</span>}
         <Link to="/missions">Full flight plan →</Link>
       </div>
     </section>

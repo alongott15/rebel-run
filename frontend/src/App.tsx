@@ -20,7 +20,9 @@ import { Galaxy } from "./pages/Galaxy";
 import { Settings } from "./pages/Settings";
 import { Soundtrack } from "./pages/Soundtrack";
 import { Body } from "./pages/Body";
-import { SessionPlayer, Sessions } from "./pages/Sessions";
+import { ForgeSessionPlayer, SessionPlayer, Sessions } from "./pages/Sessions";
+import { Forge } from "./pages/Forge";
+import { TrialPage } from "./pages/Trial";
 
 function Shell() {
   return (
@@ -54,7 +56,7 @@ export function App() {
     updateProfile({ intro_seen: true });
   }, [updateProfile]);
 
-  const still = loc.pathname.startsWith("/run");
+  const still = loc.pathname.startsWith("/run") || loc.pathname.startsWith("/forge/");
   let content;
   if (loading) content = <Loading />;
   else if (error && !user) content = <div className="page"><ErrorPanel message="Can't reach base. Check your connection." onRetry={refetch} /></div>;
@@ -83,9 +85,12 @@ export function App() {
             <Route path="/soundtrack" element={<Soundtrack />} />
             <Route path="/body" element={<Body />} />
             <Route path="/sessions" element={<Sessions />} />
+            <Route path="/forge" element={<Forge />} />
           </Route>
           <Route path="/run" element={<RunTracker />} />
           <Route path="/sessions/:code" element={<SessionPlayer />} />
+          <Route path="/forge/session/:code" element={<ForgeSessionPlayer />} />
+          <Route path="/forge/trial" element={<TrialPage />} />
           <Route path="/plan/edit" element={<Onboarding recalibrate />} />
           <Route path="/register" element={<Navigate to="/" replace />} />
           <Route path="*" element={<Navigate to="/" replace />} />
